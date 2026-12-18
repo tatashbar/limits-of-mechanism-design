@@ -1,0 +1,56 @@
+Part A: the example n=2, m=3, (a,c,v)=(1,2,3), p0=1/10, p=3/10
+ok   g = 1/2
+ok   G(b,k), k=1..4 = 0, 0.60, 1.39, 1.53 (exact) for b >= 1
+ok   F(1) = 0.44, F(0) = 0.51, 2F(1)+F(0) = 1.39
+ok   successive gains 0.60, 0.79, 0.14
+ok   scaled three-message value 0.9 * 1.39 = 1.251
+ok   middle gain >= 0.651, final gain <= 0.279
+ok   low type imitating a sole target at b=0.9 gains a - 0.9 = 0.1
+Part B: relaxed upper bound (no incentives) by brute force, n=2
+ok   m=3 a=1 c=2 v=3 p0=1/10 k=1: relaxed max 0 = formula 0
+ok   m=3 a=1 c=2 v=3 p0=1/10 k=2: relaxed max 3/5 = formula 3/5
+ok   m=3 a=1 c=2 v=3 p0=1/10 k=3: relaxed max 139/100 = formula 139/100
+ok   m=3 a=1 c=2 v=3 p0=1/10 k=4: relaxed max 153/100 = formula 153/100
+ok   m=2 a=1 c=2 v=3 p0=1/10 k=1: relaxed max 0 = formula 0
+ok   m=2 a=1 c=2 v=3 p0=1/10 k=2: relaxed max 257/200 = formula 257/200
+ok   m=2 a=1 c=2 v=3 p0=1/10 k=3: relaxed max 279/200 = formula 279/200
+ok   m=3 a=1 c=3 v=4 p0=1/2 k=1: relaxed max 0 = formula 0
+ok   m=3 a=1 c=3 v=4 p0=1/2 k=2: relaxed max 1/3 = formula 1/3
+ok   m=3 a=1 c=3 v=4 p0=1/2 k=3: relaxed max 23/36 = formula 23/36
+ok   m=3 a=1 c=3 v=4 p0=1/2 k=4: relaxed max 11/12 = formula 11/12
+ok   m=3 a=1 c=3 v=9/2 p0=1/20 k=1: relaxed max 0 = formula 0
+ok   m=3 a=1 c=3 v=9/2 p0=1/20 k=2: relaxed max 19/20 = formula 19/20
+ok   m=3 a=1 c=3 v=9/2 p0=1/20 k=3: relaxed max 5429/2400 = formula 5429/2400
+ok   m=3 a=1 c=3 v=9/2 p0=1/20 k=4: relaxed max 1919/800 = formula 1919/800
+ok   m=2 a=1/2 c=2 v=3 p0=0 k=1: relaxed max 0 = formula 0
+ok   m=2 a=1/2 c=2 v=3 p0=0 k=2: relaxed max 3/2 = formula 3/2
+ok   m=2 a=1/2 c=2 v=3 p0=0 k=3: relaxed max 3/2 = formula 3/2
+ok   m=3 a=1 c=5/2 v=7/2 p0=2/7 k=1: relaxed max 0 = formula 0
+ok   m=3 a=1 c=5/2 v=7/2 p0=2/7 k=2: relaxed max 10/21 = formula 10/21
+ok   m=3 a=1 c=5/2 v=7/2 p0=2/7 k=3: relaxed max 395/441 = formula 395/441
+ok   m=3 a=1 c=5/2 v=7/2 p0=2/7 k=4: relaxed max 185/147 = formula 185/147
+ok   m=2 a=1 c=2 v=5/2 p0=3/4 k=1: relaxed max 0 = formula 0
+ok   m=2 a=1 c=2 v=5/2 p0=3/4 k=2: relaxed max 1/8 = formula 1/8
+ok   m=2 a=1 c=2 v=5/2 p0=3/4 k=3: relaxed max 15/64 = formula 15/64
+Part B2: relaxed upper bound by brute force, n=3
+ok   n=3 m=3 a=1 c=2 v=3 p0=1/10 k=1: relaxed max 0 = formula 0
+ok   n=3 m=3 a=1 c=2 v=3 p0=1/10 k=2: relaxed max 9/10 = formula 9/10
+ok   n=3 m=3 a=1 c=2 v=3 p0=1/10 k=3: relaxed max 228/125 = formula 228/125
+ok   n=3 m=3 a=1 c=2 v=3 p0=1/10 k=4: relaxed max 1971/1000 = formula 1971/1000
+ok   n=3 m=2 a=1 c=3 v=4 p0=1/5 k=1: relaxed max 0 = formula 0
+ok   n=3 m=2 a=1 c=3 v=4 p0=1/5 k=2: relaxed max 26/25 = formula 26/25
+ok   n=3 m=2 a=1 c=3 v=4 p0=1/5 k=3: relaxed max 196/125 = formula 196/125
+ok   n=3 m=3 a=1 c=3 v=9/2 p0=1/20 k=1: relaxed max 0 = formula 0
+ok   n=3 m=3 a=1 c=3 v=9/2 p0=1/20 k=2: relaxed max 57/40 = formula 57/40
+ok   n=3 m=3 a=1 c=3 v=9/2 p0=1/20 k=3: relaxed max 9357/3200 = formula 9357/3200
+ok   n=3 m=3 a=1 c=3 v=9/2 p0=1/20 k=4: relaxed max 147079/48000 = formula 147079/48000
+Part C: the certified optimum over all partition pairs (Theorem 1.1) for the example
+   b = 1: certified optimum gain for k = 1..4: ['0', '3/5', '139/100', '153/100'] (225 certified programs)
+   b = 9/10: certified optimum gain for k = 1..4: ['0', '29/50', '689/500', '151/100'] (225 certified programs)
+ok   b = 1: certified optimum = Proposition 8.1 for k = 1..4 (0, 3/5, 139/100, 153/100)
+ok   b = 9/10: exact values G(0.9, k) = 0, 29/50, 689/500, 151/100 for k = 1..4
+ok   b = 0.9: G(0.9, 3) = 1.378 >= 1.251 (the thinning bound)
+ok   b = 0.9: G(0.9, 2) <= 0.60 and G(0.9, 4) <= 1.53
+ok   b = 0.9: first best 1.53 is not attained at k = 4
+ok   b = 0.9: successive gains 0.58, 0.798, 0.132 (an increase followed by a decrease)
+RESULT: PASS

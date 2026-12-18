@@ -1,0 +1,24 @@
+PASS Lemma 6.2: marked coefficient >= original bound, with the printed margin (3000 exact cases)
+PASS reserve: p0 r >= (m+1) p delta leaves m p delta after the deletion charge p delta (identity)
+PASS Theorem 6.1 step: X_H - X_s <= R_l(alpha_s) + (eta-d*) + y_s (15412 exact random cases)
+PASS clipped shares max{L,min(z,x)} (0 on mismatch) stay feasible (5000 cases)
+PASS E[(D-delta)X] = sum_s C_s(X_H-X_s) + C_o X_H when sum C_s + C_o = 0
+PASS rho(delta-eps) >= (1-rho)eps and rho delta >= eps(1-rho) under the spread bound
+PASS sum over covered pairs of (d_ij - 1) <= nh + M
+PASS A(s) = w s(1-s)/2 for the uniform law
+PASS d/ds s(1-s)/(B+ws) has sign B - 2Bs - w s^2
+PASS s0 is the root of B - 2Bs - ws^2
+PASS s0(1-s0)/(B+w s0) = 1/(sqrt B + sqrt(B+w))^2
+PASS cutoff s_* = min{1/2, max(s0,(C/R-B)/w)} maximizes s(1-s)min{R,C/(B+ws)} (400 cases)
+PASS static, a/2<b<=a: C = b - a(1-b/a) = 2b - a = aR
+PASS f_z(2) = E min{1, z Bin(2,p)} = 2p(1-p)z + p^2 for z > 1/2 and 2pz for z <= 1/2 (exact, 63 points)
+PASS spread condition w/2 <= delta(1-p) is u >= p delta
+PASS instance: p0 = 1 - m p, (7): r >= D_max and p0 r >= (m+1) p delta, u >= p delta, u >= p(u+w)
+PASS G(3/4,3) = 23/128
+PASS fourth message adds 1/(64(sqrt9+sqrt11)^2) = (10-3sqrt11)/128
+PASS collision shares 1/4 and 1/4+(1/2)/(9/4+s*/2); charges 1/4 and 3/4; singles 3/4 at 3/4
+PASS plateau p^2 w/4 at b >= c + delta (s_* = 1/2, min{1, b/(c+delta)} = 1)
+The closed formula stated in the introduction: Gamma(b) of Corollary 6.3 at a/2 < b <= a, static commitment
+  symbolic identity Gamma(b) = p^2 w (2b-a)/(sqrt(c+u)+sqrt(c+u+w))^2: True; numeric check of the cutoff s_* = s0: True
+PASS closed formula: Gamma(b) = p^2 w (2b-a)/(sqrt(c+u)+sqrt(c+u+w))^2 (symbolic) and s_* = s_0 (200 points)
+RESULT: PASS

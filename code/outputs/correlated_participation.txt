@@ -1,0 +1,6 @@
+PASS activity probabilities 1/4, 1/3 <= r/(r + d) = 2/5
+PASS p0' r >= (1 - p0') d given every opposing type, and r >= d/2
+PASS static: certified optimum = d B_n(K, t) with the exchangeable f, b in {0, 1/3, 1/2, 1, 2}, k = 1..4
+PASS pre-draw rescission, F in {0, 1/2}, k = 3: certified optimum = d B_n(2, tau)
+PASS first-best excess = m d f_1(n) = 311/384
+RESULT: PASS

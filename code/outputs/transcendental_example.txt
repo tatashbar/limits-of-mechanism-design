@@ -1,0 +1,13 @@
+ok   conditional density integrates to one for every (u,v)
+ok   density >= 1/2 at all vertices (it is affine in x and in uv, so >= 1/2 everywhere)
+ok   E[x-2 | u,v] = (uv-1/2)/3
+ok   (2-x)y/x is decreasing in x and at most 1/2 on [1,2) x [0,1/2]; 2-y >= 3/2 there
+ok   20000 exact random instances: (x-2)q1 + (y-2)q2 <= (x-2)X whenever x(X-q1) <= y q2, q1 <= X
+ok   int_{1/(2u)}^1 (uv - 1/2) dv = (u - 1/2)^2/(2u) for u > 1/2
+ok   G = log(2)/24 - 1/48
+ok   G = 0.0080477991899977212257 > 0
+ok   P(max(u,v) <= s) = s^2
+ok   E[R^2] = 1/2 with density 2s, so E[uv | Z] = Z1 Z2 / 2 <= 1/2
+ok   on the ray u = z v the radius has density 2v, E[v^2] = 1/2
+ok   Monte Carlo (numerical) 0.008111 vs exact 0.008048
+RESULT: PASS

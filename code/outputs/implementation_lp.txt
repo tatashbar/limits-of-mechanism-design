@@ -1,0 +1,4 @@
+one buyer, one good, no retention: optimum 3/4 with one message and 3/4 with two (expected 3/4 and 3/4)
+with retention 3/4: optimum 3/4 and 13/16 (expected 3/4 and 13/16)
+with pre-draw rescission at penalty 0: 19/24 (expected 19/24)
+RESULT: PASS

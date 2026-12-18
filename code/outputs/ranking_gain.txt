@@ -1,0 +1,15 @@
+PASS b_* = B + w s_0 = sqrt(B(B + w)) = sqrt(99)/4
+PASS the general formula of Corollary 6.3 equals the four pieces at 14 rational caps
+PASS continuity at b = 1/2
+PASS continuity at b = 1
+PASS continuity at b = 5/2
+PASS the two pieces meet at b_*: (10 - 3 sqrt 11) sqrt(99)/256 = s(1-s)/128
+PASS Gamma(3/4) = (10 - 3 sqrt 11)/128
+PASS Gamma(1) = 0.7832129521 (0.7832 to 4 decimals; values in thousandths except b_*)
+PASS Gamma(b_*) = 1.948217620 (1.9482 to 4 decimals; values in thousandths except b_*)
+PASS plateau = 1.953125000 (1.953125 to 6 decimals; values in thousandths except b_*)
+PASS b_* = 2.487468593 (2.4875 to 4 decimals; values in thousandths except b_*)
+wrote data/ranking_gain.csv (572 rows)
+PASS the floating-point pieces used for drawing agree with the exact values at every row of the table
+wrote paper/ranking_gain.pdf
+RESULT: PASS

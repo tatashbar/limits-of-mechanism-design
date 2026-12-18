@@ -1,0 +1,35 @@
+iid uniform types: p = 1/2, C = 1/4, d = 1/16, c_H = 1/16, c_L = 1/16, h = 1/8
+PASS d = 1/16, h = 1/8, C = 1/4
+partitions of LL, LH, HL, HH into exactly 1, 2, 3, 4 cells: [1, 7, 6, 1]
+ordered pairs allowed by k = 1, 2, 3, 4: [1, 64, 196, 225]
+PASS counts 1, 7, 6, 1 and 1, 64, 196, 225
+a = 1/2, b = 0: certified optimum for k = 1..4: ['3/2', '27/16', '27/16', '27/16']; printed ['3/2', '27/16', '27/16', '27/16']; formula ['3/2', '27/16', '27/16', '27/16']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 0), (0, 1, 0, 0)), ((0, 0, 1, 0), (0, 1, 0, 0)), ((0, 0, 1, 0), (0, 1, 0, 0))]
+PASS a = 1/2, b = 0: certified values = printed values = formula
+a = 1/2, b = 1/8: certified optimum for k = 1..4: ['3/2', '27/16', '109/64', '109/64']; printed ['3/2', '27/16', '109/64', '109/64']; formula ['3/2', '27/16', '109/64', '109/64']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 0), (0, 1, 0, 0)), ((0, 0, 1, 2), (0, 1, 0, 2)), ((0, 0, 1, 1), (0, 1, 2, 3))]
+PASS a = 1/2, b = 1/8: certified values = printed values = formula
+a = 1/2, b = 1/4: certified optimum for k = 1..4: ['3/2', '27/16', '55/32', '55/32']; printed ['3/2', '27/16', '55/32', '55/32']; formula ['3/2', '27/16', '55/32', '55/32']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 0), (0, 1, 0, 0)), ((0, 0, 1, 2), (0, 1, 0, 2)), ((0, 0, 1, 1), (0, 1, 2, 3))]
+PASS a = 1/2, b = 1/4: certified values = printed values = formula
+a = 1/2, b = 3/8: certified optimum for k = 1..4: ['3/2', '55/32', '111/64', '111/64']; printed ['3/2', '55/32', '111/64', '111/64']; formula ['3/2', '55/32', '111/64', '111/64']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 2), (0, 1, 0, 2)), ((0, 0, 1, 1), (0, 1, 2, 3))]
+PASS a = 1/2, b = 3/8: certified values = printed values = formula
+a = 1/2, b = 1/2: certified optimum for k = 1..4: ['3/2', '7/4', '7/4', '7/4']; printed ['3/2', '7/4', '7/4', '7/4']; formula ['3/2', '7/4', '7/4', '7/4']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1))]
+PASS a = 1/2, b = 1/2: certified values = printed values = formula
+a = 0, b = 0: certified optimum for k = 1..4: ['1', '3/2', '3/2', '3/2']; printed ['1', '3/2', '3/2', '3/2']; formula ['1', '3/2', '3/2', '3/2']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 0, 0), (0, 1, 2, 3))]
+PASS a = 0, b = 0: certified values = printed values = formula
+a = 0, b = 1/2: certified optimum for k = 1..4: ['1', '3/2', '3/2', '3/2']; printed ['1', '3/2', '3/2', '3/2']; formula ['1', '3/2', '3/2', '3/2']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 0, 0), (0, 1, 2, 3))]
+PASS a = 0, b = 1/2: certified values = printed values = formula
+a = 0, b = 1: certified optimum for k = 1..4: ['1', '3/2', '3/2', '3/2']; printed ['1', '3/2', '3/2', '3/2']; formula ['1', '3/2', '3/2', '3/2']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 0, 0), (0, 1, 2, 3))]
+PASS a = 0, b = 1: certified values = printed values = formula
+a = 0, b = 2: certified optimum for k = 1..4: ['1', '3/2', '3/2', '3/2']; printed ['1', '3/2', '3/2', '3/2']; formula ['1', '3/2', '3/2', '3/2']
+   an optimal pair of partitions for k = 1..4 (cell labels of LL, LH, HL, HH for buyer A, then B): [((0, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 1, 1), (0, 1, 0, 1)), ((0, 0, 0, 0), (0, 1, 2, 3))]
+PASS a = 0, b = 2: certified values = printed values = formula
+certified linear programs (exact primal and dual points with equal values): 2025
+PASS 2,025 certificates (225 pairs x 9 settings)
+RESULT: PASS

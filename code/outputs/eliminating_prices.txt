@@ -1,0 +1,2 @@
+random instances: 1343 feasible (shortest-path prices verified exactly), 2657 infeasible (negative cycle verified exactly); LP agrees in every case
+RESULT: PASS

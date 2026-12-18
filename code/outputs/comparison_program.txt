@@ -1,0 +1,21 @@
+PASS C_11(3/4) = 1/2
+   C_21 - C_11 = 0.012531407233, closed form 0.012531407233, cut 0.47493720, s0 = 0.47493719
+PASS C_21-C_11 at b=3/4 equals (10-3sqrt11)/4 and the cut is s0
+PASS G(3/4,3) = 23/128
+PASS G(3/4,4) - G(3/4,3) = p^2 (C21-C11) summed over the two split goods = (10-3sqrt11)/128
+PASS Gamma(b) of Corollary 6.3 = 2p^2(C21-C11) of the program at 14 caps in (1/2, 3] (max err 6.2e-11)
+   Figure 2: Gamma(1)=0.7832, kink at b=2.48747 value 1.9482, plateau from b=2.500 value 1.953125 (thousandths)
+PASS Figure 2: zero up to 1/2, plateau 1000/512=1.953125 from b=c+delta=2.5, kink near 2.4875
+PASS large cap (1,1): interleaved value 0.5000000000 = delta+w/6(1-1/(s-1)^2) 0.5000000000, random cuts do not beat it
+PASS large cap (2,1): interleaved value 0.5625000000 = delta+w/6(1-1/(s-1)^2) 0.5625000000, random cuts do not beat it
+PASS large cap (2,2): interleaved value 0.5740740741 = delta+w/6(1-1/(s-1)^2) 0.5740740741, random cuts do not beat it
+PASS large cap (3,2): interleaved value 0.5781250000 = delta+w/6(1-1/(s-1)^2) 0.5781250000, random cuts do not beat it
+PASS large cap (3,3): interleaved value 0.5800000000 = delta+w/6(1-1/(s-1)^2) 0.5800000000, random cuts do not beat it
+PASS large cap (4,3): interleaved value 0.5810185185 = delta+w/6(1-1/(s-1)^2) 0.5810185185, random cuts do not beat it
+PASS large cap (3,1): value 0.562495 < H(4) (unbalanced split is worse, as the bound allows)
+PASS Theorem 7.3: C_st(b) = (1-R)delta + R C_st(a) for fixed cuts, 30 cut pairs x 4 caps (max err 2.2e-16)
+PASS S_22 = 4(C_22(1)-1/2) at the cuts q,r equals J_* (0.1066496801 vs 0.1066496801)
+   random-search maxima of S: {(2, 2): 0.106644, (3, 2): 0.107989, (3, 3): 0.108324, (3, 1): 0.100251, (4, 2): 0.107961}  I=0.100251 J*=0.106650
+PASS random search: S_22 <= J_*, S_32,S_42 <= 11/100, S_33 <= 2I, S_31 <= I
+PASS rounding cuts down loses at most (s+t-2)(u+w)/N (300 random cases, worst ratio 0.183)
+RESULT: PASS

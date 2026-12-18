@@ -1,0 +1,24 @@
+Part A. Theorem 2.2 against the certified optimum over all partition pairs
+PASS full support prior, a = 1/2: first best 2(a + Delta p) + 2 Delta C = 25/14 (direct)
+PASS full support prior (d = 1/14, c_H = 29/336, c_L = 5/168, C = 89/336), a = 1/2, caps ['0', '1/8', '1/4', '1/2'], k = 1..4: certified optimum = first best - loss formula
+PASS full support prior, a = 1/3: first best 2(a + Delta p) + 2 Delta C = 412/243 (direct)
+PASS full support prior (d = 1/27, c_H = 25/324, c_L = 7/108, C = 19/81), a = 1/3, caps ['0', '1/12', '1/6', '1/3'], k = 1..4: certified optimum = first best - loss formula
+PASS full support prior, a = 0: first best 2(a + Delta p) + 2 Delta C = 112/73 (direct)
+PASS full support prior (d = 4/73, c_H = 31/292, c_L = 13/292, C = 17/73), a = 0, caps ['0', '1'], k = 1..4: certified optimum = first best - loss formula
+PASS full support prior, a = 3/4: first best 2(a + Delta p) + 2 Delta C = 150/79 (direct)
+PASS full support prior (d = 5/79, c_H = 21/316, c_L = 19/316, C = 41/158), a = 3/4, caps ['0', '3/16', '3/8', '3/4'], k = 1..4: certified optimum = first best - loss formula
+PASS iid, HH impossible prior, a = 1/2: first best 2(a + Delta p) + 2 Delta C = 23/16 (direct)
+PASS iid, HH impossible prior (d = 0, c_H = 0, c_L = 1/8, C = 3/16), a = 1/2, caps ['0', '1/8', '1/4', '1/2'], k = 1..4: certified optimum = first best - loss formula
+PASS no (LL, LH) profiles prior, a = 1/2: first best 2(a + Delta p) + 2 Delta C = 11/6 (direct)
+PASS no (LL, LH) profiles prior (d = 1/12, c_H = 1/12, c_L = 0, C = 1/4), a = 1/2, caps ['0', '1/8', '1/4', '1/2'], k = 1..4: certified optimum = first best - loss formula
+certified linear programs in Part A: 4950
+Part B. The attaining rules
+PASS full support prior, a = 1/2, caps ['0', '1/8', '1/4', '1/2']: free exchange (2 messages, loss 2 Delta d); priority mixed with the second free rule, variant 'both' (2 messages, loss 2 Delta h(1-t)); priority mixed with free exchange (3 messages, loss 2 Delta d(1-t))
+PASS full support prior, a = 1/3, caps ['0', '1/12', '1/6', '1/3']: free exchange (2 messages, loss 2 Delta d); priority mixed with the second free rule, variant 'both' (2 messages, loss 2 Delta h(1-t)); priority mixed with free exchange (3 messages, loss 2 Delta d(1-t))
+PASS full support prior, a = 3/4, caps ['0', '3/16', '3/8', '3/4']: free exchange (2 messages, loss 2 Delta d); priority mixed with the second free rule, variant 'both' (2 messages, loss 2 Delta h(1-t)); priority mixed with free exchange (3 messages, loss 2 Delta d(1-t))
+PASS iid, HH impossible prior, a = 1/2, caps ['0', '1/8', '1/4', '1/2']: free exchange (2 messages, loss 2 Delta d); priority mixed with the second free rule, variant 'either' (2 messages, loss 2 Delta h(1-t)); priority mixed with free exchange (3 messages, loss 2 Delta d(1-t))
+PASS no (LL, LH) profiles prior, a = 1/2, caps ['0', '1/8', '1/4', '1/2']: free exchange (2 messages, loss 2 Delta d); priority mixed with the second free rule, variant 'both' (2 messages, loss 2 Delta h(1-t)); priority mixed with free exchange (3 messages, loss 2 Delta d(1-t))
+rule checks (dominance, participation, cap, supply, messages, loss): 60
+Part C. The remarks after the theorem
+PASS 2000 random (d, gamma) with t on a grid of 21 points: two-message loss > cap-only loss for 0 < t < 1, equal at t = 0 and 1; flat in t exactly for t <= 1 - d/h
+RESULT: PASS

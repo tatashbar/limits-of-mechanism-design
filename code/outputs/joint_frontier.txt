@@ -1,0 +1,36 @@
+Part A. Theorem 3.1 against the certified optimum over all partition profiles
+PASS n = 2, m = 2, (a, c, v) = (1, 2, 7/2), p0 = 2/3 (p0 r > m p d, r > d/2): caps ['0', '1/3', '1/2', '1', '2'], k = 1..4: certified optimum gain = d B_n(K, t)
+PASS n = 2, m = 2, (a, c, v) = (1, 3/2, 2), p0 = 1/2 (p0 r = m p d, r > d/2): caps ['0', '1/3', '1/2', '1', '2'], k = 1..4: certified optimum gain = d B_n(K, t)
+PASS n = 2, m = 2, (a, c, v) = (1, 2, 4), p0 = 2/3 (p0 r = m p d, r = d/2): caps ['0', '1/3', '1/2', '1', '2'], k = 1..4: certified optimum gain = d B_n(K, t)
+PASS n = 3, m = 2, (a, c, v) = (1, 2, 7/2), p0 = 2/3 (p0 r > m p d, r > d/2): caps ['0', '1/3', '1/2', '1', '2'], k = 1..4: certified optimum gain = d B_n(K, t)
+PASS n = 2, m = 3, (a, c, v) = (1, 2, 5/2), p0 = 1/2 (p0 r > m p d, r > d/2): caps ['0', '1/3', '1/2', '1', '2'], k = 1..4: certified optimum gain = d B_n(K, t)
+Part B. Section 3.2
+   I(1/2) = 108945/524288 = 0.207796
+PASS I(1/2) = p(5q^4 - 10q^9) = 108945/524288 > 0
+PASS f_{1/2}(l) = 1 - q^l - l p q^(l-1)/2 for l = 1..11
+PASS I(0), I(1/100), I(1/20) < 0
+PASS I is linear between consecutive breakpoints 0, 1/10, 1/9, ..., 1/2, 1 (eight points per segment)
+PASS 300 random (n, m, p), all k <= m + 2, t in {0, 1/3, 1/2, 1}: loss maximal iff k = 1 or b = 0, zero iff k >= m + 1 and b >= a, joint loss > each single loss for 0 < K < m, 0 < t < 1
+Part C. Section 3.3
+   (a, c, v) = (1, 2, 4), p0 = 1/5: p0 r = 1/5 < m p d = 8/5; certified optimum gain at b = 0, k = m: 46/25
+PASS mass condition needed: gain 46/25 >= m p d - p0 r = 7/5 > 0 (Theorem 3.1 would give 0)
+   L = 1 (n = 3): pooled rule gain 1.317337, Theorem 3.1 value 1.342975, (1-p)^L < 2 - 1/(1-lambda): False
+PASS L = 1: pooled rule dominant, gain = 2 d f_1(L) + p(d - r)(2q - q^2) exactly
+PASS L = 1: pooled rule beats the Theorem 3.1 value exactly when L >= 3
+   L = 2 (n = 5): pooled rule gain 2.182721, Theorem 3.1 value 2.191022, (1-p)^L < 2 - 1/(1-lambda): False
+PASS L = 2: pooled rule dominant, gain = 2 d f_1(L) + p(d - r)(2q - q^2) exactly
+PASS L = 2: pooled rule beats the Theorem 3.1 value exactly when L >= 3
+   L = 3 (n = 7): pooled rule gain 3.007334, Theorem 3.1 value 3.000521, (1-p)^L < 2 - 1/(1-lambda): True
+PASS L = 3: pooled rule dominant, gain = 2 d f_1(L) + p(d - r)(2q - q^2) exactly
+PASS L = 3: pooled rule beats the Theorem 3.1 value exactly when L >= 3
+   L = 4 (n = 9): pooled rule gain 3.793154, Theorem 3.1 value 3.773224, (1-p)^L < 2 - 1/(1-lambda): True
+PASS L = 4: pooled rule dominant, gain = 2 d f_1(L) + p(d - r)(2q - q^2) exactly
+PASS L = 4: pooled rule beats the Theorem 3.1 value exactly when L >= 3
+PASS (1 - p)^L < 2 - 1/(1 - lambda) first holds at L = 3
+PASS exact alternative, r/d = 1/10, n = 2, m = 2, b = 1, k = 2: certified optimum gain 10/11 = alternative 10/11
+PASS exact alternative, r/d = 1/10, n = 2, m = 2, b = 1, k = 3: certified optimum gain 215/121 = alternative 215/121
+PASS exact alternative, r/d = 1/3, n = 2, m = 2, b = 1/2, k = 2: certified optimum gain 3/10 = alternative 3/10
+PASS exact alternative, r/d = 1/3, n = 2, m = 2, b = 3/2, k = 2: certified optimum gain 3/5 = alternative 3/5
+PASS exact alternative, r/d = 1/3, n = 3, m = 2, b = 1, k = 2: certified optimum gain 87/100 = alternative 87/100
+PASS exact alternative, r/d = 1/3, n = 2, m = 3, b = 2, k = 2: certified optimum gain 116/225 = alternative 116/225
+RESULT: PASS

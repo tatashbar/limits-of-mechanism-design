@@ -1,0 +1,4 @@
+PASS partitions into at most k cells = sum of Stirling numbers = the generator used by the programs (N, k <= 6)
+PASS Bell(4) = 15 partitions of the four binary types, Bell(3) = 5 of the three target types (m = 2)
+PASS 60 random instances: n(m+1)A variables, (m+n)A + sum_i N_i A rows, plus nA rows with rescission
+RESULT: PASS

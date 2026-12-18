@@ -1,0 +1,4 @@
+   2250 maximal tables with H/B<=2: smallest value of min cell (x+y) - z/2 = 1.267e-03
+   tables with H/B>2 (information only): smallest margin = 2.979e-03
+PASS Lemma 7.2 holds on all random maximal tables with H/B <= 2
+RESULT: PASS

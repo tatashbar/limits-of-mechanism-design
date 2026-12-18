@@ -1,0 +1,6 @@
+max x + y s.t. x + 2y <= 4, 3x + y <= 6: 14/5 (expected 14/5)
+fractional example: 73/315 (expected 73/315 )
+degenerate cycle example: 2 (expected 2)
+infeasible primal point and infeasible dual point rejected: True
+primal point with a negative coordinate rejected: True
+RESULT: PASS

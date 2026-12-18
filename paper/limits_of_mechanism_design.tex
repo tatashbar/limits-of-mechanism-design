@@ -1,0 +1,1207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\operatorname{Bin}}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{{\normalsize The Limits of Economic Policy --- Research Series, Paper VII\thanks{This paper is Paper VII of the research series \emph{The Limits of Economic Policy}. All seven papers of the series are work in progress; for the most recent version of each, readers should check its GitHub repository: Paper~I, \emph{The Limits of Economic Reform}, \url{https://github.com/tatashbar/limits-of-economic-reform}; Paper~II, \emph{The Limits of Rational Expectations}, \url{https://github.com/tatashbar/limits-of-rational-expectations}; Paper~III, \emph{The Limits of Policy Counterfactuals}, \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}; Paper~IV, \emph{The Limits of Economic Aggregation}, \url{https://github.com/tatashbar/limits-of-economic-aggregation}; Paper~V, \emph{The Predictive Limits of Nash Equilibrium}, \url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}; Paper~VI, \emph{The Limits of Market Stability}, \url{https://github.com/tatashbar/limits-of-market-stability}; Paper~VII, \emph{The Limits of Mechanism Design}, \url{https://github.com/tatashbar/limits-of-mechanism-design}.}}\\[1.2ex] The Limits of Mechanism Design\\[0.6ex] \large Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 18 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-mechanism-design}.}}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent What surplus can a seller of several goods deliver when each buyer sends one of $k$ messages and no realized payment may exceed a cap $b$? Dominance and participation are required against every opposing message, in expectation over the mechanism's lottery. For $n$ buyers with additive values in $\{a,1\}$, $a<1$, on $m$ goods, no retention value and a full-support prior, full efficiency with lotteries is possible if and only if $k\ge 2^{\lceil m(n-1)/n\rceil}$ and $b\ge a\,m(n-1)/n$. When each buyer has at most one target good, two inequalities on the primitives give an exact joint frontier: requests are spread evenly across goods and served by lotteries up to the share the cap allows. We find the least cancellation penalty keeping this optimum credible. With continuous premia, under stated conditions and for $m\ge n$, we compute the value of the first extra message per buyer at every cap; for two buyers with uniform premia it is linear over a range of binding caps. For two such buyers with independent uniform values on the other goods, under stated conditions, every finite alphabet reduces to scalar comparison programs, and a five-message example is solved through a quartic equation, with a rational certificate checked by a program. This is Paper~VII of the series ``The Limits of Economic Policy'', which has seven papers; the footnote on page~1 lists them with their repositories. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} D44, D82, D47, C61. \quad \textbf{Keywords:} mechanism design, limited communication, budget constraints, multi-item auctions, lotteries, welfare, credible commitment.
+
+% ---------------------------------------------------------------- introduction
+\section*{Introduction}
+
+A seller of several indivisible goods wants to maximize total surplus. Each buyer can send only one of $k$ messages, and no realized payment may exceed a common cap $b$. Both limits are familiar on their own: few bids per bidder, and budgets that rule out the prices an efficient auction would charge. We ask what the two limits cost together, and how much one more message buys when the cap binds. Section~\ref{g:sec1} sets out the model: simultaneous messages, a lottery over feasible allocations, and transfers in $[0,b]$ in every draw; dominance and participation are required against every opposing message profile, in expectation over the mechanism's lottery, and we evaluate the specified weakly dominant strategies with their tie choices. The results are the following.
+\begin{enumerate}
+\item With finite type sets, an outcome is implementable with pure reporting strategies if and only if it factors through one partition of each buyer's types into at most $k$ cells and satisfies linear incentive, participation, supply and cap constraints (Theorem~\ref{g:thm1.1}); restricting to pure reporting does not lower the optimal surplus.
+\item For binary values (Section~\ref{g:sec2}), the exact threshold for full efficiency is stated below (Theorem~\ref{g:thm2.1}); for two buyers and two goods we give the whole frontier in the cap and the number of messages (Theorem~\ref{g:thm2.2}).
+\item When each buyer has at most one target good and the two inequalities \eqref{g:eq2} hold, the exact gain over keeping the goods, at every cap and every message limit, is $d\,\mathcal B_n(K,t)$: each buyer requests single goods, requests are spread as evenly as possible across goods, and each request is served by lottery up to the share $t=\min(1,b/a)$ that the cap allows (Theorem~\ref{g:thm3.1}). Section~\ref{g:sec3.3} shows that each of the two inequalities is needed, the second as a uniform cutoff over market sizes.
+\item Under \eqref{g:eq2}, if the seller can cancel contracts before the lottery is drawn, the least penalty per cancelled contract that recovers the static optimum is $(ct-b)_+$ for $k\ge2$ (Theorem~\ref{g:thm4.1}).
+\item With a continuum of values, a low type uniform on $[0,a]^m$ and the mass condition \eqref{g:eq7}, the frontier extends to ordered premia and to identically distributed buyers whose premia are nearly constant, for $k\le m+1$ (Theorems~\ref{g:thm5.2} and~\ref{g:thm5.3}). For two buyers and large caps every alphabet is solved good by good (Theorem~\ref{g:thm5.4}); on each good this is the interleaved priority rule of Blumrosen, Nisan and Segal (2007), and what is added is the allocation of a total number of marks across goods, including messages that pool targets. With a nonconstant premium, moving from $m+1$ to $m+2$ messages raises the optimum if and only if the share $z$ that the cap allows exceeds $1/n$ (Proposition~\ref{g:prop5.5}).
+\item Under the assumptions of Theorem~\ref{g:thm5.3} with an atomless premium, the first additional message per buyer is priced exactly at every cap when $m\ge n$ (Theorem~\ref{g:thm6.1}); with $h$ additional messages per buyer the formula is exact when $nh\le m$ and an upper bound otherwise. For two buyers with uniform premia, Corollary~\ref{g:cor6.3} gives a closed form, stated below.
+\item For two buyers with uniform premia, $u\ge p(u+w)$, \eqref{g:eq7} and independent uniform values on the other goods, every finite alphabet reduces to scalar comparison programs and a two-budget dynamic program (Theorem~\ref{g:thm7.1}); for $a/2\le b\le a$ and $k\ge m+1$ one choice of intervals is optimal for all such caps (Theorem~\ref{g:thm7.3}); and a five-message example is solved through a quartic equation (Theorem~\ref{g:thm7.4}), with a rational Bernstein certificate and decimal bounds computed by a program.
+\item When the low type is scarce, an example shows that the marginal value of a message can rise before it falls (Proposition~\ref{g:prop8.1}); with arbitrarily correlated finite types, $m\ge n$ and $k\ge m+1$, the optimum is a linear program (Theorem~\ref{g:thm8.2}). For piecewise polynomial densities of independent buyers, or a joint density affine in each buyer's vector, the exact optimum is algebraic and computable by real quantifier elimination, without a bound on the running time (Theorem~\ref{g:thm9.1}), and Proposition~\ref{g:prop9.2} gives a rational polynomial density with a transcendental optimal gain.
+\end{enumerate}
+
+\paragraph{Efficiency for any binary market.}
+With $n$ buyers, $m$ goods, no retention value and a full-support prior on $\{a,1\}^{nm}$, $0\le a<1$, full efficiency with randomized allocations is possible precisely when
+\[
+  k\ge 2^{\lceil m(n-1)/n\rceil}\quad\text{and}\quad b\ge a\,m(n-1)/n
+\]
+(Theorem~\ref{g:thm2.1}). Random priority removes the rounding in the cap: deterministic allocations need $b\ge a\lceil m(n-1)/n\rceil$. The message requirement is the same in both cases.
+
+\paragraph{The first ranking message.}
+Two buyers can pass or name one of $m$ goods. Each targets a particular good with probability $p$ and values it uniformly on $[c+u,c+u+w]$. The seller retains a good at value $c$. A buyer without a target has values uniform on $[0,a]^m$, and a buyer with a target has its other values in $[0,a]$; buyers are independent. Assume $m\ge2$, $c-a\ge u+w$, $p_0(c-a)\ge(m+1)p(u+w/2)$ with $p_0=1-mp$, $u\ge p(u+w/2)$, and static commitment. Under these conditions (Corollary~\ref{g:cor6.3}), for $a/2<b\le a$ the exact gain in raw surplus from increasing each alphabet from $m+1$ to $m+2$ is
+\[
+ \frac{p^2w(2b-a)}{(\sqrt{c+u}+\sqrt{c+u+w})^2}.
+\]
+The buyers split different goods into low and high requests. The same cutoff applies against every rival message.
+
+\paragraph{Limits.}
+Every result is for the stated model: simultaneous messages, the specified weakly dominant strategies with their tie choices (other equilibria may be inefficient; Proposition~\ref{g:prop9.2} shows that an adversarial choice among dominant strategies can remove the whole gain), and dominance and participation in expectation over the mechanism's lottery. A buyer may pay in a draw in which it receives nothing; requiring participation in every draw can change the results. The exact frontiers hold on narrow domains: binary values with full support (Theorem~\ref{g:thm2.1}) or two buyers and two goods with two symmetries (Theorem~\ref{g:thm2.2}); one target good per buyer under \eqref{g:eq2}; for continuous values a low type uniform on the whole cube $[0,a]^m$, independent buyers, the mass condition \eqref{g:eq7} and, from Theorem~\ref{g:thm5.3} on, nearly constant premia; Sections~\ref{g:sec5.3}, \ref{g:sec6} and~\ref{g:sec7} are for two buyers with uniform premia. Cancellation is pre-draw rescission of whole contracts at a stated penalty, with the seller honoring when indifferent; the post-draw result is shown for single-price menus only. Closed forms exist only for the first extra message and for one five-message example; for other alphabets Theorem~\ref{g:thm7.1} is a finite optimization, and the algebraic method of Section~\ref{g:sec9} is described, not carried out. Some printed values rest on exact computations by programs, as stated where they appear.
+
+\paragraph{Earlier work.}
+The cycle conditions for implementation with quasi-linear utility are due to Rochet (1987), and Mualem (2014) gives a negative-cycle test with publicly known budgets; Conitzer and Sandholm (2002) show that randomized dominant-strategy design on finite type sets, without side payments, is a linear program. For one good and two bidders with $k$ possible bids, Blumrosen, Nisan and Segal (2007) show that priority rules with threshold strategies are welfare optimal and compute the loss for uniform values; per good, our Theorem~\ref{g:thm5.4} uses their interleaved rule. Kos (2012) derives necessary conditions for welfare- and revenue-maximizing auctions when each bidder can send one of finitely many messages, and shows that a seller who distributes a fixed number of messages across bidders spreads them evenly; Blumrosen and Feldman (2013) study implementability with a restricted action space, Mookherjee and Tsumagari (2014) mechanism design with communication constraints, and Nisan and Segal (2006) and Fadel and Segal (2009) the communication needed for efficient allocation. Auctions for buyers with financial or liquidity constraints are studied by Laffont and Robert (1996) and Maskin (2000); Pai and Vohra (2014) derive revenue-maximizing and constrained-efficient auctions when budgets are private information and implement them by a modified all-pay auction, Che, Gale and Kim (2013) show that random assignment, with resale, can outperform the competitive market in utilitarian efficiency when agents are budget constrained, and Feng and Hartline (2018) give the Bayesian optimal dominant-strategy mechanism for two bidders with uniform values and a public budget. Selling service probability at increasing prices is priority pricing (Wilson, 1989), and Iwasaki et al.\ (2015) apply quantifier elimination to mechanism design with a public budget. What this paper adds is exact surplus frontiers when a per-buyer message limit and a cap on realized payments act together in markets with several goods: the binary efficiency threshold, the joint frontier for one target good per buyer, the least credible penalty under cancellation, the value of extra ranking messages, a finite program for every alphabet with two uniform buyers, and an algebraic method for piecewise polynomial densities. Section~\ref{g:sec11} gives the comparisons.
+
+\paragraph{Order of the text.}
+Section~\ref{g:sec1} gives the model and the finite implementation test, Section~\ref{g:sec2} binary values, Section~\ref{g:sec3} the frontier for one target good per buyer and Section~\ref{g:sec4} cancellation. Section~\ref{g:sec5} turns to correlated participation and continuous values; Sections~\ref{g:sec6} and~\ref{g:sec7} price extra ranking messages and reduce every finite alphabet for two buyers. Section~\ref{g:sec8} treats a scarce low type and correlated information, Section~\ref{g:sec9} more general densities, and Section~\ref{g:sec10} the computations. Section~\ref{g:sec11} relates the results to earlier work. Appendix~\ref{g:appA} is a separate revenue example, with specialists and one flexible buyer, that has neither caps nor message limits. Section~\ref{g:sec12} states what is proved, what is computed and what remains open, and how this work was carried out.
+
+\section{What the institution can implement}\label{g:sec1}
+There are $n\ge1$ risk-neutral buyers and $m\ge1$ indivisible goods. The seller has a public value $c\ge0$ per retained good. Each buyer observes only its own additive vector $w_i\in T_i\subseteq[0,V]^m$, with $0\le c\le V$ and $V>0$. The joint law is common knowledge and specified in each result. An allocation is a disjoint assignment of subsets, with unassigned goods retained. There is no unit-demand constraint. Buyer $i$ receives value $w_i\cdot X_i$ and pays $P_i$. The seller receives the payments and the value of retained stock. The institution maximizes the sum of all utilities, each with weight one. The seller can be bound to the announced policy in the static problem. There is no separate seller profit or participation constraint.
+
+The designer first commits to the scheme. After types are observed, each buyer sends one simultaneous message in a fixed alphabet $S_i$ of size at most the integer $k\ge1$. The mechanism then draws a feasible allocation and enforces the transfers. Each realized payment lies in $[0,b]$, $b\ge0$. Cash transfers balance exactly in each realization. Buyers can decline participation for zero utility. The alphabet counts all messages used to trade or pass within the mechanism. Withdrawal is only an outside option, never an extra on-path signal. Incentives and participation are required against every opponents' message profile, averaging only over the mechanism's lottery. There is no conditioning a deviation on a subsequent draw. We evaluate the specified weakly dominant strategies, including their tie choices. Other equilibria need not be efficient.
+
+Define $x_{ij}(s)=\mathbb E[X_{ij}\mid s]$, $p_i(s)=\mathbb E[P_i\mid s]$ and $q_i(s)=\sum_jx_{ij}(s)$. In raw units surplus is
+\[
+ S=mc+\mathbb E\sum_{i,j}(w_{ij}-c)x_{ij}(s),\qquad
+ S_{\mathrm{FB}}=\mathbb E\sum_j\max\{c,w_{1j},\ldots,w_{nj}\}.
+\]
+Set $W=S/(mV)$ and $L=(S_{\mathrm{FB}}-S^*)/(mV)$, where $S^*$ is the optimum, or supremum if unattained. Below, $\mathcal L=mVL$ and $G=S^*-mc$ keep calculations in raw units. The planner sees types and relaxes reporting, incentive and commitment constraints. Feasibility and the cap remain, and zero transfers work. Revenue alone would be $\mathbb E\sum_i p_i$; Appendix~\ref{g:appA} treats a separate revenue example.
+
+\begin{theorem}[Finite implementation test]\label{g:thm1.1}
+For finite $T_i$, choose a partition into at most $k$ cells for each buyer, with cell labels $\sigma_i(w_i)$. A randomized outcome in expected allocations and payments is implementable with pure (deterministic) reporting strategies if and only if it factors through some such partitions and satisfies, at every message profile, $x\ge0$, $\sum_i x_{ij}\le1$, $0\le p_i\le b$ and
+\begin{equation}\label{g:eq1}
+ w_i\cdot x_i(s,u)-p_i(s,u)\ \ge\
+ \max\{0,\ w_i\cdot x_i(z,u)-p_i(z,u)\}
+\end{equation}
+for every $i,w_i$, $s=\sigma_i(w_i)$, $u\in S_{-i}$ and $z\in S_i$. Empty labels can be removed. For other finite physical constraints replace the supply inequalities by membership in the convex hull of feasible allocations. By the paragraph on mixed reporting below, restricting to pure reporting strategies does not lower the optimal surplus.
+\end{theorem}
+\begin{proof}
+A pure strategy partitions types before rival messages are known. Taking conditional means yields precisely the displayed constraints. Conversely draw independently for each good from the buyer probabilities and assign residual probability to retention. More general feasible sets use a convex decomposition instead. Charge each $p_i$ deterministically, even when a buyer loses. This respects the cap in every draw. Inequality \eqref{g:eq1} checks the outside option and all deviations, including distributions over messages by linearity. A direct description indexed by types is usable only when its outcome table factors through the allowed cells. Under that condition transmitting just the cell labels implements it. Separate compression for each possible opposing message can require a larger alphabet.
+\end{proof}
+
+For a fixed profile of partitions the conditions of Theorem~\ref{g:thm1.1} are linear in the expected allocations and payments, so the best outcome for that profile is a linear program. Conitzer and Sandholm (2002, Theorem~3) show that randomized dominant-strategy mechanism design on finite type sets, without side payments, is solved by linear programming. The theorem adds the outer choice of one partition per buyer, which must serve against every opposing message.
+
+\paragraph{Eliminating prices.}
+For fixed $i,u$ make nodes for the messages and a root $o$. An arc $z\to s$ has length $\min_{w:\sigma_i(w)=s}w\cdot(x_i(s,u)-x_i(z,u))$. Put arcs $s\to o$ of length zero and $o\to s$ of length $\min(b,\min_{w:\sigma_i(w)=s}w\cdot x_i(s,u))$. With $p_o=0$, each arc bounds the head price minus the tail price. Feasibility is equivalent to absence of a negative directed cycle. Necessity follows by summing, and shortest distances from $o$ give feasible prices by the triangle inequalities. This is the usual difference-constraint test, with participation, nonnegative payments and public caps included. Cycle conditions of this kind for quasi-linear utility are due to Rochet (1987); Gui, M\"uller and Vohra (2004) treat multidimensional types, and Mualem (2014, Theorems~2 and~3) gives negative-cycle characterizations of dominant-strategy implementation with budgets, under conditions that include publicly known budgets.
+
+\paragraph{What changes under mixed reporting.}
+For a fixed stochastic reporting kernel the conditional outcome no longer factors through a deterministic partition. Under the requirement that a mixed strategy be optimal against \emph{each} pure opposing message profile, every support message maximizes utility at every such profile. With independent private coins, sample one pure message for each type in advance. Every resulting selection from the supports remains dominant and individually rational, and the original expected surplus is the average of these pure outcomes. A selection reaches at least that average. For measurable types and finite alphabets use one independent uniform seed per buyer and the inverse cumulative rule omitting zero entries. This preserves typewise supports, and integration gives the same bound. The argument does not apply to Bayesian best responses or private recommendations.
+
+\section{Binary values without a retention premium}\label{g:sec2}
+Here $c=0$ and $V=1$. Buyers may value both goods highly and may receive both. The notation of this section is local: the letters $C$, $d$, $h$, $L$ and $H$ below have other meanings elsewhere in the text, and $c_H,c_L$ are probabilities, not retention values.
+
+\subsection{The exact efficiency threshold on a binary cube}\label{g:sec2.1}
+Consider $n\ge 1$ buyers, $m\ge 1$ distinct goods and any full-support prior on $\{a,1\}^{nm}$ with $0\le a<1$. There are no constraints on bundles beyond one unit per good. Denote the two values by $L=a$ and $H=1$. Buyers have the same cap $b\ge 0$ and message budget $k\ge 1$. The results in this section use raw expected surplus and its loss. A common normalization divides both by the same denominator.
+
+\begin{theorem}[Binary efficiency threshold]\label{g:thm2.1}
+Under the assumptions of this subsection (a full-support prior on $\{a,1\}^{nm}$ with $0\le a<1$, no retention value, a common cap $b$ and message budget $k$), write $D_\star=m(n-1)/n$. With randomized allocations (lotteries), full efficiency holds exactly when
+\[
+        k\ge 2^{\lceil D_\star\rceil}
+        \quad\text{and}\quad b\ge aD_\star.
+\]
+For deterministic allocations replace the cap threshold by $a\lceil D_\star\rceil$. The communication threshold is unchanged.
+\end{theorem}
+
+\begin{proof}
+Call a buyer's report informative about a good if every message used by that buyer fixes its value on that good. If two buyers fail this test for the same good, select one ambiguous message for each. Hold all remaining buyers at all-low types. The resulting message profile can arise with either of the first two buyers as unique high valuer of that good. Both profiles have positive probability. Even a lottery cannot pick the unique high buyer with probability one in both profiles. Hence at least $n-1$ buyers must be informative on each good. A buyer informative on $s$ goods needs at least $2^s$ messages since all bit strings occur. Since at least $m(n-1)$ buyer-good pairs are informative, some buyer is informative on at least $\lceil m(n-1)/n\rceil$ goods, and every buyer has the same budget $k$.
+
+Let $q_i$ be buyer $i$'s expected number of goods at the all-low profile. Against all-low opponents, deviating to the all-high report would obtain all $m$ goods under efficiency. The low type's incentive constraint, nonnegative payments and the cap imply $a(m-q_i)\le b$. Use $\sum_i q_i\le m$ to get $b\ge aD_\star$. For a deterministic allocation some $q_i\le\lfloor m/n\rfloor$, yielding the stronger bound.
+
+Write $m=nf+r$ with $0\le r<n$. On $nf$ goods use fixed priority orders with each buyer last on exactly $f$ goods. Only buyers before the last report their bits. The first high report takes the good at charge $a$. If none is high, the last buyer takes it for free. On each remaining good collect all bits and choose a uniformly random order after reports, ignoring its last bit. The same allocation and provisional charges apply. For every order, a pivotal low buyer weakly prefers to pass and a pivotal high buyer prefers to claim. The last buyer cannot affect the outcome. Additivity gives dominance and participation across goods. To enforce the realized cap, charge each buyer the deterministic conditional mean of the provisional charges given all reports. This preserves utilities in expectation at every report profile. The charge is at most
+\[
+ a\bigl((n-1)f+r(1-1/n)\bigr)=aD_\star
+\]
+since a buyer pays provisionally only when earlier than last. Each buyer reports $(n-1)f+r=\lceil D_\star\rceil$ bits. Every good goes to a high buyer whenever one exists. Fixing the orders on the last $r$ goods also gives a deterministic implementation at cap $a\lceil D_\star\rceil$. This argument includes $a=0$ and $n=1$. If values coincide ($a=1$), any fixed complete allocation for free is efficient.
+\end{proof}
+
+The message bound is a counting argument of the kind used for the communication requirements of efficient allocation (Nisan and Segal, 2006); Fadel and Segal (2009) study how incentives raise the communication needed. Charging every buyer a deterministic mean payment, whether or not it wins, is a charge of the all-pay kind; auctions for buyers with financial or liquidity constraints are studied by Laffont and Robert (1996) and Maskin (2000), and Pai and Vohra (2014) implement constrained-efficient auctions with private budgets by a modified all-pay auction.
+
+\subsection{An exact frontier with two buyers and two goods}\label{g:sec2.2}
+Keep $0\le a<1$ and let the two buyers be $A,B$. Here the prior is invariant under exchanging buyers and under exchanging the two goods for both buyers. Write $*$ for either value and $P(S,T)$ for the probability of the indicated pair of types or events. Set
+\[
+\begin{aligned}
+ p&=P(H*,**), & C&=P(L*,H*), & d&=P(HH,LL),\\
+ c_H&=P(HH,LH), & c_L&=P(LL,LH), & \gamma&=\min\{c_H,c_L\},\qquad h=d+\gamma.
+\end{aligned}
+\]
+The two symmetries permit arbitrary marginal high probability, dependence between goods and dependence between buyers. They include independent draws from a common type distribution with equal probabilities for $HL$ and $LH$, as well as mixtures with both buyers sharing the same draw.
+
+\begin{theorem}[Exact frontier for two buyers and two goods]\label{g:thm2.2}
+Set $\Delta=1-a$ and $t=\min\{1,b/a\}$ for $a>0$, with $t=1$ for $a=0$. For every prior with the two symmetries above, the first best is $2(a+\Delta p)+2\Delta C$, and the exact raw surplus loss is
+\[
+ \mathcal L_{\mathrm{bin}}(b,k)=2\Delta
+ \begin{cases}
+      C,                  & k=1,\\
+      \min\{d,h(1-t)\},    & k=2,\\
+      d(1-t),             & k\ge 3 .
+ \end{cases}
+\]
+\end{theorem}
+
+The formula has the following consequences. Under full support and $0<t<1$, the two-message loss strictly exceeds the loss from the cap alone. Two messages suffice without a binding cap. At $t=0$ the cap alone accounts for the entire two-message loss. In particular, the value of the third message is zero at both endpoints and strictly positive in between. For $k=2$ under full support the optimum switches at $t=1-d/h$ and is flat in the cap below this point. If $h=0$, the formula directly gives zero loss for $k\ge 2$.
+
+For simplicity take full support throughout the proof. The same value follows for zero masses by continuity with all four types retained in the incentive constraints, mixing in an arbitrarily small uniform prior. Indeed every mechanism's expected surplus changes by at most twice the mixture weight.
+
+\begin{proof}
+\emph{Bounds.} A fixed complete allocation has expected surplus $2(a+\Delta p)$ by symmetry. For each good the chance that the designated recipient is low and the other high is $C$. This proves the first-best and one-message claims. For a strict winner, call one minus its allocation probability its error. Each unit of error costs at least $\Delta$ in that profile even if the good is sometimes discarded.
+
+Let $Q_i$ denote the expected number of goods at the profile where $i$ is $HH$ and the other is $LL$. As before, $q_i$ is its expected quantity when both are $LL$. For $a>0$, dominance for $LL$ against a deviation to $HH$ gives $Q_i\le q_i+b/a$. Therefore
+\[
+ (2-Q_A)+(2-Q_B)\ge 2(1-t)
+\]
+by $q_A+q_B\le 2$ and nonnegative errors. This last bound is automatic for $a=0$. Each of these two profiles has mass $d$, proving the unrestricted-message lower bound on loss.
+
+To prove the two-message bound, assume $t<1$ as the alternative bound is zero. Let $E=(2-Q_A)+(2-Q_B)$ be the total error at the two opposite extremes. Put $U_1=HL$, $U_2=LH$. Let $R$ be the sum of errors over the eight profiles with one type $U_j$ and the other either $LL$ or $HH$. Each has a single strict winner on one good and mass at least $\gamma$. Total loss is therefore at least $\Delta(dE+\gamma R)$. Call a buyer separated if $LL$ and $HH$ use different messages.
+
+\emph{Neither buyer separated.}
+The two extreme profiles induce identical outcomes, so $E\ge2$.
+
+\emph{One buyer separated.}
+Suppose $A$ pools $LL,HH$ and $B$ separates. Then $Q_A=q_A$, so $E\ge 2-t$. We claim $R\ge 1$. Take a $U_j$ that $A$ pools with $LL,HH$, if one exists. If $B$ pools $U_j$ with $LL$, the two profiles $(U_j,LL),(LL,U_j)$ have identical messages and opposite strict winners on good $j$. If $B$ pools $U_j$ with $HH$, use $(U_j,HH),(HH,U_j)$ and the other good. Each conflict forces at least one error in sum.
+
+If $A$ pools neither $U_j$ with $LL,HH$, the same conflicts work because $A$'s allocation is then identical at its two messages for each fixed opponent message. To see this, let $z$ be the change in $A$'s allocation vector from the extreme message to the message for $U_1,U_2$ and $w$ the payment change. For $s=z_1+z_2$, the four incentive constraints imply
+\[
+ \max\{as,s\}\le w\le \min\{U_1\cdot z,U_2\cdot z\}
+ \le (1+a)s/2 .
+\]
+Hence $s=w=0$ and $z=0$ since $a<1$. Even if $B$'s allocation varies, the two opposite winners' probabilities sum to at most one by feasibility. Now $dE+\gamma R\ge 2d-dt+\gamma$. If $\gamma\ge dt$ this is at least $2d$. If $\gamma<dt$, it exceeds $2(d+\gamma)(1-t)$ since the difference is $dt-\gamma+2\gamma t$.
+
+\emph{Both buyers separated.}
+Label the $LL$ message zero and the $HH$ message one. We show $R\ge 2(1-t)$. If both buyers use a common message for their own two types $U_1,U_2$ (possibly different messages across buyers), then against $LL$ their respective sums of winning probabilities on goods $1,2$ are at most $q_i+t$. Thus the four profiles with one $LL$ already contribute at least $4-q_A-q_B-2t\ge 2(1-t)$ to $R$.
+
+If only $A$ splits $U_1,U_2$, suppose first that $B$ uses zero for both. Profiles $(LL,U_j)$ contribute $2-q_B$ and $(HH,U_j)$ contribute $2-Q_A$ summed over $j$, giving at least $2-t$. If $B$ uses one for both, profiles $(LL,U_j)$ contribute $2-Q_B$. Write $U_r$ for the type that $A$ sends to zero and $U_s$ for the other. Profile $(U_r,LL)$ contributes at least $1-q_A$. Profiles $(U_s,HH),(HH,U_s)$ have the same messages and opposite strict winners on good $r$, contributing at least one more. The total is at least $2-t$.
+
+Finally if both split, they report individual bits. If they report the same bit, one pair $(U_j,LL),(LL,U_j)$ collides at zero and another pair $(U_{3-j},HH),(HH,U_{3-j})$ collides at one. Thus $R\ge 2$. If they report opposite bits, relabel so that $A$ reports good 1. At $(HH,LL)$ the error on good 1 repeats at $(HL,LL)$, while the error on good 2 repeats at $(HH,HL)$. At $(LL,HH)$ the error on good 1 repeats at $(LH,HH)$ and that on good 2 at $(LL,LH)$. Thus $R\ge E\ge2(1-t)$. This proves the assertion in every separated case, giving $dE+\gamma R\ge2h(1-t)$ and completing the global bound.
+
+\emph{Attainment.}
+Call $(1\text{ to }A,2\text{ to }B)$ the initial allocation and its reversal the exchange. Use the following rules.
+\begin{enumerate}
+\item In the free exchange rule, exchange if $A$ is $LH$ or $B$ is $HL$. Each reports just whether it wants the exchange. A buyer is pivotal only when the other does not request it, and exactly the displayed types strictly prefer exchange. The only errors occur at $(HH,LL)$ and $(LL,HH)$, one each.
+\item In a second free rule each buyer reports whether its initial good is high. Keep the initial allocation if either says yes when $c_H\le c_L$, or only if both say yes when $c_H>c_L$. Exchange otherwise. When pivotal, a buyer with a high initial good weakly prefers to keep it, and one with a low initial good weakly prefers to exchange. In the first variant the only errors are on good 1 at $(L*,HH)$ and good 2 at $(HH,*L)$. In the second variant the only errors are on good 1 at $(H*,LL)$ and good 2 at $(LL,*H)$. Each indicated event has mass $h$ in the variant selected.
+\item In the priority rule each reports the same bit as in the second rule. A high report keeps the initial good at charge $a$, and a low report passes it to the other buyer for free. The other good is unaffected by this decision. This rule is efficient and truthful.
+\end{enumerate}
+All three rules satisfy participation. Mix the priority rule with probability $t$ and a free rule with probability $1-t$ after receiving the messages. Charge the deterministic mean, namely $ta$ for a high initial bit and zero otherwise, in every realization. This preserves dominance and expected participation and respects $b$. Mixing with the second rule takes two messages, giving loss $2\Delta h(1-t)$. The first rule alone also takes two messages, giving loss $2\Delta d$. Mixing priority with the first rule needs just three messages via the common refinement $\{LL,LH,H*\}$ for $A$ and $\{LL,HL,*H\}$ for $B$. Any deviation in this refinement induces a deviation or no change in each constituent rule. This gives loss $2\Delta d(1-t)$, as required.
+\end{proof}
+
+\paragraph{Randomization and participation.}
+For deterministic allocations and $b<a$, the integer constraints $Q_i-q_i\le b/a<1$ force $Q_i\le q_i$. Thus the optimal deterministic loss for every $k\ge 2$ is exactly $2\Delta d$ by free exchange, even if payments can be randomized. Under full support, lotteries strictly help for $k\ge 3$ whenever $0<b<a$, and for $k=2$ precisely when $1-d/h<b/a<1$ for $a>0$. Participation is evaluated over the allocation lottery at each opponent report. A deterministic mean charge can be positive in a realization in which the paying buyer receives nothing.
+
+\subsection{Exact values in a binary example}\label{g:sec2.3}
+For iid uniform types on the four strings, $d=1/16$, $h=1/8$, $C=1/4$. At $a=0$, even with zero cap, raw surplus jumps from $1$ with one message to $3/2$ with two, equal to full reporting. At $a=1/2$ the following exact values of the optimal raw surplus illustrate the change in the optimal two-message rule.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$b$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+\midrule
+$0$ & $3/2$ & $27/16$ & $27/16$ & $27/16$ \\
+$1/8$ & $3/2$ & $27/16$ & $109/64$ & $109/64$ \\
+$1/4$ & $3/2$ & $27/16$ & $55/32$ & $55/32$ \\
+$3/8$ & $3/2$ & $55/32$ & $111/64$ & $111/64$ \\
+$1/2$ & $3/2$ & $7/4$ & $7/4$ & $7/4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every entry follows from Theorem~\ref{g:thm2.2}, and every entry was also computed directly, in exact rational arithmetic, by the program \prog{code/binary/certificate_table.py}. For each message budget it enumerates the pairs of partitions of the four types, labeling each new cell in order of first appearance on $LL,LH,HL,HH$. There are $1,7,6,1$ partitions into exactly $1,2,3,4$ cells. Hence the four message budgets require $1,64,196,225$ ordered pairs, nested in the same 225 possibilities. For each pair, variables are four marginal allocations and two charges per report pair. Each marginal allocation vector for a good is implemented by drawing its recipient, allowing disposal, and charges are deterministic, as in the proof of Theorem~\ref{g:thm1.1}. The rows enforce per-good supply, caps, participation and each pure deviation against each opponent report. The objective is expected surplus under the prior, which gives probability $1/16$ to each of the sixteen type pairs. For each resulting linear program $\max\{f^\top x:Ax\le g,\ x\ge0\}$ the program finds rational $x,y\ge0$ with
+\[
+ Ax\le g,\qquad A^\top y\ge f,\qquad f^\top x=g^\top y
+\]
+and checks these relations exactly; a floating-point solver is used only to propose $x$ and $y$. The value for a budget is the maximum over all eligible pairs. All 225 pairs are solved at nine settings, $a=1/2$ with the five caps of the table and $a=0$ with $b=0,1/2,1,2$: 2,025 certified programs in all. The attaining rules in the proof of Theorem~\ref{g:thm2.2} (dominance, participation, the cap in every draw, supply and the loss) are checked exactly by \prog{code/binary/frontier.py}.
+
+\section{A closed frontier with many competing buyers}\label{g:sec3}
+For the rest of the main analysis $n,m\ge2$. Reset notation. The seller can use an unsold item at value $c$. Let $0<a<c<v=V$, $r=c-a$ and $d=v-c$. A buyer's type is either $0$, worth $a$ on every good, or $j\in\{1,\ldots,m\}$, worth $v$ on good $j$ and $a$ elsewhere. These are additive vectors. A buyer can value several goods positively and the mechanism can assign several. The $m+1$ vectors span an $m$-dimensional simplex. Draws are independent across buyers, with probabilities $p_0$ for zero and $p=(1-p_0)/m$ for each target. For now $0<p_0<1$.
+
+Set $K=\min(k-1,m)$ and $t=\min(1,b/a)$. For $0\le z\le1$ write
+\[
+ f_z(l)=\mathbb E\min\{1,z\,\operatorname{Bin}(l,p)\},\qquad
+ \mathcal B_u(K,z)=(m-e)f_z(l)+e f_z(l+1),\quad uK=ml+e,\quad 0\le e<m .
+\]
+Thus $\mathcal B_u$ sums expected service over $m$ items when $uK$ opportunities to request them are spread as equally as possible. Omit a term of weight zero.
+
+\begin{theorem}[Sharp joint frontier]\label{g:thm3.1}
+Suppose
+\begin{equation}\label{g:eq2}
+                  p_0r\ge mpd,\qquad r\ge d/2 .
+\end{equation}
+For all caps and positive integer message limits,
+\begin{equation}\label{g:eq3}
+ G(b,k)=d\,\mathcal B_n(K,t),\qquad
+ \mathcal L(b,k)=d\big\{m[1-(1-p)^n]-\mathcal B_n(K,t)\big\}.
+\end{equation}
+An optimum uses a pass message and $K$ single-item requests per buyer. Every prefix of the buyer order can be balanced across goods. In particular no discretionary pooling or lottery over bundles improves on this rule.
+\end{theorem}
+
+\paragraph{Construction.}
+Cycle through the goods in order, giving each buyer the next $K$ positions. No block repeats an item. A buyer with a listed target requests it, and everyone else passes. For each good inspect requesters in fixed order. Give each probability $x$ equal to the smaller of $t$ and the remaining probability, and retain unused probability. Draw at most one winner per good. Charge $ax$ for the request regardless of the draw. A truthful listed type earns $(v-a)x\ge0$, and every other request would earn zero. Passers are indifferent to requests for goods worth $a$. The mechanism is dominant-strategy incentive compatible (DSIC), individually rational (IR) in expectation and satisfies the realized cap. The counts of buyers listing each good are $l$ or $l+1$. Conditional on the lists the number of requests for a good listed $l$ times is binomial. This proves attainment. A planner can give each good to a target buyer whenever there is one, giving the first term in the loss formula.
+
+Auctions for buyers with financial or liquidity constraints are studied by Laffont and Robert (1996) and Maskin (2000). Charging a request whether or not it wins is a charge of the all-pay kind, as in the modified all-pay auction by which Pai and Vohra (2014) implement constrained-efficient auctions with private budgets, and Che, Gale and Kim (2013) show that random assignment, with resale, can outperform the competitive market in utilitarian efficiency when agents are budget constrained. The construction uses the two devices, mean charges and lotteries, within each good.
+
+\subsection{A bound covering all partitions}\label{g:sec3.1}
+Fix any strategies as in Section~\ref{g:sec1}. Fix one buyer and the opponents' types. Write $x_{sj}$ for this buyer's probability of item $j$ at its message $s$, $q_s=\sum_j x_{sj}$, and let $o$ be the message used by type zero. Its incentive inequality and nonnegative payments imply
+\begin{equation}\label{g:eq4}
+                  a q_s-b\le a q_o-p_o\le a q_o.
+\end{equation}
+Thus $(x_{sj}-t)_+\le q_o$ even when $b\ge a$. Allocating more than $t$ of a good to a target type therefore requires giving the baseline type some service, which costs surplus.
+
+For a message $s$ let $A_s$ be its set of target labels and $h_s=|A_s|$. The expected contribution from those targets, before adding the zero type, is exactly
+\begin{equation}\label{g:eq5}
+ p\left[(d-(h_s-1)r)\sum_{j\in A_s}x_{sj}
+              -h_s r\sum_{j\notin A_s}x_{sj}\right].
+\end{equation}
+The zero type contributes $-p_0 r q_o$. For $s=o$ the positive part of \eqref{g:eq5} is at most $pdq_o$ if it contains any target and vanishes otherwise.
+
+For each nonempty $A_s$, $s\ne o$, choose a representative $J_s$ uniformly from it, once for the whole table, independently of realized types. The representatives depend on the partition only. For $h=h_s\ge2$, $d-(h-1)r\le d/h$ follows from $r\ge d/h$ and hence from \eqref{g:eq2}. For $h=1$ equality holds. Therefore \eqref{g:eq5} is bounded above by
+\[
+ pd\,\mathbb E_{J_s} x_{sJ_s}\ \le\
+ pd\,\mathbb E_{J_s}\min(t,x_{sJ_s})+pd q_o .
+\]
+There are at most $m$ messages containing any target, including $o$ if applicable. The loss $p_0 r q_o$ covers every discarded or truncated term. This argument applies for each fixed opponents' profile and can therefore be summed and averaged.
+
+For clarity, in a realized type profile keep only the truncated allocation to a buyer whose true target equals its representative and only of that good. Everyone else is counted as receiving zero. This deletes quantities from the original feasible profile. Opponents may still react to the original messages. No implementability of this auxiliary table is needed. The last display, averaged and summed, shows that the original expected gain cannot exceed $d$ times the expected total retained in this calculation. Each buyer has at most $K$ representative goods. Conditional on these lists, a good with $l$ representatives can contribute at most $d f_t(l)$ by its unit supply and the individual limit $t$.
+
+Finally $f_t$ is increasing and discretely concave. Indeed, for $X_l$ the sum of the first $l$ independent Bernoulli($p$) indicators,
+\[
+ f_t(l+1)-f_t(l)=p\,\mathbb E\min\{t,(1-tX_l)_+\}.
+\]
+The right side decreases weakly in $l$ and is positive for $t>0$ by the event $X_l=0$. Enlarge short lists to $K$ and move one count from a larger to a smaller column whenever the difference is at least two. The sum cannot fall. This is an upper bound even if some intermediate counts were unattainable. The cyclic construction attains the final counts. This proves Theorem~\ref{g:thm3.1}.\hfill$\square$
+
+\subsection{Loss regions and the interaction of the two limits}\label{g:sec3.2}
+Maximal loss here means losing the entire gain relative to keeping the stock. A pass-only mechanism always guarantees $mc$. Under \eqref{g:eq2}, loss is maximal exactly for $k=1$ or $b=0$, and zero exactly for $k\ge m+1$ and $b\ge a$. In every other case it is strictly intermediate. Indeed each additional incidence strictly helps for $t>0$, and every covered good has positive probability of exactly one request. The latter event makes $\mathcal B_n(K,t)$ strictly increasing in $t$ for $K>0$.
+
+If $b<a$, deterministic allocations yield zero gain under \eqref{g:eq2}. By integrality, \eqref{g:eq4} gives $q_s\le q_o$ and all target gains together are bounded by $mpd q_o$. Thus randomization strictly helps whenever $0<b<a$ and $k\ge2$. For $b\ge a$ a deterministic priority rule suffices. The construction for a binding cap may charge a buyer who receives no item. Requiring participation separately in every draw can change the result.
+
+For $0<K<m$ and $0<t<1$, joint loss strictly exceeds either single loss. To impose only the cap take $K=m$, and to impose only the message limit take $t=1$. For fixed $t$ the marginal gains in $k$ decrease weakly by discrete concavity. But the difference between joint loss and the \emph{sum} of the two individual losses has either sign. Dividing that difference by $d$ gives
+\begin{equation}\label{g:eq6}
+ I(t)=m f_t(n)-\mathcal B_n(K,t)-\{m f_1(n)-\mathcal B_n(K,1)\}.
+\end{equation}
+It is negative at zero and for sufficiently small positive $t$. Take $m=2,n=10,k=2$, $p=1/4$, $p_0=1/2$ and $r=d$. Both loads are five. Writing $q=1-p$ gives
+\[
+ I(1/2)=p(5q^4-10q^9)>0,
+\]
+since $f_{1/2}(l)=1-q^l-lp q^{l-1}/2$ for $l\ge1$. At one-half the missing requesters matter on goods that would have had only one claimant. At very small caps even ten potential buyers can do little with the extra messages. Figure~\ref{g:fig1} plots $I(t)$ for this example and, for comparison, the value of a third message in the binary example of Section~\ref{g:sec2.3}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.9\linewidth]{frontiers.pdf}
+\caption{Left, the extra value of three messages over two for the binary example of Section~\ref{g:sec2.3} (iid uniform types, $a=1/2$; raw surplus), as a function of $t=b/a$: it equals $t/16$ for $t\le1/2$ and $(1-t)/16$ for $t\ge1/2$. Right, the difference \eqref{g:eq6} for ten buyers ($m=2$, $n=10$, $k=2$, $p=1/4$, $p_0=1/2$, $r=d$), as a function of $t$. Straight segments are exact between the plotted breakpoints.}\label{g:fig1}
+\end{figure}
+
+\subsection{Why both hypotheses matter}\label{g:sec3.3}
+If $p_0r<mpd$, let one buyer choose any single good for free, with the low type choosing good 1. Everyone else receives nothing. This is DSIC with $k=m$, $b=0$, and gives $mpd-p_0r>0$. A uniform zero-cap conclusion therefore requires the mass condition.
+
+If $\lambda=r/d<1/2$, choose $m=k=2$, $b=a$ and $p>0$ small enough to meet the mass condition. Use $2L+1$ buyers. Give $L$ buyers a request for item 1 and $L$ a request for item 2, serving them first. Let the last buyer pool the two targets into a request for any available good, with fixed priority between available goods, paying $a$ upon receipt. Type zero passes. This is DSIC because an unwanted good gives net utility zero. Put $q=(1-p)^L$. The last buyer's gain above the first $2L$ buyers' allocation is $p(d-r)(2q-q^2)$, whereas adding a balanced singleton gives $pdq$. The pooled gain is greater exactly when $(1-\lambda)(2-q)>1$, that is, when $(1-p)^L<2-1/(1-\lambda)$. For $\lambda<1/2$ the right side is positive, so this holds for all large $L$; with $\lambda=1/10$ and $p=1/22$ (the mass condition then holds with equality) it first holds at $L=3$. Thus $1/2$ is sharp as a uniform ratio cutoff over market sizes.
+
+\paragraph{An exact alternative for any positive ratio.}
+Keep $p_0r\ge mpd$. For each buyer choose at most $k-1$ disjoint nonempty groups of targets and send remaining types to pass. For each profile of group reports, maximize
+\[
+ \sum_{i\ \mathrm{requesting}}\frac{[d-(|A_i|-1)r]_+}{|A_i|}
+           \sum_{j\in A_i}x_{ij}
+\]
+over nonnegative allocations on those edges, with unit supply per good and buyer totals at most $\min\{|A_i|,b/a\}$. Give buyers of zero weight nothing. Take the expectation using group probabilities $p|A_i|$ and maximize over the group lists. This is exactly $G$ in the static model. For the upper bound discard the pass cell as before, remove outside edges and clip each requesting buyer's remaining quantity at $b/a$. By \eqref{g:eq4} the excess is at most $q_o$. Each clipped group costs at most $pd q_o$ before conditioning on its report by \eqref{g:eq5}. Conditioning gives precisely the displayed weights. For attainment charge $a$ times the assigned expected quantity. All reports outside the true target's group yield zero utility, and the prescribed one yields nonnegative utility. This proves equality for the stated group capacities.
+
+\section{How much commitment protects the optimum?}\label{g:sec4}
+Suppose the seller can rescind any subset of the buyer contracts after seeing all messages and before learning the lottery seed. Rescission cancels deliveries to those buyers, returns their items to stock, refunds their entire payments and costs the seller an externally enforced $F\ge0$ per cancelled contract. No resale, modified charges, reassignment or selective cancellation within a contract is possible. Other contracts and the distribution of the seed stay fixed. The seller maximizes expected receipts plus retention value less penalties, honoring when indifferent. Penalties go to an outside enforcer and are zero on the implemented path. We require fulfillment at every message profile, including after deviations. This is a game of verifiable breach with a stated sanction.
+
+\begin{theorem}[Minimum enforcement]\label{g:thm4.1}
+Under \eqref{g:eq2}, replace $t$ in Theorem~\ref{g:thm3.1} by
+\[
+         \tau=\min\{1,b/a,(b+F)/c\}.
+\]
+This is the exact enforceable frontier. When $k\ge2$ the least penalty recovering the static optimum is $F^*=(ct-b)_+$. For $k=1$ it is zero.
+\end{theorem}
+\begin{proof}
+The seller's expected gain from cancelling buyer $i$ is $cq_i-p_i-F$. These gains add over buyers. Hence a promise is credible exactly when $cq_i-p_i\le F$ for each $i$ at each profile. This adds a row to the finite test of Theorem~\ref{g:thm1.1}. In particular each individual probability is at most $(b+F)/c$. Clipping at $\tau$ instead of $t$ in the partition bound therefore costs no more than before. Conversely use the same balanced lists and priority procedure at $\tau$, charging
+\[
+                   P(x)=\max\{ax,cx-F\}.
+\]
+This is at most $b$ and at most $cx$. A request for an unwanted good has nonpositive utility and one for a true target yields nonnegative utility. Fulfillment is sequentially optimal. Strict increase in the service bound for $K>0$ proves the threshold, including $b=0$. If the seller breaks ties against fulfillment, strict deterrence can require a penalty above this infimum.
+\end{proof}
+For example take $n=m=2$, $(a,c,v)=(1,2,7/2)$, $p=1/6$, $b=1$ and $k=3$. As $F$ moves from $0$ to $1/4$ to $1$, excess surplus rises from $1/2$ to $29/48$ to $11/12$. The threshold can fall as buyers' budgets rise above $a$, since larger credible charges then replace penalties. Observing the realized winners changes the threshold.
+
+\paragraph{If the seller observes the draw.}
+Change only the timing of rescission. After seeing assignments and charges the seller can cancel each whole contract, returning its items and refunding its payment at a penalty $F$. If $b+F<c$, no delivered item is credible. If $b+F\ge c$, consider the simple static construction with at most one win per buyer and genuine requested values above $c$. Put $d_0=(c-F)_+\le b$. For the simple static menu $p_x=ax$, raise the mean to $\bar p_x=\max(a,d_0)x$, which respects the cap since $ax\le b$ and $d_0\le b$. Charge
+\[
+ d_0\mathbf 1_{\mathrm{win}}+\lambda(b-d_0\mathbf 1_{\mathrm{win}}),\qquad
+ \lambda=\frac{\bar p_x-d_0x}{b-d_0x},
+\]
+taking $\lambda=0$ at a zero denominator. This gives exactly the stated mean, and on a win the seller prefers fulfillment weakly. Truthful target utility stays nonnegative since $\max(a,d_0)\le c$, and false targets yield nonpositive utility. This argument applies to a single price per requested good against fixed opposing messages. In particular the simple menu of Theorem~\ref{g:thm3.1} recovers its static optimum at the exact threshold $(c-b)_+$ whenever static gain is positive. Zero gain needs no penalty.
+
+\section{Dependence and continuous values}\label{g:sec5}
+\subsection{Correlated participation}\label{g:sec5.1}
+In the finite target model draw a random set of active buyers with an exchangeable law. Give each active buyer a target independently and uniformly. Conditional on almost every vector of opposing types, assume $p_0' r\ge (1-p_0')d$ for the conditional probability $p_0'$ of inactivity, and assume $r\ge d/2$. The same formula, including the cancellation bound, holds with
+\[
+ f_z(l)=\mathbb E\min\Bigl\{1,z\sum_{i=1}^l\mathbf 1_{\{\theta_i=j\}}\Bigr\}
+\]
+for any fixed good $j$, and first-best excess $md f_1(n)$. Indeed the partition proof conditions on opponents, so its payment and pooling inequalities hold with $p'=(1-p_0')/m$. The representative choices do not depend on opponents. Exchangeability makes the value of a list depend only on its length. To compare successive increments, use the same new buyer $l+2$ after the first $l$ and after the first $l+1$. The latter increment is weakly smaller in every realization. This proves concavity and the cyclic construction still attains the bound. A mixture of independent activity probabilities all at most $r/(r+d)$ is one example.
+
+\subsection{A bound for an entire low-value cube}\label{g:sec5.2}
+Restore independent buyers with $p_0,p$ as in Section~\ref{g:sec3}. Conditional on label zero let the vector be uniform on $[0,a]^m$. Conditional on target $j$, its value there is $c+D_i$ with $0<D_i\le D_{\max}$ and mean $\delta_i>0$, with the same distribution for every $j$ of buyer $i$. Other values lie in $[0,a]$ and may depend on this draw. Take $V=c+D_{\max}$. Choosing a density for $D_i$ and independent uniforms for the other coordinates gives a joint Lebesgue density on the entire product of these unions of boxes. Use measurable strategies on the stated type sets. Assume
+\begin{equation}\label{g:eq7}
+             r\ge D_{\max},\qquad p_0r\ge(m+1)p\max_i\delta_i .
+\end{equation}
+Write $z=t$ in the static case and $z=\tau$ with rescission. These sufficient restrictions permit a continuum of active values and competition for the same good.
+
+\begin{lemma}[Removing low reports]\label{g:lem5.1}
+Assume the model of this subsection, with the low type uniform on the whole cube $[0,a]^m$, and \eqref{g:eq7}. For the purpose of an upper bound on expected gain, one can count at most $k-1$ productive messages per buyer, each marked by just one good. Count only the true target on a matching marked message, with its actual premium $D_i$ and probability clipped at $z$. The marks may be randomly chosen independently of realized types. Original reports may still affect other buyers. This gives an upper bound after averaging over the marks.
+\end{lemma}
+\begin{proof}
+Fix buyer $i$ and opposing messages. Suppress $i$ and write $U(w)=\max_s(w\cdot x_s-p_s)$. Let $Q$ be the mean total allocation to a uniform low type. For each $j$ put $e_j$ for its coordinate vector. Every message satisfies
+\[
+      (x_{sj}-z)_+\le U(ae_j)/a,\qquad
+      \sum_{j=1}^m U(ae_j)\le maQ .
+\]
+For the first inequality use IR on the cube, the payment cap, unit supply and, if present, credibility. For the second, write a uniform point as $S Y$. Choose a face $J$ uniformly, set $Y_J=a$, draw the other coordinates independently uniform on $[0,a]$, and take independent $S$ with distribution function $s^m$ on $[0,1]$. This representation follows by conditioning on the largest coordinate and its index. For fixed $Y$, $U(sY)$ is convex and piecewise linear with nondecreasing slope $g(s)=Y\cdot x_{\sigma(sY)}$ almost everywhere by dominance. Since $S$ stochastically dominates a uniform draw,
+\[
+ a\,\mathbb E_S q_{\sigma(SY)}\ \ge\ \mathbb E_S g(S)
+ \ \ge\ \int_0^1g(s)\,ds=U(Y)-U(0)\ \ge\ U(ae_J).
+\]
+The final inequality uses nonnegative allocations and payments. Averaging proves the assertion. In particular the corner type need not have an atom.
+
+For each message $s$ let $\mu_{sj}$ be the unconditional probability that this buyer has target $j$ and sends $s$. The coefficient on $x_{sj}$ among active types is at most
+\[
+ \mathbb E[D_i \mathbf 1_{\{\theta_i=j,\,\sigma_i=s\}}]
+                -r\sum_{\ell\ne j}\mu_{s\ell}.
+\]
+By \eqref{g:eq7} strict positivity requires more than half the active mass at $s$ to have target $j$. Mark only that good, if any. This test is independent of opponents. Discard nonpositive coefficients and keep only the positive premium part for a marked target. Delete also the message sent by an independent sample from the low cube, once for the whole table per buyer. Its discarded expected positive contribution is at most $p\delta_i Q$, since the premium mass for a fixed good across all messages is $p\delta_i$. For all surviving marks, clipping costs at most $p\delta_i\sum_j U(ae_j)/a\le mp\delta_i Q$. The low types lose at least $p_0r Q$, which covers the two charges. Summation and integration prove the claim. Retained probabilities only decrease, preserving feasibility of the upper-bound calculation.
+\end{proof}
+
+\begin{theorem}[Ordered values, all message limits]\label{g:thm5.2}
+Under \eqref{g:eq7}, let the supports of the premia be ordered, so every possible premium of buyer $i$ is at least every possible premium of buyer $i+1$. With $\delta_{n+1}=0$ the exact gain is
+\[
+       G_z=\sum_{u=1}^n(\delta_u-\delta_{u+1})\mathcal B_u(K,z).
+\]
+The first-best gain is the same expression at $K=m,z=1$. The minimum penalty in Theorem~\ref{g:thm4.1} is unchanged.
+\end{theorem}
+\begin{proof}
+Condition on the marks. Give each buyer full access to each distinct marked target whenever that target is true, regardless of which message it sent. Enlarge each list to $K$. This relaxes the upper bound. For any actual requests fill in buyer order up to $z$ per buyer, which is optimal by the support ordering. The amount served in every prefix of $u$ buyers is $\min(1,z N_{uj})$ for good $j$ with $N_{uj}$ requests in that prefix. The shares depend only on target labels, so expected values use $\delta_i$. Summation by parts weights prefix totals by $\delta_u-\delta_{u+1}$. The balancing argument bounds every prefix separately by $\mathcal B_u(K,z)$. The consecutive blocks in Section~\ref{g:sec3} balance all prefixes simultaneously. Use those lists, the stated order and prices $ax$ or $P(x)$ as applicable. Unwanted goods are worth at most $a$ and desired goods more than $c$, so all deviations and fulfillment are covered. Strict increase for $K>0$ follows at least from the last prefix.
+\end{proof}
+
+\begin{theorem}[Identically distributed continuous buyers]\label{g:thm5.3}
+Instead let the buyers be iid with common mean premium $\delta$, satisfying \eqref{g:eq7} and
+\[
+            |D_i-\delta|\le\epsilon\le\delta(1-p)^{n-1}
+            \quad\text{almost surely}.
+\]
+For $1\le k\le m+1$, the exact gain is $\delta\,\mathcal B_n(k-1,z)$ with the same enforcement threshold. The first-best gain is $m\int_0^{D_{\max}}[1-(1-p\Pr(D_i>y))^n]\,dy$.
+\end{theorem}
+\begin{proof}
+Fix the random marks in Lemma~\ref{g:lem5.1}. A buyer has $s_i\le K=k-1$ distinct marked goods. Write $\rho_{ij}$ for the conditional probability given target $j$ of sending a matching marked message. Replace counted premia by $\delta$. If $j$ has a single marked message, then against fixed opponents its clipped allocation is constant on the counted event. The expected excess over the replacement is at most $pz\epsilon(1-\rho_{ij})$, by integrating $D_i-\delta$ on the omitted event and using its zero mean. For a good with multiple marked messages bound the excess simply by $pz\epsilon$. There are at most $K-s_i$ such goods.
+
+With constant weights the resulting service is bounded by the sum over goods of $\min(1,z N_j)$ for counts of matching requests. Fill in all missing cases for each marked good and add $K-s_i$ other goods per buyer, accepting every true request on those added goods. Each unit of added probability yields expected incremental gain at least $\delta z(1-p)^{n-1}$ per unit, since no other buyer even targets that good with probability $(1-p)^{n-1}$, independently. One may couple all additions using the original types. On this event there is only one addition to the good, so the lower bounds add without duplication. The added mass per buyer is
+\[
+ p\left[K-s_i+\sum_{j\ \mathrm{marked\ for}\ i}(1-\rho_{ij})\right].
+\]
+Its contribution covers every replacement error by the spread restriction. The resulting bound is at most $\delta\mathcal B_n(K,z)$, attained by the same priority mechanism ignoring premium variation. The first-best formula integrates the tail of the largest premium targeting a good, including zero for no request.
+\end{proof}
+
+For example let $a=1,c=2,p_0=3/4$, and let $D_i$ be uniform on $[1/2-\eta,1/2+\eta]$ with $\eta=(1-p)^{n-1}/4$ and independent low coordinates. This gives a full-dimensional iid instance for every $m,n$. Even with $k=m+1$ and a high cap, the planner can gain by ranking differing premia in collisions. Extra messages beyond this theorem's range may convey that information. No discretization or limiting argument is used here.
+
+\subsection{When extra messages can rank competing values}\label{g:sec5.3}
+Here is an exact calculation beyond $m+1$ messages. Continue with two independent buyers under \eqref{g:eq7}, with iid uniform premia on $[u,u+w]$, $u>0$, $w>0$, $\delta=u+w/2$. We do not need the spread bound of Theorem~\ref{g:thm5.3}. Suppose $u\ge p(u+w)$.
+
+\begin{theorem}[Two buyers, all alphabet sizes]\label{g:thm5.4}
+Set
+\[
+ H(0)=0,\qquad H(1)=p\delta,\qquad
+ H(s)=(2p-p^2)\delta+\frac{p^2w}{6}\left(1-\frac1{(s-1)^2}\right)\quad(s\ge2).
+\]
+\begin{enumerate}
+\item[(a)] In the static problem with $b\ge c+u+w$, distribute $2(k-1)$ marks as evenly as possible over the $m$ goods. If the resulting counts are $s_j$, the exact gain is $\sum_j H(s_j)$. When $k\ge m+1$ the raw loss is $p^2 w\sum_j (s_j-1)^{-2}/6$.
+\item[(b)] For every cap with $z\le 1/2$, with or without pre-draw rescission and for every $k$, the gain is $2Kp\delta z$.
+\end{enumerate}
+\end{theorem}
+
+For a single good with equal alphabets, the interleaved rule used in the proof and its welfare loss for uniform values are due to Blumrosen, Nisan and Segal (2007, Corollary 3.6 and Theorem 5.2). What Theorem~\ref{g:thm5.4} adds is the allocation of a global number of marks across goods, including messages that pool different targets.
+
+\begin{proof}
+Part (b) follows at once from Lemma~\ref{g:lem5.1}. Each buyer covers at most $K$ distinct targets, and two clipped claims fit on any item. The construction attains the bound.
+
+For part (a) fix the marks of Lemma~\ref{g:lem5.1}. Relax the allocation of each item separately. Allow the allocator to observe, for each buyer, whether a true target matched a mark for that item, and if so which mark. No other information is needed to maximize the counted contribution. Indeed conditional on the two messages and these match indicators, an eligible buyer's expected premium depends only on its own matching message by independence. A lone eligible buyer always wins. With two eligible buyers the higher posterior mean wins.
+
+Whenever a buyer has at least one mark for the item, we can now route all unmarked occurrences of this true target to one existing mark without reducing the relaxed optimum. Keep the previous decision table, filling any unused entries by awarding to an eligible buyer. On each newly routed occurrence the expected gain is at least $(1-p)u-pw\ge0$. With probability at least $1-p$ the other buyer does not target this item, and with probability at most $p$ displacing it loses at most $w$. Apply this change one buyer at a time, then optimize again. This argument is in the itemwise relaxation, so it need not preserve the original signals about other goods.
+
+If both buyers have marks, let $s$ be their total number for this good. Conditional on both targeting it, any stochastic encoding of a scalar premium can be replaced by interval reports without decreasing the comparison payoff. Hold the rival encoder and the decision table fixed. Each label yields an affine function of one's premium for the conditional expected total surplus. Choosing the upper envelope yields one interval per used line after ties are resolved consistently. Repeat for the other buyer. Their combined interior cuts partition the unit interval of rescaled values into at most $s-1$ intervals. On the square over each interval of length $h$, the report pair is fixed. Whichever buyer wins, the integrated loss on that square is at least $wh^3/6$, by integrating the value difference over one triangle. Convexity thus gives loss at least $w/[6(s-1)^2]$. The mean larger premium is $\delta+w/6$. With one or zero buyers having marks the gain is respectively $p\delta$ or zero. These arguments give the upper bound $H(s)$ in every case.
+
+The increments of $H$ decrease. The first two are $p\delta$ and $p(1-p)\delta$, the third is $p^2w/8$, and subsequent increments decrease by convexity of inverse square. Use $p\le1/2$ and $w<2\delta$ for the comparison at the third increment. Hence balancing the total marks maximizes the bound. Split each count equally between the buyers up to rounding, assigning the excess on odd counts alternately. The number of odd counts is even, so both buyers use $k-1$ marks.
+
+For $s\ge2$ divide the rescaled interval into $s-1$ equal pieces and assign the $s-2$ interior cuts alternately to the buyers, starting with the one having more marks if unequal. Each buyer reports the interval cut out by its own boundaries. Against a rival interval, award the good to the higher interval midpoint with fixed ties. Disjoint intervals are ranked correctly. For overlapping intervals the common part is a single elementary piece. Their left endpoints and right endpoints are weakly ordered in the same direction by alternation. The higher midpoint therefore loses only on one triangle within that common piece. Identical intervals arise only in the uncut case. This attains the loss bound. On each good this is the interleaved rule of Blumrosen, Nisan and Segal (2007) cited above; here its use requires a global bound on the total marks across all goods, including messages that pool different targets.
+
+To implement, a lone request wins at $a$. In a comparison, winning bids form a terminal set of own intervals. If all win charge $a$, otherwise charge winners the full value at the lower endpoint of the first winning interval, and charge losers zero. An empty winning set requires no price. All thresholds fit the cap. A buyer prefers the prescribed interval to any other on the same item, including at a cut. Every different item is worth at most $a$. Passing is optimal when there is no mark for one's target or the buyer is low. This verifies dominance and participation.
+\end{proof}
+
+With $m\ge2$, moving from $m+1$ to $m+2$ messages raises two counts from two to three. By Theorem~\ref{g:thm5.4} the exact gain is $2[H(3)-H(2)]=p^2w/4$ for $b\ge c+u+w$ and zero when $z\le1/2$. The added messages rank competing buyers only when rationing can improve on serving both at their individual limits.
+
+\subsection{Exactly when the first extra ranking message helps}\label{g:sec5.4}
+\begin{proposition}[When the first extra ranking message helps]\label{g:prop5.5}
+Under the distributional assumptions of Theorem~\ref{g:thm5.3} with a nonconstant premium, increasing the alphabet from $m+1$ to $m+2$ strictly raises optimal gain if and only if $z>1/n$. The assertion includes pre-draw rescission.
+\end{proposition}
+\begin{proof}
+For $z\le1/n$ every request can be served at $z$. Lemma~\ref{g:lem5.1} bounds the gain by $nmp\delta z$ regardless of the alphabet, attained already at $m+1$.
+
+Suppose $z>1/n$. Start with the optimal $m+1$ rule, using $P(x)=ax$ in the static case and the price $P(x)=\max\{ax,cx-F\}$ of Section~\ref{g:sec4} otherwise. On the event all $n$ buyers target good 1, use equal shares $y=1/n$ as the baseline. This preserves average surplus since premia are iid and the entire unit is used. Give buyer 1 a second report for this item, ignored unless every other buyer requests item 1. At this collision let the two reports buy $y-h$ and $y+h$ at respective prices
+\[
+              P(y-h),\qquad P(y-h)+2h(c+\delta).
+\]
+Share the remainder equally among the other $n-1$ buyers at their usual prices. Take $h>0$ smaller than $y$, $z-y$ and $(b-P(y))/(2(c+\delta))$. Such $h$ exists by $z>y$. Both prices fit the cap, and the high price is at least $P(y+h)$ since $P$ is $c$-Lipschitz. All other shares fit $z$. The two reports are ordered by the threshold $D_1=\delta$. The low report is individually rational for a genuine requester, and a false target yields nonpositive utility. These comparisons hold against every opposing message profile. No other buyer has another report for that item, so their participation and dominance are unchanged. The unconditional gain over the baseline is exactly
+\[
+                        p^n h\,\E|D_1-\delta|>0,
+\]
+by independence of the other premia. The construction uses the additional report for just one buyer. This proves the threshold. Section~\ref{g:sec6} derives the exact magnitude when the additional reports can be assigned to distinct items.
+\end{proof}
+
+\section{The value of ranking at intermediate caps}\label{g:sec6}
+Previously we could sign the gain from an extra report. We now compute it. The first result allows an arbitrary atomless law of the premium and arbitrary dependence between the premium and other coordinates of the same buyer. The second gives a closed form for two buyers. Section~\ref{g:sec7} treats larger alphabets.
+
+Use the iid assumptions of Theorem~\ref{g:thm5.3}, including \eqref{g:eq7} and the spread condition there. Take an atomless premium distribution with left quantile $Q(s)$, $0<s<1$. Use $P(x)=ax$ in the static model and $P(x)=\max(ax,cx-F)$ for pre-draw rescission. Thus $P$ is increasing, convex and $c$-Lipschitz, and $z$ is the largest feasible share in $[0,1]$ at this price. Define
+\[
+ A(s)=\int_0^s(\delta-Q(t))\,dt,\quad
+ L_l=[1-(l-1)z]_+,\qquad \pi_l=\Pr\{1+\Bin(n-1,p)=l\}.
+\]
+For $lz>1$ set
+\[
+ R_l(s)=\min\left\{z-L_l,\ \frac{b-P(L_l)}{c+Q(s)}\right\},
+ \qquad
+ J=\max_{0<s<1} A(s)\sum_{l:\,lz>1}\pi_l R_l(s).
+\]
+An empty sum gives zero. Equivalently take the maximum on the closed interval by defining the product as zero at both endpoints. The integral $A$ is continuous, nonnegative and zero at $0,1$. Left continuity and monotonicity of $Q$ make the product upper semicontinuous. At a gap in support, a cutoff at the lower end of the gap is valid.
+
+\begin{theorem}[First additional reports, all caps]\label{g:thm6.1}
+Under the assumptions of this section, let $h$ be a nonnegative integer and $k=m+1+h$. For every $n,m\ge2$,
+\begin{equation}\label{g:eq8}
+ G(b,k)\ \le\ m\delta f_z(n)+nhpJ.
+\end{equation}
+Equality holds whenever $nh\le m$. Thus the first additional message per buyer is priced exactly for $m\ge n$. For any $n,m$ and $z\le1/n$ the baseline is already optimal at every $h$. The bounds hold also for the enforceable optimum, with the indicated $P,z$.
+\end{theorem}
+
+When $nh>m$, \eqref{g:eq8} is only an upper bound; Section~\ref{g:sec7.4} gives an example in which it is not attained.
+
+\paragraph{Mechanism.}
+Give each buyer $h$ different items on which it may make a low or high request, assigning these $nh$ items without repetition. Each buyer can also request each of its other $m-h$ items and pass. All high requests use the same maximizing premium cutoff $Q(s)$. A buyer requests its true target, if present. If $lz\le1$ for the $l$ requesters of an item, give them $z$ each. If $lz>1$ and the buyer allowed two reports for this item is present, give it $L_l$ or $L_l+R_l(s)$ with respective prices
+\[
+             P(L_l),\qquad P(L_l)+(c+Q(s))R_l(s).
+\]
+Share the remainder equally among the others. Their shares fit $z$ by the definition of $L_l$. Otherwise fill up to the total limit $\min(1,lz)$ in any fixed order. Charge $P(x)$ whenever no special price was specified. Use an item lottery with the indicated probabilities. Selling a higher service probability at an incremental price is a form of priority pricing (Wilson, 1989).
+
+The high price is at least $P(L_l+R_l)$ by the Lipschitz bound and is at most $b$. The incremental price induces precisely the prescribed cutoff against every opposing profile, with indifference when the increment is zero. A genuine low request is individually rational and false targets give nonpositive utility. Conditional on competing for a split item, transfers of probability to the high request displace rival premia of mean $\delta$. The expected gain at load $l$ is $R_l(s)\int_s^1(Q(t)-\delta)\,dt=R_l(s)A(s)$. Each designated buyer targets its split item with probability $p$. This proves the lower bound.
+
+\subsection{Accounting for reports that combine different targets}\label{g:sec6.1}
+The following refinement of Lemma~\ref{g:lem5.1} keeps the cost of allocations outside the target. This will prevent other goods from being used as free incentives.
+
+\begin{lemma}[Random choice of a target]\label{g:lem6.2}
+For each buyer choose one mark per message with positive active mass, using probability $\mu_{sj}/\sum_l\mu_{sl}$ for good $j$. Delete the mark at the report of an independent sample from the low cube. For upper bounds one may keep just matched active reports, charging each its actual premium times the target share, less $r$ times the total amount allocated to it outside its target. Average over these auxiliary choices. After covering the deletion cost, at least $mp\delta Q_0$ of the low-type loss remains available, conditionally on the opponents, where $Q_0$ is the mean quantity assigned to a low buyer against those opponents.
+\end{lemma}
+\begin{proof}
+Fix an opposing profile and a message, write $\mu_j=\mu_{sj}$, $M=\sum_j\mu_j>0$ and let $d_l$ be the mean premium on target $l$ within it, zero for an empty event. For the share of item $l$, the original active coefficient is at most $\mu_l d_l-r(M-\mu_l)$. After random marking the coefficient is
+\[
+ \frac{\mu_l^2d_l-r\sum_{j\ne l}\mu_j^2}{M}.
+\]
+Subtracting the former bound from the latter gives at least
+$r[(M-\mu_l)^2-\sum_{j\ne l}\mu_j^2]/M\ge0$, using $d_l\le r$. Deletion loses at most $p\delta$ times the quantity at the sampled low report, since this bounds its marked positive part. Average and use \eqref{g:eq7}. Marks are sampled for the entire table, independently of the actual type draws and of opponents. There remain at most $k-1$ marks per buyer.
+\end{proof}
+
+\subsection{Proof of the global upper bound}\label{g:sec6.2}
+\begin{proof}[Proof of the upper bound \eqref{g:eq8} in Theorem~\ref{g:thm6.1}]
+Fix the marks after deletion. For buyer $i$ and item $j$ let $\kappa_{ij}$ count its matching messages of positive probability conditional on targeting $j$. Call the pair covered if $\kappa_{ij}>0$. Let $e_{ij}$ be the conditional probability of a mismatch. These numbers are independent of the realized rivals. We use all actual target labels, including those of mismatched buyers, to define the load $l$.
+
+Fix a buyer targeting $j$ and all opponents' types. At matching report $s$ write $x_s$ for the raw target share, $y_s$ for the total share of other items, and $\alpha_s$ for its probability conditional on targeting $j$. Set $\eta=U(ae_j)/a$ as in Lemma~\ref{g:lem5.1}. Then $x_s\le z+\eta$, and its transfer is at least $P(x_s)-a\eta$. The low-type reserve pays for an error of $\delta\eta$ in each such conditional calculation. Indeed, multiplying by $p$ and summing over $j$ costs at most $mp\delta Q_0$ by the radial inequality. This use of the reserve is after averaging over the auxiliary marks.
+
+If $lz\le1$, clipped matched service is at most $z$ each. The cost of clipping is at most $\delta\eta$. In particular, for a sole requester, a mismatch loses at least $z(\delta-\epsilon)e_{ij}$ relative to $\delta z$, and a completely uncovered pair loses $\delta z$.
+
+For $lz>1$, clip each matched $x_s$ to $X_s=\max\{L_l,\min(z,x_s)\}$. Give mismatches zero. These shares are jointly feasible. If any share was raised, that share equals $L_l$ and the others are at most $z$, with $L_l+(l-1)z=1$ whenever $L_l>0$. Otherwise only reductions occurred. Write $\hat s$ for a report with largest raw share among the matched reports, and $d_*=(x_{\hat s}-z)_+\le\eta$. Clipping loses at most $\delta d_*$ in conditional mean surplus. If there are no such reports, the counted value and covariance are both zero.
+
+Put $C_s=\E[(\delta-D_i){\bf1}_s\mid\theta_i=j]$, where $\theta_i$ here denotes the target label. Define $C_o$ identically for mismatch. Since $X=0$ on mismatch,
+\[
+ \E[(D_i-\delta)X\mid\theta_i=j,\theta_{-i}^{\rm full}]
+       =\sum_s C_s(X_{\hat s}-X_s)+C_o X_{\hat s} .
+\]
+Here $\theta_{-i}^{\rm full}$ includes all rival values. For any $s$ with $C_s>0$, $C_s\le A(\alpha_s)$ by selecting the lowest $\alpha_s$ fraction of the distribution. Also $C_s\le\epsilon\alpha_s$. For a positive share difference, a type using $s$ with premium approaching at least $Q(\alpha_s)$ exists by the mass of this event. Its deviation to $\hat s$, nonnegative off-target values, and the transfer bounds give
+\[
+ (c+Q(\alpha_s))(x_{\hat s}-x_s)
+       \le b-P(x_s)+a\eta+a y_s .
+\]
+When $X_{\hat s}>X_s$, the left share difference before clipping is
+$X_{\hat s}-X_s+d_*+(L_l-x_s)_+$. Since $P$ is $c$-Lipschitz, raising the low share absorbs any corresponding decrease in its required price: $P(X_s)\le P(x_s)+c(L_l-x_s)_+$ and $P(X_s)\ge P(L_l)$. With $a\le c+Q(\alpha_s)$, $d_*\le\eta$ and $X_{\hat s}-X_s\le z-L_l$, consequently
+\[
+ X_{\hat s}-X_s\le R_l(\alpha_s)+(\eta-d_*)+y_s .
+\]
+For a zero difference the inequality is immediate. Endpoints with $C_s=0$ need no cutoff evaluation. Summing the errors costs at most $\delta(\eta-d_*)+r\sum_s\alpha_s y_s$ because $\sum_s(C_s)_+\le\epsilon\le\delta$ and $\epsilon\le r$. Together with clipping this is precisely covered by the reserve and the retained off-target losses. For an asymmetric support one may take $\epsilon$ to be the actual essential supremum of $|D_i-\delta|$, which is at most $D_{\max}$.
+
+The set of positive $C_s$ is independent of the opponents. If some $C_s\le0$ there are at most $\kappa_{ij}-1$ positive terms, each bounded after correction by $A(\alpha_s)R_l(\alpha_s)$, and mismatch contributes at most $\epsilon z e_{ij}$. If all $C_s>0$, the entire covariance is nonpositive because $\sum_s C_s=-C_o$ and $X_s\ge0$. Thus in either case there are at most $\kappa_{ij}-1$ fixed terms to average over $l$ for a covered pair. Each gives at most $J$. The error for mismatches is paid by the lost sole-requester service because, with $\rho=(1-p)^{n-1}$,
+\[
+           \rho(\delta-\epsilon)\ \ge\ (1-\rho)\epsilon .
+\]
+For a completely uncovered pair the covariance is zero. Its sole-requester loss $\rho z\delta$ is at least $J$, since $A(s)\le\epsilon$ and $R_l(s)\le z$.
+
+Finally, the mean part of the clipped gains sums to at most $m\delta f_z(n)$ by feasibility and the per-buyer bound. If there are $M$ uncovered pairs, there are at most $nh+M$ terms beyond the first mark of each covered pair. Each is worth at most $pJ$, and the $M$ losses just identified pay for the excess. This proves \eqref{g:eq8} for every fixed marking after the stated charges, hence for the original problem after averaging. No partition or tie choice is omitted.
+\end{proof}
+
+\subsection{A closed expression for two buyers}\label{g:sec6.3}
+\begin{corollary}[Uniform premia]\label{g:cor6.3}
+Let $n=2$, $D$ uniform on $[u,u+w]$ with $w>0$, and assume \eqref{g:eq7} and $u\ge p\delta$, where $\delta=u+w/2$. If $z>1/2$ write
+\[
+ B=c+u,\qquad R=2z-1,\qquad C=b-P(1-z),
+\]
+\[
+ s_0=\frac{\sqrt B}{\sqrt B+\sqrt{B+w}},\qquad
+ s_*=\min\left\{\frac12,\max\left(s_0,\frac{C/R-B}{w}\right)\right\}.
+\]
+For $0\le h\le\lfloor m/2\rfloor$, the raw gain at $k=m+1+h$ is
+\begin{align}
+ G(b,k)&=m\delta\,[2p(1-p)z+p^2]+h\,\Gamma(b),\label{g:eq9}\\
+ \Gamma(b)&=p^2w\,s_*(1-s_*)\min\{R,C/(B+ws_*)\}.\nonumber
+\end{align}
+For $z\le1/2$ the gain is $2mp\delta z$ independently of $h$. With static commitment and $a/2<b\le a$,
+\[
+           \Gamma(b)=\frac{p^2w(2b-a)}
+                       {(\sqrt{c+u}+\sqrt{c+u+w})^2}.
+\]
+Thus the first ranking gain is exactly linear above its activation point until the low-value cap clears.
+\end{corollary}
+\begin{proof}
+Here $w/2\le\delta(1-p)$ is precisely $u\ge p\delta$. Only a collision of two buyers matters and $A(s)=ws(1-s)/2$. The share range and the price constraint switch at $(C/R-B)/w$. The fixed-range objective peaks at $1/2$. Differentiation of $s(1-s)/(B+ws)$ gives derivative sign $B-2Bs-ws^2$, so its unique interior maximum is at $s_0$. These give the stated cutoff including both boundary cases. For $b\le a$ and static commitment, $C=2b-a=aR$, so only the price bound binds. At the other extreme $b\ge c+\delta$ makes $\Gamma=p^2w/4$ under static commitment. For the first extra message this plateau starts below the sufficient cap for arbitrary alphabet sizes in Theorem~\ref{g:thm5.4}.
+\end{proof}
+
+\paragraph{A numerical instance with an exact irrational value.}
+Take $n=m=2$, $a=1$, $c=2$, $u=1/4$, $w=1/2$, $p=1/8$ and $p_0=3/4$. At $b=3/4$ and $k=3$ the optimal gain above retention is $23/128$. A fourth message adds exactly
+\[
+        \frac{1}{64( \sqrt{9}+\sqrt{11})^2}
+        =\frac{10-3\sqrt{11}}{128}.
+\]
+The two buyers split different goods. At a collision the splitting buyer's low share is $1/4$ and its high share is $1/4+ (1/2)/(9/4+s_*/2)$. Their respective charges are $1/4$ and $3/4$. The other buyer receives the residual share $x$ at price $P(x)=ax=x$. Single requests get probability $3/4$ at price $3/4$. Figure~\ref{g:fig2} shows the value of the fourth message at every cap.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\linewidth]{ranking_gain.pdf}
+\caption{Value $\Gamma(b)$ of the fourth message in the two-good example, against the payment cap $b$ (Corollary~\ref{g:cor6.3}). The units on the vertical axis are thousandths of raw surplus. The dots show changes in the active constraint.}\label{g:fig2}
+\end{figure}
+
+\section{Arbitrary finite alphabets at every cap}\label{g:sec7}
+The next formula addresses the case where both buyers may use many messages on the same good. It is a finite optimization formula, with an attaining mechanism, an exact algebraic evaluation method and a convergent rational alternative. It requires no search over measurable partitions. Unlike Corollary~\ref{g:cor6.3} it does not simplify the value to radicals for every alphabet size.
+
+Assume the two-buyer uniform model of Section~\ref{g:sec5.3}, including $u\ge p(u+w)$ and \eqref{g:eq7}. In this section, \emph{conditional on a target}, let the other $m-1$ coordinates be independent uniforms on $[0,a]$, independent of the premium. This additional assumption is used in the upper bound. It makes each target's nuisance coordinates have the same law as a face of the low cube. The previous section did not require it. Set $B=c+u$, $H=B+w$.
+
+\subsection{A scalar comparison program}\label{g:sec7.1}
+For positive integers $s,t$ a good can have $s$ ordered intervals for the first buyer and $t$ for the second. Choose quantile cuts $0=q_0\le\cdots\le q_s=1$ and $0=r_0\le\cdots\le r_t=1$. Let $x_{ij},y_{ij}$ be the shares when both target this good, in intervals $i,j$. Require nonnegativity, $x_{ij}+y_{ij}\le1$, and nondecreasing shares in each buyer's own index. For each fixed $j$ require
+\begin{equation}\label{g:eq10}
+       P(x_{1j})+\sum_{i=2}^s(B+wq_{i-1})(x_{ij}-x_{i-1,j})\le b ,
+\end{equation}
+and for each fixed $i$ impose the corresponding inequality for $y$ and the $r$ cuts. All shares are then at most $z$, since each increment costs at least the increase in $P$. Define $C_{st}$ as the maximum of
+\[
+ \sum_{i=1}^s\sum_{j=1}^t(q_i-q_{i-1})(r_j-r_{j-1})
+ \left[\left(u+w\frac{q_i+q_{i-1}}2\right)x_{ij}
+       +\left(u+w\frac{r_j+r_{j-1}}2\right)y_{ij}\right].
+\]
+The feasible set is compact. At a fixed pair of partitions this is an LP since $P$ is a maximum of affine terms. Weakly ordered cuts allow unused intervals. Empty intervals may be kept as unused reports with the prescribed prices, or removed. When deleting a zero-length initial interval, the new base price is no higher than the old charge at its successor by the Lipschitz property. Internal empty intervals have identical adjacent cutoffs.
+
+Set $V_{00}=0$, $V_{s0}=V_{0s}=p\delta z$ for $s>0$ and
+\[
+                   V_{st}=2p(1-p)\delta z+p^2 C_{st}\quad(s,t\ge1).
+\]
+\begin{theorem}[Exact reduction for any $b,k$]\label{g:thm7.1}
+For the model of this section, including optional pre-draw rescission (with $z=\min\{1,b/a\}$ in the static case and $z=\tau$ of Theorem~\ref{g:thm4.1} with rescission), the raw gain is
+\begin{equation}\label{g:eq11}
+ G(b,k)=\max_{\substack{s_j,t_j\ \mathrm{nonnegative\ integers}\\
+                      \sum_j s_j\le k-1,\ \sum_j t_j\le k-1}}
+                  \ \sum_{j=1}^m V_{s_jt_j}.
+\end{equation}
+The same finite table works for every number of goods at the indicated probabilities. Once computed, the outer maximum is a two-budget dynamic program.
+\end{theorem}
+\paragraph{Implementation.}
+Reserve one message for passing. Use one message per interval per good and report the true target and interval if listed, passing otherwise. A sole requester gets $z$ at $P(z)$. Competing requests use the table. To price an interval use the left side of \eqref{g:eq10} through that interval, stopping the sum there. The difference between consecutive options is priced at the value at their common boundary. Summing these comparisons gives dominance over any other interval. Every charge is between $P(x)$ and $b$ for the relevant share $x$. Hence the first interval gives nonnegative utility for a genuine target, the chosen one does at least as well and every other good gives nonpositive utility. The prices also ensure credibility. The sum in \eqref{g:eq11} follows by independence and additivity because no buyer requests more than one good.
+
+\subsection{Why incomplete comparison tables cannot evade the bound}\label{g:sec7.2}
+A quantitative service guarantee is useful when the original mechanism sometimes failed to name a buyer's true target. We prove it for arbitrary fixed cut vectors. A table is called maximal if no feasible table weakly increases all entries of both share matrices and strictly increases one. Every feasible table is dominated by a maximal one by compactness.
+
+\begin{lemma}[Service in a maximal table]\label{g:lem7.2}
+If $H/B\le2$, every maximal table satisfies $x_{ij}+y_{ij}\ge z/2$ in every cell.
+\end{lemma}
+In the model of this section the hypothesis holds: \eqref{g:eq7} gives $c-a=r\ge D_{\max}\ge u+w$, so $w<c<B$ and $H=B+w<2B$.
+\begin{proof}
+When $z=0$ this holds trivially. For each $i$, $x_{ij}$ is nonincreasing in the opposing index $j$. Indeed replace the column at $j$ by the componentwise maximum over columns $j'\ge j$. This respects supply since $y_{ij'}\ge y_{ij}$. The column remains nondecreasing in $i$, and \eqref{g:eq10} holds. To see the latter, choose a source column attaining the new last entry. With that entry fixed, increasing any earlier entry weakly lowers the left side by the order of the thresholds and the slope bound on $P$. Maximality forces the claimed order. The same holds for $y$.
+
+Suppose a cell has sum less than $z/2$, and abbreviate its shares by $x,y$. Write $x_0=x_{1j}$, $y_0=y_{i1}$. The column minimum can be raised by taking a maximum with a constant floor up to $\min(z,1-y_{1j})$. This follows from the preceding price argument, or directly for a constant column. Thus $x_0=1-y_{1j}$ since $x_0<z$, and $y_0=1-x_{i1}$. The total increase along any own schedule is at most $b/B$. Applying supply in cell $(1,1)$ gives
+\[
+            x_0+y_0\ge 1-2b/B .
+\]
+In the cell in question $x$ must be the last share of its column. Otherwise slightly raising its constant block from $i$ up to the next strict increase preserves all constraints, since the rival's share is nonincreasing and the last price cannot rise. For a last plateau the price constraint must bind, by the same perturbation and $x<z$. The analogous statements hold for $y$. Hence
+\[
+ x\ge x_0+(b-P(x_0))/H\ge q+(1-q/z)x_0,\qquad q=b/H,
+\]
+where convexity gives $P(x_0)\le bx_0/z$. Similarly for $y$. If $q\ge z/4$, each share is at least $\min(q,z)\ge z/4$. Otherwise, $x_0+y_0\ge z-4q$, giving
+\[
+ x+y\ge 2q+(1-q/z)(z-4q)
+      =z/2+(4/z)(q-z/4)(q-z/2)\ge z/2 .
+\]
+Both alternatives contradict the supposed shortfall.
+\end{proof}
+
+\subsection{From any multidimensional strategy to the scalar program}\label{g:sec7.3}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{g:thm7.1}]
+Use the marks of Lemma~\ref{g:lem6.2} and discard the remaining negative off-target terms. Fix the opposing message and a target $j$. Write $Y$ for the buyer's vector of other coordinates. Instead of the axis value used in Section~\ref{g:sec6}, define
+\[
+      e_j(Y)=U(a,Y)/a ,
+\]
+where $a$ is inserted at coordinate $j$. The radial argument in Lemma~\ref{g:lem5.1}, before replacing the face value by the axis value, gives $\sum_j\E_Y e_j(Y)\le mQ_0$. Here the same uniform face law applies to every target. On each matched occurrence replace the raw target allocation $x$ by $\widehat x=(x-e_j(Y))_+$. Since $D$ is independent of $Y$, the loss from this reduction is bounded by $p\delta\E_Y e_j(Y)$ for each target, even if the reporting rule selects a subset of premiums. The sum is covered by the low-type reserve. The reduction depends on the rival's message, as permitted by the bound. In what follows, an unmatched event counts zero even though the original message may still affect the rival.
+
+\paragraph{Ordering the surviving labels.}
+Fix an item and freeze one nuisance vector per buyer conditional on targeting it. Consider only messages marked for that item and used on a set of premiums of positive measure at this vector. For that buyer against any opposing report, the relevant adjusted price is
+\[
+                 h_s=p_s-Y\cdot x_{s,-j}.
+\]
+Utility on this line is $(c+D)x_s-h_s$. Against all opposing reports at once, the set on which a given message is dominant and satisfies IR is an intersection of intervals. Two such sets can overlap in an interval of positive length only if their own shares and adjusted prices agree against every rival report. Merge such identical options. Distinct classes have ordered disjoint interiors. Their matched subsets may have holes. For one good and scalar values, the optimality of threshold strategies is due to Blumrosen, Nisan and Segal (2007, Theorem 3.1); here the reports may pool targets and the types are multidimensional.
+
+A class can contain labels that differ in their effects on the rival. For each class sample a representative according to its conditional frequencies among matched types of that class. These choices are independent between buyers. On events where both labels match, this operation preserves expected projected surplus after averaging. Indeed a buyer's projected share is unchanged by its own representative against each rival label, and the rival's conditional label frequencies are independent of the buyer's exact premium. Thus it suffices to bound the average of the resulting tables. Only the matched--matched comparison uses these representatives. Unmatched events will be bounded directly below.
+
+\paragraph{Payments along a line.}
+For consecutive surviving classes take the cutoff to be the essential supremum of the earlier class's matched premiums, rescaled to a quantile. The first interval starts at zero and the last ends at one. This fills gaps while preserving almost every original match at the class level. At each fixed opposing representative, the raw shares $x_1,\ldots,x_s$ are nondecreasing by adding the two incentive inequalities for an ordered pair. Dominance at the upper edge of the preceding matched set implies
+\[
+       h_i-h_{i-1}\ge (B+wq_{i-1})(x_i-x_{i-1}).
+\]
+This uses a limit of values within the set, without requiring an endpoint type to report either way. Write $e=e_j(Y)$. The low face deviation gives $h_1\ge a(x_1-e)$, and credibility, when present, gives $h_1\ge cx_1-F$ since all other coordinates are at most $a<c$. Also $h_s\le b$.
+
+These inequalities prove \eqref{g:eq10} for the reduced shares. If $x_1\ge e$, the base price on $x_1-e$ is at most $h_1$ and the increments are unchanged. If $x_1<e<x_s$, taking positive parts removes $e-x_1$ in total increments, each priced at least $a$. This covers the possible negative base $h_1\ge-a(e-x_1)$. If $x_s\le e$ the reduced schedule vanishes. Feasibility across the two schedules is inherited from the actual cells with the chosen representatives. Hence the projected comparison table is admissible for the scalar program on the completed intervals.
+
+\paragraph{Recovering unmatched events.}
+If both buyers have surviving classes, replace the table by a maximal dominating one. On events with two matches its expected gain is at least the original projected gain after averaging over representatives. When buyer 1 is omitted but buyer 2 matches, the previous counted gain is at most $zD_2$. The replacement yields at least $zu/2$ by Lemma~\ref{g:lem7.2}, since $w<c$ under \eqref{g:eq7}. The upper bound $z(D_2-u/2)$ for the difference is nonnegative. Thus one can drop the match indicator of buyer 2 and integrate over its \emph{whole} independent premium law. Per omission by buyer 1 this costs at most $z(\delta-u/2)$ conditional on both targeting the good. Reverse the roles for the other event. Two omissions cost nothing. On a sole request the scalar policy gives $z$ and gains at least $zu$ over an omission. The solo improvement pays for the collision cost since
+\[
+          (1-p)u\ge p(\delta-u/2).
+\]
+Indeed $u\ge p(u+w)$ gives $u\ge 2p\delta/(1+p)$, and $p\le1/2$ suffices. This comparison is conditional on the nuisance vectors. The event that one alone targets the good may be coupled with an independent unused nuisance draw for the other. An opponent not targeting this item may still send any message, but the projected share of the sole matched target is always at most $z$.
+
+If either line has no surviving class, giving $z$ to the other listed requester, if any, already dominates the projected contribution. There are no possible matches on an empty line. In all cases the number of intervals for each buyer does not exceed its count of marks for this item. Unused intervals may be added by repeating options. Therefore the expected gain for this item is bounded by $V_{st}$ at the two original mark counts, independently of the nuisance draws. Sum across items, average over the marks and use the two budgets. Together with implementation this proves \eqref{g:eq11}.
+\end{proof}
+
+\subsection{Computation and a certified approximation}\label{g:sec7.4}
+For rational inputs the comparison problem uses only polynomial inequalities. Introduce a variable for each base charge, bounded below by both affine parts of $P$. The cap rows then have degree at most two and the objective has degree at most four. Projection onto the objective axis by real quantifier elimination, followed by selection of the rightmost feasible endpoint, gives the exact algebraic optimum and a maximizing sample point. This treats moving cutoffs as variables. With at most $k-1$ bins per buyer, there are $O(k^2)$ variables and inequalities per such program. This is a finite exact algorithm, potentially expensive; we state it as a method and have not implemented it. For the outer problem start with zero value for zero goods and any capacities. For each new good take the maximum of $V_{st}$ plus the preceding value at capacities reduced by $(s,t)$. This needs $O(mk^4)$ arithmetic comparisons and additions after the scalar entries are available.
+
+For a rational approximation, restrict both cut vectors to multiples of $1/N$. For each fixed pair verify the LP with exact primal and dual witnesses. Let $C^N_{st}$ denote the best grid value with at most $s,t$ bins. Then
+\[
+       0\le C_{st}-C^N_{st}\le (s+t-2)(u+w)/N .
+\]
+Round each cutoff down. Every jump price decreases weakly, so the original shares are still feasible at the new prices. Empty intervals may be deleted. A uniform pair changes cells only in the union of the strips swept out by the cuts. The probability of this event is at most $(s+t-2)/N$ and the realized conditional gain lies in $[0,u+w]$. This proves the bound with \emph{zero} incentive violation. Apply the same dynamic program to the lower entries and to entries increased by $p^2$ times this error. The raw market gap is at most $2p^2(k-1)(u+w)/N$. Enumeration of grid cut pairs takes at most $(\sum_{j=0}^{k-2}\binom{N-1}{j})^2$ LPs, with impossible binomial terms zero. For $k=1$ no comparison is needed.
+
+\paragraph{A second numerical test.}
+In the example following Corollary~\ref{g:cor6.3}, change to $k=5$ and use $N=8$. The program \prog{code/program/grid_certificates.py} solves the comparison LP for all $64^2=4{,}096$ ordered pairs of grid cut vectors with at most four bins, certifies each optimum in exact rational arithmetic by rational primal and dual solutions with equal values, and evaluates all 225 count profiles, including zero counts. The grid optimum, that is, the value of \eqref{g:eq11} when all cuts are restricted to multiples of $1/8$, is exactly $98297/545792$, attained only with two bins on both sides of each item and cuts $3/8$ and $5/8$, up to buyer reversal. Its attaining table is feasible for the scalar program, so $98297/545792$ is a lower bound for $G(3/4,5)$; it is not the continuous optimum. The generic rounding upper bound is $101495/545792$. A much tighter upper bound follows by substituting $h=2$ in \eqref{g:eq8}, which holds even when $nh>m$. Thus the continuous optimum satisfies
+\[
+        \frac{98297}{545792}\ \le\ G(3/4,5)\
+          \le\ \frac{23}{128}+\frac{10-3\sqrt{11}}{64}.
+\]
+Theorem~\ref{g:thm7.4} shows that this upper bound is not attained: the second extra message adds only $J_*/256-\Gamma(3/4)$, about $2.499\times10^{-5}$, while the bound allows $\Gamma(3/4)$, about $3.916\times10^{-4}$. The exact continuous characterization is \eqref{g:eq11}. The grid calculation alone does not identify the maximizing real cuts. Theorem~\ref{g:thm7.4} below resolves this example without restricting the cutoffs.
+
+\subsection{A common shape for all binding static caps}\label{g:sec7.5}
+\begin{theorem}[Scaling the entire comparison problem]\label{g:thm7.3}
+Under the assumptions of Theorem~\ref{g:thm7.1}, with static commitment and $k\ge m+1$, put $R=2b/a-1$ for $a/2\le b\le a$. Then
+\[
+  G(b,k)=(1-R)mp\delta+R\,G(a,k).
+\]
+One choice of interval counts and boundaries is optimal throughout this range. Only the shares and payments need to change.
+\end{theorem}
+\begin{proof}
+Suppose $z=b/a>1/2$ and put $L=1-z$. In a collision, raise each share below $L$ to $L$. This respects supply since the other share is at most $z$. A schedule's last payment cannot increase if the top share stays fixed, by telescoping \eqref{g:eq10}. If the whole schedule changes to the constant $L$ it is affordable. This only improves welfare. Subtract $L$ from each share and divide by $R$. Supply in these variables is again one. With $T(q)=(B+wq)/a$, each new own schedule $X$ satisfies
+\[
+                  X_1+\sum_{i\ge2}T(q_{i-1})(X_i-X_{i-1})\le1.
+\]
+Conversely every such feasible table gives feasible actual shares by adding $L$ to $R$ times the new shares. This is exactly the comparison problem at $b=a$. For each positive count pair its conditional value is $(1-R)\delta+R C_{st}(a)$.
+
+An optimum covers all buyer--good pairs. If a buyer omits an item, add its first interval, taking one from an item with at least two if necessary. Even discarding all information in a collision on the donor item costs at most $p^2 Rw/6$, since its normalized full-information gain is $\delta+w/6$ and a constant allocation gives $\delta$. On the recipient item the gain is at least $p\delta(z-pR)$, by using a constant comparison when the rival is listed. This is strictly larger since $z\ge R$, $p\le1/2$ and $\delta>w/2$. Thus all entries in the optimum can be taken positive. The solo component is affine in $z$, and every such vector of counts has the same value $mp\delta$ at $R=0$. Taking maxima gives the formula, including the endpoint by the small-cap result.
+\end{proof}
+
+\subsection{The exact five-message solution}\label{g:sec7.6}
+Consider the two-good numerical instance of Section~\ref{g:sec6.3}, with independent uniform other coordinates as required here. With five messages both buyers can now split their requests on \emph{both} goods. We establish the optimum over real cuts and over all allocations of the message budgets.
+
+\begin{theorem}[Two competing cutoffs (computer-assisted)]\label{g:thm7.4}
+Let $v$ be the unique root in $(29/100,3/10)$ of
+\[
+                  24v^4-440v^3+2904v^2-5324v+1331=0 .
+\]
+Set $q=1-2v+2v^2/11$, $r=1-v$ and
+\[
+    J_*=\frac{8v(11-v)(6v^2-22v+11)}{11(11-2v)^2}.
+\]
+For every static $1/2\le b\le1$ the optimum is
+\[
+             G(b,5)=G(b,3)+\frac{2b-1}{128}J_* .
+\]
+Use a pass and two intervals per good on each side. On each item the first buyer cuts at quantile $q\simeq0.42479216$ and the second at $r\simeq0.70445548$. At $b=3/4$ the gain above retention is between $0.180104100312853149$ and $0.180104100312853150$. This strictly improves on the grid optimum.
+\end{theorem}
+
+The proof rests in part on a computation: the exclusion of a third interval uses the three rational Bernstein minima in the table below, and the decimal bracket at $b=3/4$ uses a rational bisection of the quartic. The program \prog{code/program/five_messages.py} recomputes both in exact rational arithmetic.
+
+\begin{proof}
+Use the normalized shares of Theorem~\ref{g:thm7.3}. Here $T(t)=9/4+t/2$. Define $S_{st}=4(C_{st}(1)-1/2)$ for positive bin counts. The multiplier converts the premium deviation from its mean to $2t-1$ for a uniform quantile $t$. Under full allocation $S_{st}$ is the maximum sum of the two corresponding covariance contributions. With unused supply this sum is an upper bound on the normalized excess.
+
+\paragraph{One or two intervals on the second side.}
+Against any fixed opposing bin the integral of $(2t-1)X(t)$ is the sum of $q(1-q)$ times the share jumps at $q$. By the normalized payment bound it is at most
+\[
+ I=\max_{0\le q\le1}q(1-q)/T(q)
+   =(\sqrt{9/4}+\sqrt{11/4})^{-2}<101/1000.
+\]
+Consequently $S_{s1}\le I$, $S_{st}\le2I$ and $S_{11}=0$.
+
+Now let buyer 2 cut at $r$, using this letter locally for a quantile. Denote buyer 1's schedules against low and high by $x,X$, and put $\rho=1-1/T(r)$. We may fill supply and require
+\[
+                            \rho x\le X\le x .
+\]
+Indeed the maximum of two feasible schedules with the same cuts is feasible. Fix the source attaining the last share and use the telescoping argument on all earlier shares. First raise $x$ to $\max(x,X)$, which fits since buyer 2's high share weakly exceeds its low share. Its low share is now at most $1-x$, so its high share is at most $\rho(1-x)+1-\rho$. Hence raising $X$ to $\max(X,\rho x)$ also fits. Finally the complementary shares $1-x,1-X$ for buyer 2 are monotone and affordable and weakly improve its service.
+
+For a step function write $dx$ for its positive jumps, including its starting share as an atom at zero. The price of that atom is one, so write $T_0(0)=1$ and $T_0(t)=T(t)$ for $t>0$. Drop empty intervals. We have $\int T_0\,dx,\int T_0\,dX\le1$. Integrating the premium differences with the two rival conditional means gives the objective
+\[
+ \int \mathcal A(t)\,dx(t)+\int \mathcal D(t)\,dX(t),\qquad
+ \mathcal A(t)=r(1-t)(t+1-r),\quad \mathcal D(t)=(1-r)(1-t)(t-r).
+\]
+
+\paragraph{The two-by-two optimum.}
+By symmetry order the two cuts $q\le r$. Against a high rival the first buyer's conditional mean is weakly lower in both its bins. Set $X=\rho x$ pointwise. This is affordable and maximizes the high-column contribution given $x$. The remaining allocation problem is linear in the two atoms of $dx$. The initial atom alone gives $r(1-r)/T(r)\le I$. Spending everything on the jump at $q$ gives
+\[
+        J(q,r)=\frac{1-q}{T(q)}
+           \left(q+\frac{(1-r)(r-q)}{T(r)}\right).
+\]
+This family already contains the diagonal value $I$ at its maximizing cut. Empty bins give at most $I$. The attaining normalized schedules are $x(t)=\mathbf 1_{\{t\ge q\}}/T(q)$ and $X(t)=\rho x(t)$. Reverse the normalization and use the prices in Section~\ref{g:sec7.1} for actual implementation.
+
+For fixed $q<1$ the derivative in $r$ has sign $9+11q-18r-2r^2$, positive at $q$ and negative at one. Substituting its root gives $r=1-v$, $q=1-2v+2v^2/11$ with $0\le v\le(11-\sqrt{99})/2<3/5$. The value becomes the displayed expression for $J_*$. Its derivative is the displayed quartic times $8/[11(11-2v)^3]$. The quartic decreases on $[0,3/5]$ since its derivative is at most $96+5808(3/5)-5324<0$, and changes sign across the claimed bracket. Hence $S_{22}=J_*$. In particular $J_*\ge6099/57200$ by taking $v=3/10$.
+
+\paragraph{Excluding a third interval on one side.}
+We prove $S_{s2}\le11/100$ for \emph{any} $s$. For $r\le1/100$ the separate jump bounds give $S\le I+r(1-r)/T(r)\le101/1000+1/225<11/100$, since the second schedule can jump only at $r$. For $r>1/100$ put $T_r=T(r)$, $\beta=(1-r)^3/(4T_r)$ and
+\[
+            \phi(t)=\inf_{0\le d\le t}\{\beta T_0(d)-\mathcal D(d)\}.
+\]
+This function is nonnegative because $\mathcal D(d)\le0$ for $d\le r$ and otherwise $T_0(d)\ge T_r$, $\mathcal D(d)\le(1-r)^3/4$. It is nonincreasing. Since $X\ge\rho x$, summing over successive atoms gives $\int\phi\,dX\ge\rho\int\phi\,dx$. The objective is thus bounded by
+\[
+      \beta+\int(\mathcal A-\rho\phi)\,dx.
+\]
+It suffices to verify for all $0\le d\le t\le1$ that
+\[
+ (11/100-\beta)T_0(t)-\mathcal A(t)+\rho(\beta T_0(d)-\mathcal D(d))\ge0 .
+\]
+Here $\beta\le(99/100)^3/9<11/100$. We give a rational polynomial certificate so that this last optimization does not require numerical sampling.
+
+Multiply the left side by $4T_r^2$. Treat the initial atom separately as in the table. In the final row substitute $d=th$ for $h\in[0,1]$. Subdivide each variable's unit interval into $N$ equal pieces. The minimum tensor Bernstein coefficients over all resulting boxes are
+\begin{center}\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Arguments & $(T_0(t),T_0(d))$ & Degrees & $N$ & Minimum\\
+\midrule
+$t=d=0$ & $(1,1)$ & $(3)$ & 4 & $1/80$\\
+$d=0$, $t>0$ & $(T(t),1)$ & $(4,2)$ & 2 & $1089/3200$\\
+$d=th>0$ & $(T(t),T(th))$ & $(4,2,2)$ & 8 & $71671/1638400$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, in each coordinate of degree $e$, on subinterval $[j/N,(j+1)/N]$, the coefficient at index $i$ for the monomial of degree $\nu$ is
+\[
+      N^{-\nu}\sum_{\ell=0}^{\min(i,\nu)}
+          \binom{\nu}{\ell}j^{\nu-\ell}\binom{i}{\ell}/\binom{e}{\ell}.
+\]
+This follows by expanding $((j+x)/N)^\nu$ and expressing $x^\ell$ in the Bernstein basis by the binomial theorem. Multiply across coordinates and add monomials. The basis is nonnegative and sums to one. The three positive minima therefore prove the inequality. The program \prog{code/program/five_messages.py} recomputes every coefficient in exact rational arithmetic.
+
+\paragraph{The market.}
+By full coverage and weak monotonicity in counts each buyer can be taken to use $(2,2)$, $(1,3)$ or $(3,1)$ across the two items. Any counts other than both balanced give at most $\max\{2I,I+11/100\}<2J_*$ in total normalized excess. Both balanced attain $2J_*$. Multiply by $p^2 R/4$ and add the three-message gain. The numerical bounds follow by rational bisection of the quartic and an exact bound on the change of $J_*$ over the final interval (its derivative is the quartic times $8/[11(11-2v)^3]$), computed by the same program.
+\end{proof}
+
+\section{When the low type is rare or information is correlated}\label{g:sec8}
+
+\subsection{A scarce low type and increasing returns to a message}\label{g:sec8.1}
+
+Keep the independent target model of Section~\ref{g:sec3} with $m,n\ge2$ and $r\ge d>0$. Here $p_0\in[0,1]$ is unrestricted and $p=(1-p_0)/m$; the first inequality of \eqref{g:eq2} is not assumed. A buyer who wins one item can pay $a$ when $b\ge a$. This gives a useful case in which to separate the value of identifying a target from the value of identifying the low type.
+
+For a function $f$ on $\{0,\ldots,n\}$ let $B_f(N)$ be the sum of $f$ over $m$ integers as equal as possible with sum $N$, for $0\le N\le nm$. In this subsection $D$ and $F$ denote the functions
+\[
+ D(z)=d[1-(1-p)^z],\qquad
+ g=\max\left\{0,\frac{pd-p_0r}{p+p_0}\right\},
+\]
+\[
+ F(z)=d-(d-g)(1-p)^{n-z}-g(1-p)^{n-z}(1-p-p_0)^z.
+\]
+An exponent zero gives one, including at base zero.
+
+\begin{proposition}[A scarce low type]\label{g:prop8.1}
+In the model of this subsection, if $b\ge a$, the optimal raw excess over retention is
+\[
+ G(b,k)=
+ \begin{cases}
+ B_D(n(k-1)),&1\le k<m,\\
+ B_F(n),&k=m,\\
+ mD(n),&k\ge m+1 .
+ \end{cases}
+\]
+At $k=m$ each buyer pools the low type with one target. The numbers of buyers pooling each target can be chosen to differ by at most one.
+\end{proposition}
+
+\begin{proof}
+For a fixed reporting map, drop the incentive constraints temporarily. Given messages, the best contribution of an item is the largest positive conditional expected value above $c$, or zero if none is positive. Independence makes each buyer's conditional values a function of that buyer's message alone. A message pooling $s\ge2$ targets has no positive contribution. For any of those items the numerator of its score is at most $pd-(s-1)pr\le0$. Items outside the pool have value $a$. The only potentially productive messages therefore identify a single target either alone (score $d$, probability $p$) or with the low type (positive part $g$, probability $p+p_0$).
+
+Against any fixed nonnegative best rival score $z$ including retention, the pooled message adds at most what a pure target would add, since
+\[
+ (p+p_0)(g-z)_+\le p(d-z)_+ .
+\]
+For $k<m$ at least one cell contains multiple targets. We may thus bound each buyer by $k-1$ distinct pure targets, using the inequality item by item and adding targets as needed. These comparisons apply one buyer at a time because buyers are independent and the objective sums across items. An item with $z$ such buyers contributes $D(z)$, which has decreasing increments. Balancing maximizes the sum by pairwise exchanges. To realize the counts, assign consecutive blocks of $k-1$ positions per buyer on the repeating list $1,\ldots,m,1,\ldots,m,\ldots$, and pool all remaining types in a message that receives nothing.
+
+At $k=m$ any buyer with at most $m-1$ productive cells is bounded by $m-1$ pure targets plus one pooled target by the same comparison. A buyer with $m$ productive cells already has this form. With $z$ buyers pooling a particular target, its expected contribution is $d$ times the probability of at least one pure request, plus $g$ times the probability of no pure request and at least one pooled request. This gives $F(z)$. Its two subtracted terms are nonnegative multiples of geometric sequences with nonnegative second differences. Balancing again maximizes the sum, and assigning the pooled targets cyclically realizes the desired counts. For $k\ge m+1$ full reporting gives the stated first best.
+
+In all cases give each item to a highest strictly positive score, using fixed tie priority, and retain it if no score is positive. Charge $a$ on winning and zero otherwise. Each message can win at most one item. A target type can receive its target only through its designated message, which yields nonnegative utility. Any other message yields zero utility. The low type always receives zero utility. This proves dominance, participation and feasibility, even for types of zero probability when their messages are assigned the indicated scores off path.
+\end{proof}
+
+\paragraph{An increase followed by a decrease.}
+Take $n=2$, $m=3$, $(a,c,v)=(1,2,3)$, $p_0=1/10$ and $p=3/10$. Here $g=1/2$. For $b\ge1$ the values of $G$ at $k=1,2,3,4$ are
+\[
+ 0,\qquad 0.60,\qquad 1.39,\qquad 1.53 .
+\]
+At three messages two items have one pooled buyer each and one has none, giving $2F(1)+F(0)=2(0.44)+0.51$. The successive gains are $0.60,0.79,0.14$: the marginal value of a message rises before it falls. The increase survives a binding cap. At $b=0.9$, run the three-message allocation with probability $0.9$ and retain all items otherwise. Charge each provisional winner a deterministic $0.9$ even if delivery is cancelled. This scales every expected utility and the excess by $0.9$ and respects the realized cap. Thus $G(0.9,3)\ge1.251$ while the unrestricted upper bounds at two and four messages remain $0.60$ and $1.53$. The middle gain is at least $0.651$ and the final gain at most $0.279$. First best itself is impossible at this cap. Against a low opponent, efficiency gives the low buyer nothing and a sole target buyer the desired item for sure. The former would earn at least $0.1$ by imitating the latter.
+
+These bounds at $b=0.9$ are not tight. The program \prog{code/outside/scarce_low_type.py} solves the linear programs of Theorem~\ref{g:thm1.1} at $b=0.9$ for all 225 pairs of reporting partitions of the four types and certifies each optimum in exact rational arithmetic. Taking for each $k$ the best pair with at most $k$ cells, the exact values are $G(0.9,k)=0$, $29/50$, $689/500$ and $151/100$ for $k=1,2,3,4$, so the successive gains are $0.58$, $0.798$ and $0.132$. These four values are computed, not derived in the text. At $b=1$ the same computation gives $0$, $3/5$, $139/100$ and $153/100$, the values of Proposition~\ref{g:prop8.1}.
+
+\subsection{Full reporting with arbitrary correlation and enough goods}\label{g:sec8.2}
+
+Let the joint law on $\{0,1,\ldots,m\}^n$ now be arbitrary, with dominance and participation required on the whole type space. Keep $0<a<c<v$, allow either ordering of $r$ and $d$, and put $h=v/a$ and, as in Section~\ref{g:sec3}, $t=\min\{1,b/a\}$. Write $\theta$ for a type profile, $H=\{i:\theta_i\ne0\}$ for its set of target buyers and $q_i=q_i(\theta_{-i})$. In the next program $x_i=x_i(\theta)$ is defined only for $i\in H$.
+
+\begin{theorem}[Full reporting under arbitrary correlation]\label{g:thm8.2}
+If $m\ge n$ and $k\ge m+1$, the optimum $G(b,k)$ is the maximum of
+\[
+ \mathbb E\left[\sum_{i\in H}
+       \{d x_i-r(q_i-hx_i)_+\}-r\sum_{i\notin H}q_i\right]
+\]
+over the region defined at every profile by
+\[
+ 0\le q_i\le1,\qquad
+ 0\le x_i\le\min\{1,q_i+t\}\quad(i\in H),\qquad
+ \sum_{i:\theta_i=j} x_i\le1\quad(1\le j\le m).
+\]
+Introducing a variable at least $0$ and $q_i-hx_i$ for each positive part gives a linear program. The only variables shared across a buyer's own types are the $q_i$.
+\end{theorem}
+
+\begin{proof}
+Fix opponents' reports under the prescribed strategies. Write $aQ_i$ for the utility of type zero. Participation gives $Q_i\ge0$. Nonnegative payments imply that this type receives at least $Q_i$ units in expectation. Its deviation inequality against each target report bounds the total quantity at that report by $Q_i+b/a$. Conversely, a target type can imitate type zero and earn at least $aQ_i$. If the target share is $x_i$, the expected amount of other goods must therefore be at least $(Q_i-hx_i)_+$. Taking $q_i=\min\{1,Q_i\}$ only weakens these lower bounds, and a target share still satisfies $x_i\le\min\{1,q_i+t\}$. This proves the upper bound for any reporting map.
+
+For attainment take a maximizer, which exists by compactness. For each profile and each requested item, increase the shares if needed until their sum is the smaller of one and the sum of their individual upper bounds. This is feasible and cannot decrease the objective. Give buyer $i\in H$ its share $x_i$ and $f_i=(q_i-hx_i)_+$ units of other goods. Give every low buyer $q_i$ units. All quantities beyond the target shares can be drawn from items that nobody requested. Indeed, on an unsaturated requested item all shares equal their individual upper bounds, so each $f_i=0$. On a saturated item with $s$ requests the sum of $f_i$ is at most $s-1$ since $f_i\le1-x_i$. If $J$ distinct items were requested, the total additional quantity is at most $n-J\le m-J$. Split this quantity across the unrequested items in any fixed order. Each item can be assigned by a lottery with its resulting buyer probabilities and the residual probability assigned to retention.
+
+Low reports pay zero. Target reports pay $a(x_i-q_i)_+$ deterministically, which lies in $[0,b]$. Holding opponents fixed, the utility of valuing everything at $a$ is at most $a q_i$ at every report, with equality at the low report. A truthful target type earns at least $a q_i$ by the definition of $f_i$ and the payment rule. If a rival requests the same item, every deviation receives zero of that item since all additional goods are unrequested. If no rival requests it, truthful reporting gives $x_i=\min\{1,q_i+t\}$ and baseline utility $a q_i$. Every other report receives at most $\min\{1,q_i+t\}$ units in total, using $x_i+f_i\le\max\{x_i,q_i\}$ for a target report. Thus no deviation improves utility in either case. These $m+1$ reports per buyer attain the bound at every profile of the selected solution.
+\end{proof}
+
+The hypothesis $m\ge n$ supplies enough unrequested goods for the compensating quantities; it is used only in the attainment step. Without it the program is still an upper bound, since the upper-bound part of the proof does not use $m\ge n$; for $n=3$ and $m=2$, an exact computation on ten random laws finds one for which the bound is not attained (\prog{code/outside/full_reporting.py}).
+
+\paragraph{A scalar formula for two independent buyers.}
+Let $n=2$, $m\ge2$ and $k\ge m+1$, take the original symmetric independent probabilities $p_0$ and $p$ of Section~\ref{g:sec3}, and let $s(q)=\min\{1,q+t\}$. Then Theorem~\ref{g:thm8.2} yields
+\begin{align*}
+ G(b,k)={}&2p_0\max_{0\le q\le1}
+   \{mpd\,s(q)-p_0 r q\}\\
+ &+2mp\max_{0\le q\le1}
+ \big\{(m-1)pd\,s(q)-p_0r q\\
+ &\hspace{39mm}{}+p[d\min\{1/2,q+t\}-r(q-h/2)_+]\big\}.
+\end{align*}
+The first maximum is over the low type's utility level against a low rival, the second over that level against a target rival. Indeed, averaging a feasible solution over buyer and item permutations preserves feasibility and weakly increases the concave objective. There are then two low utility levels, one against a low and one against a target. A sole requester takes its upper bound, and equal competitors each obtain $\min\{1/2,q+t\}$. Substitution gives the two independent maxima above. Each maximum can be found by testing the members of $\{0,1,1-t,1/2-t,h/2\}$ in $[0,1]$, since all intervening pieces are affine.
+
+\section{A finite exact method beyond the uniform model}\label{g:sec9}
+
+The interval reduction of Section~\ref{g:sec7} used uniform nuisance values. A separate approach gives exact computation for many other laws, without assigning one favorite item per buyer.
+
+\begin{theorem}[Finite algebraic optimization]\label{g:thm9.1}
+Fix arbitrary $n,m,k$ and the timing and incentives of Section~\ref{g:sec1}. Suppose each buyer's type domain is a finite union of bounded rational polytopes, and the prior is absolutely continuous. Either of the following conditions suffices.
+\begin{enumerate}
+\item The buyers are independent with piecewise polynomial densities on finite rational polyhedral subdivisions of their domains.
+\item On a finite product of such subdivisions, the joint density is affine in each buyer's entire vector separately, allowing cross-buyer dependence.
+\end{enumerate}
+For rational data, including polynomial coefficients, the exact optimum is attained, is algebraic, and can be computed, together with an optimal mechanism, by real quantifier elimination. This includes pre-draw rescission as in Section~\ref{g:sec4}. Allowing the cap to vary, for fixed other parameters the optimum has a continuous semialgebraic graph. No efficient running time is claimed.
+\end{theorem}
+
+\begin{proof}
+\emph{Participation and dominance.} Use $k$ indexed messages per buyer, duplicating a used label if necessary. The expected allocation and price table is bounded and all physical, cash and enforcement constraints are closed linear inequalities. For each buyer and report $s$ let $D_s$ consist of types satisfying \eqref{g:eq1} against all opposing profiles. These are polyhedral intersections with the domain. Require the finite union of the $D_s$ to cover every type, even null types. This condition is first-order over the reals. It is exactly existence of a dominant participating selection. On overlap, a rule is still needed for welfare.
+
+\emph{Selecting among ties.} Call two labels equivalent if they give that buyer identical allocations and prices against every opposing profile. For labels from different classes the intersection of their two $D_s$ lies in a nontrivial affine equality and has Lebesgue measure zero. Inside a class other buyers' allocations can differ. Fix the remaining strategies. The change in total welfare on switching equivalent labels comes only from other buyers' net allocation contributions. In case 1 its conditional expectation is constant in the buyer's type. In case 2, on each local cell, the corresponding unnormalized expectation (integrate the joint density times those contributions over opponents) is affine in the buyer's vector. This follows by integrating the affine coefficients separately over the fixed rival strategy sets. Choose the best such score, breaking remaining ties by index. On exceptional overlaps choose the first feasible class. This change cannot lower welfare. Repeat once for each buyer. Every resulting strategy is specified by a bounded number of Boolean combinations of affine tests, even if later changes affect the scores that originally justified earlier choices. Thus optimizing over such strategies loses nothing. Coefficients of the auxiliary scores can be free variables, as feasibility only requires checking the selected message.
+
+\emph{Attainment.} Take a maximizing sequence of these tables and strategies. Extract convergent tables by compactness. Fix a subsequence with common combinatorial form for the sign tests, including their equality conventions and the positions of identically zero forms. Normalize the nonzero affine forms to unit coefficient norm, including the constant, and extract limits on the corresponding spheres; each limit form again has unit norm, so none vanishes identically. Outside finitely many null hyperplanes all their signs stabilize. The strategies converge there, and all incentive inequalities pass to the limit for each such type. For every other type a feasible message exists as well, since at that fixed type coverage is a finite union of closed constraints on the table. Choose the first feasible label on these exceptional sets. The prior gives them probability zero. Bounded convergence gives attainment, and the tie selection argument can be applied again to obtain the prescribed form.
+
+\emph{Integrating the objective.} On a product of local cells and report regions, the integrand is polynomial in the types with coefficients depending on the candidate table. Split the finite Boolean description into disjoint sign cases. The integral over a polytope with moving affine boundaries is piecewise rational in the test coefficients and table. To see this directly, eliminate one type coordinate at a time. Branch on the signs of its coefficients in the inequalities. Zero coefficients leave constraints on other coordinates. The rest give upper and lower affine bounds in the remaining coordinates, with rational functions of the parameters as coefficients. Include a bounding box. Split by which lower bound is largest and which upper bound smallest, using index tie rules. Integrate the polynomial between these limits where the upper exceeds the lower, assigning zero to zero-width slices. Strict endpoints have zero length, while strict inequalities independent of this coordinate are retained. Identically zero tests and equalities are handled before each integration. The next domain again uses affine tests, whose coefficients are rational in the parameters, and the new integrand is polynomial in the remaining type coordinates. Induction and sign-aware clearing of denominators give a finite first-order description of welfare.
+
+Project onto the objective variable, take the largest feasible value and lift to a sample point. Standard real closed field algorithms produce real algebraic coordinates for rational data; see Basu (2014, Theorems 2.1, 2.16 and 2.27). Keeping $b$ free yields a semialgebraic graph by the same procedure. For continuity from above repeat the compactness proof with decreasing caps. From below, at $0<b'<b$ thin all allocations and multiply all charges by $b'/b$, retaining everything in the discarded draws. Utilities scale, and the credibility condition $cq_i-p_i\le F$ of Section~\ref{g:sec4} is preserved. Gains above retention scale by $b'/b$. This proves continuity including right continuity at zero.
+\end{proof}
+
+In particular the continuous market with independent buyers on the target boxes and polynomial joint densities \emph{within} a buyer can have nonuniform and dependent nuisance coordinates. Theorem~\ref{g:thm9.1} still determines the value for every $b,k$ at rational inputs. The smaller comparison program of Section~\ref{g:sec7} has separately stated conditions. Theorem~\ref{g:thm9.1} is an existence and decidability result: it gives no bound on the running time, and none of our programs implements it.
+
+\subsection{A boundary for correlated information}\label{g:sec9.1}
+
+\begin{proposition}[A transcendental optimum]\label{g:prop9.2}
+A rational polynomial joint density on a product of boxes can give a transcendental optimal gain. The same example has zero maximal guaranteed gain when an adversary chooses among dominant strategies.
+\end{proposition}
+
+\begin{proof}
+Take two buyers, two goods, $k=2$, $b=0$, $c=2$. Buyer 1's vector $(u,v)$ is uniform on $[0,1]^2$. Conditional on it, buyer 2's vector $(x,y)$ has density
+\[
+             1+(uv-1/2)(x-2)
+   \quad\text{on }[1,3]\times[0,1/2].
+\]
+The density is positive and integrates to one. Serving buyer 1 always costs surplus. Against a fixed message of buyer 1 let $X$ be the largest probability of receiving good 1 available to buyer 2. If the prescribed probabilities are $q_1,q_2$, dominance and zero payments give $x(X-q_1)\le yq_2$. Therefore
+\[
+       (x-2)q_1+(y-2)q_2\le (x-2)X .
+\]
+For $1\le x<2$ use $(2-x)(X-q_1)\le(2-x)yq_2/x\le q_2/2\le(2-y)q_2$, and for $x\ge2$ use $q_1\le X$. Conditional expectation bounds the gain by $X(uv-1/2)/3$. Buyer 1 can send the bit $\mathbf{1}_{\{uv>1/2\}}$ for free, receiving nothing. Give buyer 2 the first item exactly when the bit is one, ignoring buyer 2's report. This attains
+\[
+        G=\frac{1}{3}\int_{1/2}^1\frac{(u-1/2)^2}{2u}\,du
+          =\frac{\log 2}{24}-\frac1{48}.
+\]
+By the Hermite--Lindemann theorem this number is transcendental. In this example the density is quadratic in buyer 1's block, beyond case 2 of Theorem~\ref{g:thm9.1}.
+
+With any mechanism at zero cap the set of buyer 1's dominant reports depends only on direction, by homogeneity. Choose the first dominant report on each ray. Conditional on the direction $Z=(u,v)/\max(u,v)$ the radius has distribution function $s^2$, so $\mathbb{E}[uv\mid Z]=Z_1Z_2/2\le1/2$. The preceding upper bound now integrates to at most zero. Retention guarantees zero. Thus the specified tie convention can be economically decisive.
+\end{proof}
+
+\paragraph{Certified approximation for general correlated densities.}
+Keep the entire type domain and all incentive inequalities fixed. Approximate the density by its cell average on a product grid. This law falls under case 2 of Theorem~\ref{g:thm9.1}. Let $\tau_0$ bound the total variation distance $\sup_A|P(A)-Q(A)|$ between the two laws $P$ and $Q$. Then the normalized optimal surplus and optimal loss each change by at most $\tau_0$. Indeed every fixed mechanism's normalized surplus and its pointwise first-best loss separately lie in $[0,1]$. Optimize these uniform inequalities. The proxy optimizer remains exactly dominant and participating for the original model, with true normalized welfare gap at most $2\tau_0$. On a domain of volume $V_T$ a density with sup-norm Lipschitz constant $L_f$ and cell diameter $\eta$ in that norm gives $\tau_0\le V_T L_f\eta/2$. For a bounded piecewise polynomial density on rational polytopes, one can instead sum half each cell volume times the density oscillation on it. Cell masses are exact polynomial integrals and extrema on the finitely many pieces can be bounded by real algebraic methods. The bound vanishes under refinement since boundary cells have vanishing total volume and interior pieces are uniformly continuous. This procedure changes the prior only, so no type rounding enters the incentives.
+
+\section{Algorithms and precision}\label{g:sec10}
+
+\paragraph{Finite inputs.}
+Let $N_i=|T_i|$ and let $A=\prod_i |S_i|$. Assume explicit rational values, caps and probabilities written in binary, and a list of profiles with nonzero probability. Retain all individual types for dominance. Enumerate
+\[
+ \prod_i \sum_{s=1}^{\min(k,N_i)}
+      \left\{\begin{matrix}N_i\\s\end{matrix}\right\}
+\]
+tuples of unlabeled partitions, using Stirling numbers of the second kind. For each tuple the linear program has $n(m+1)A$ variables and, apart from signs, at most $(m+n)A+\sum_i N_i A$ rows for supply, caps, dominance and participation, with another $nA$ rows if rescission is imposed. In the count, there are $|S_i|-1$ nontrivial deviations and one participation constraint per type and opponent profile. Aggregate the objective from the explicit prior. Each linear program is polynomial in its expanded size and coefficient bit lengths. Determinant bounds give polynomial bit length in that size for basic rational witnesses. The outer search may be exponential. A union of finitely many nonempty compact polytopes attains its maximum here. Retention ensures nonemptiness.
+
+A primal value from any tuple is a global lower bound. A dual upper bound for each tuple, maximized over all tuples, is a global upper bound. During enumeration use first-best surplus for unresolved tuples, or any tighter valid relaxation. Their difference divided by $mV$ is a certified normalized gap. No tolerance on floating-point reduced costs is required. For fixed $k$ each finite optimum is continuous and piecewise affine in $b$ by parametric linear programming and finite maximization. At zero, compactness and nested feasible sets give right continuity. A jump in the integer $k$ is a discrete gain, or a literal jump if a real communication allowance is rounded down.
+
+In the symmetric target model one can instead evaluate $f_z(l)$ from $l+1$ binomial terms. Equation~\eqref{g:eq3} needs two such sums, at most $O(n)$ arithmetic operations using successive probability ratios for $0<p<1$. Ordered prefixes take at most $O(n^2)$ with separate sums. Exact numerator and denominator lengths are polynomial in $n$ and the parameter bit lengths, using a common power of the denominator of $p$. Construct the lists in $O(nK)$ time and process reports in $O(n+m)$ time with an array of residual capacities. Exact lotteries with rational probabilities can be sampled by a uniform integer draw with rejection of unused bit strings.
+
+\paragraph{A grid with an explicit error statement.}
+Suppose each type cell has a representative within sup distance $\eta$ of every member. Use the true joint cell probabilities. A given grid mechanism extended by cell membership has ex post expected deviation gain at most $m\eta$ above its grid bound because each coordinate difference of two allocation probabilities has absolute value at most one. The same estimate applies to participation shortfall. At fixed reports, raw expected surplus changes by at most $m\eta$ by unit supply. First best changes by at most $m\eta$ too. Hence evaluated raw loss changes by at most $2m\eta$. None of this alone proves exact continuous incentive compatibility.
+
+For an exact lower bound, impose the inequalities at all corners of each enclosing cell box for the same prescribed report, which suffices by affinity. Evaluate this robust solution at cell representatives and subtract $m\eta$. For an upper bound with independent buyers, use grid dominance and participation relaxed by $m\eta$ and add $m\eta$ to the optimal grid value. Indeed, in any continuous solution, sample one true type independently within each buyer's cell and assign its report to the cell. Every such map meets the relaxed constraints. Averaged over the samples, grid welfare differs from true welfare by at most $m\eta$ because the within-cell laws factor across buyers. Zero-mass cells may use any member. This gives a computable bracket, without a general vanishing-gap claim. With correlation the sampling proof can fail. A candidate relaxation allows a different recommended report for the same cell in each full cell profile, still checking each against all opposing messages. For each profile choose a report tuple from that profile's conditional support, averaging first and then maximizing. This upper bound may be loose, and its validity is argued here only in outline.
+
+\paragraph{Results that rest on computation.}
+Three printed results rest on exact computations made by the programs of the repository rather than on an argument written out in the text: the grid value $98297/545792$ in Section~\ref{g:sec7.4} (the comparison linear program for all $4{,}096$ ordered pairs of grid cut vectors, each optimum certified in exact rational arithmetic, and the 225 count profiles; \prog{code/program/grid_certificates.py}), the three positive Bernstein minima that complete the proof of Theorem~\ref{g:thm7.4} (all $23{,}116$ coefficients computed in exact rational arithmetic), and the decimal bounds in that theorem (a rational bisection of the quartic, 94 halvings to an interval of width below $10^{-30}$, with an exact bound on the remaining error); the last two by \prog{code/program/five_messages.py}. The table of values in Section~\ref{g:sec2.3} was computed in the same way, with $2{,}025$ certified linear programs for all pairs of reporting partitions (\prog{code/binary/certificate_table.py}); its entries also follow from Theorem~\ref{g:thm2.2}. The values of $G(0.9,k)$ in Section~\ref{g:sec8.1} also rest on computation alone (225 certified programs; \prog{code/outside/scarce_low_type.py}), and so does the remark after the proof of Theorem~\ref{g:thm8.2} that its program is not attained for some laws with $n=3$ and $m=2$ (\prog{code/outside/full_reporting.py}). Here a certified program is one whose optimum is accepted only with nonnegative rational primal and dual solutions that satisfy every constraint exactly and have equal values; no tolerance enters an accepted value. The other computations test results that are proved in the text; for example \prog{code/binary/frontier.py} compares Theorem~\ref{g:thm2.2} with the certified optimum over all pairs of partitions in $4{,}950$ programs. No finite computation is used to extend a result to continuous types.
+
+\section{Relation to earlier work}\label{g:sec11}
+
+The comparison below records which steps have direct precedent.
+
+\paragraph{Incentives and computation.}
+Rochet (1987) gives the quasi-linear cycle criterion for implementability. Mualem (2014, Theorems 2 and 3) gives negative-cycle characterizations of dominant-strategy implementation with budgets, under conditions that include publicly known budgets. Conitzer and Sandholm (2002, Theorem 3) use a finite randomized design linear program without transfers. The payment graph and the linear program for a fixed reporting map in Section~\ref{g:sec1} are adaptations of these tools. The need for one common reporting partition across all opposing messages is important when using either test.
+
+\paragraph{Communication, budgets and allocation.}
+Blumrosen, Nisan and Segal (2007, Theorem 3.1) derive priority rules from threshold bids and conditional values for two scalar bidders and a single good. The communication needed for efficient allocation is studied by Nisan and Segal (2006), and the extra communication that incentives can require by Fadel and Segal (2009). Mookherjee and Tsumagari (2014) characterize optimal mechanisms when message sets are restricted by communication costs, for a principal contracting with several agents, and Blumrosen and Feldman (2013) study single-parameter mechanism design with a restricted action space and show that, for a wide family of social choice rules, the expected loss with $k$ actions is of order $1/k^2$. Kos (2012) derives necessary conditions for welfare- and revenue-maximizing auctions when each bidder can send one of finitely many messages, and shows that a seller who distributes a fixed number of messages across bidders spreads them evenly. Our balancing step fixes each bidder's budget of messages and distributes access across goods. Feng and Hartline (2018; Theorems 4.1 and 4.4 of the arXiv version) use a primal and dual analysis of budgeted scalar welfare with unrestricted reports. Chawla, Malec and Malekian (2011) already use randomized service with public budgets. Auctions for buyers with financial or liquidity constraints are studied by Laffont and Robert (1996) and Maskin (2000); Pai and Vohra (2014) derive revenue-maximizing and constrained-efficient auctions when budgets are private information and implement them by a modified all-pay auction, and Che, Gale and Kim (2013) show that random assignment, with resale, can outperform the competitive market in utilitarian efficiency when agents are budget constrained. The deterministic mean charges of Sections~\ref{g:sec2} and~\ref{g:sec3}, which a buyer can pay in a draw in which it receives nothing, are of this all-pay kind. D\"utting, Henzinger and Starnberger (2012) show an impossibility involving Pareto optimality in a heterogeneous budgeted setting. Our criterion is the best attainable expected total surplus on specified domains.
+
+Joint restrictions have precedent. Carbajal and Mualem (2026) show that, with one object and one buyer who has a private value and a private budget, no mechanism with a finite or sublinear menu can guarantee a positive fraction of the optimal revenue for some distributions of values and budgets. Hart and Nisan (2019) study the revenue of limited menus for a single additive buyer. Those objectives and information structures do not yield the quantity bound on competing reports here. What the present text adds at this point is the binary loss calculation, the reduction of every partition to representative requests, and the bounds on the value of splitting reports in a continuous market. The subsequent balancing uses standard concavity. For the uniform comparison in Section~\ref{g:sec5.3}, the two-bidder single-item equal-alphabet rule and its inverse-square loss are already in Blumrosen, Nisan and Segal (2007, Corollary 3.6 and Theorem 5.2). We did not find an earlier statement of these formulas in the stated models.
+
+\paragraph{Continuous computation.}
+Iwasaki, Fujita, Todo, Iwane, Anai, Guo and Yokoo (2015) apply real quantifier elimination to identify the parameters, such as critical values, of a family of mechanisms for which given constraints hold, and in this way find a dominant-strategy incentive compatible mechanism for a setting in which a bidder has a publicly known budget limit. Bergemann, Yeh and Zhang (2021) study finite information through quantization in nonlinear pricing. Our argument for arbitrary finite alphabets must justify the report regions, their tie choices, existence and the integrated objective before applying elimination. Baldoni, Berline, De Loera, K\"oppe and Vergne (2011) treat polynomial integration over simplices; we give the simpler iterated slicing argument needed here. The one-good uniform comparison and the algebraic methods themselves have direct precedent. We did not find an earlier statement of the multidimensional cap-dependent increment or of the reduction for every alphabet under the stated conditions.
+
+\paragraph{Screening and information.}
+Myerson (1981, Lemma 3) uses a payment identity for seller payoff. It is relevant to Appendix~\ref{g:appA}. Transfers cancel out of the main objective. Myerson and Satterthwaite (1983, Corollary 1) study bilateral trade with private values on both sides. Here retention is public. Rochet and Chon\'e (1998) analyze endogenous bunching under multidimensional monopoly pricing. Daskalakis, Deckelbaum and Tzamos (2017) give a strong duality theorem for multiple-good monopoly revenue, with an optimal transport problem as the dual. Our finite partitions instead form a union of feasible sets, so a dual for a single partition cannot close the global problem.
+
+Rosenthal (2026a, Theorem 1) truncates mechanisms under a richness condition for robust payoff from observed choices. Rosenthal (2026b, Theorems 1 and 2) studies uncertain information and convex production costs, deriving a robust mechanism selling a single bundle in variable quantities. In both, historical menus inform beliefs. Here the prior is known and the alphabet constrains current reports. Akbarpour and Li (2020) examine deviations that individual bidders cannot detect. Our seller faces observable cancellation with a fine. Changing that deviation set changes the commitment calculation.
+
+\appendix
+
+\section{A revenue example: specialists and one flexible buyer}\label{g:appA}
+
+This appendix is separate from the rest of the text. It has no payment cap and no message limit, and its objective is expected revenue rather than total surplus; Section~\ref{g:sec1} notes that revenue is studied only here. For one asymmetric prior, the example gives an explicit revenue-optimal auction with several bidders and several items.
+
+\subsection{What the revenue question asks}\label{g:appA.1}
+The question, posed by Jiang, Parkes and Wang in the EconCS problem collection,\footnote{\url{https://github.com/aieconcs/econcs-bench/blob/main/revenue-optimal-dsic-auction/PROBLEM.md}, main branch, read on 18 December 2026.} asks for \emph{some} continuous product prior with at least two items and two bidders. Each coordinate must have support of positive measure on positive values. The objective is expected revenue under dominant strategies, individual rationality and nonnegative payments. The characterization and learning goals are separate. Jiang, Parkes and Wang (2026) compute certified upper bounds on revenue for such problems through dual solutions found by neural networks.
+
+The problem file records partial progress and cites Liu, Liu and Wang (2026), whose theorem gives an explicit optimal auction for i.i.d.\ values with two-point, hence discrete, distributions. Okada and Mikami (2026) give an explicit optimal auction for a symmetric continuous instance: two additive bidders and two goods with values i.i.d.\ uniform on $[c,c+1]$, for sufficiently large $c$, optimal among all dominant-strategy incentive compatible and ex-post individually rational mechanisms, randomized ones included. Their result therefore already meets the existential target of the question, for a symmetric instance. Their further result, for every $c\ge0$, requires the seller to allocate both items, which is a different feasible set. We have not checked their proof. Below we give a different, asymmetric instance, for both additive and unit-demand bidders; it does not address the learning goal.
+
+\subsection{A reduction with competing bidders}\label{g:appA.2}
+For each $m\ge2$ there are $m$ specialists and one flexible buyer $F$. All values are independent. Specialist $j$ has value $X_j$ for item $j$ with survival function
+\[
+ S(t)=\begin{cases}
+  1/[2(t-1)] & 3/2\le t<3,\\
+  (4-t)/4 & 3\le t\le4
+ \end{cases}
+\]
+on its support $[3/2,4]$, and $U[1/4,1/2]$ values for the other items. Buyer $F$ has values $v_j\sim U[1,2]$. The survival function is continuous at $3$. All coordinates have densities and the two principal contenders for each item have overlapping supports. All bidders are additive, or all have unit demand. Write $R_d$ for the supremal revenue from one buyer of the corresponding kind with $d$ i.i.d.\ $U[0,1]$ values, with $R_0=0$. Incentives and participation hold against every opposing report, in expectation over internal lotteries. Feasibility holds in each draw.
+
+\paragraph{Revenue identity.}
+The optimal revenue as a supremum is
+\[
+ \mathcal R_m=\frac{3m}{2}+
+ \sum_{d=0}^m \binom{m}{d}(3/4)^d(1/4)^{m-d} R_d .
+\]
+Attaining single-buyer menus give an attaining auction. For $m=2$, the deterministic optima for additive and unit-demand preferences, respectively, are
+\[
+ \mathcal R_2^{\rm add}=\frac{107}{32}+\frac{\sqrt2}{24},
+ \qquad
+ \mathcal R_2^{\rm unit}=3+\frac{3}{32}+\frac{\sqrt3}{8}.
+\]
+They remain optimal even among randomized auctions.
+
+\paragraph{Upper bound.}
+In the unit-demand case retain only a reported favorite in each nonempty assigned bundle, breaking ties by index. This leaves truthful utility unchanged, weakly lowers deviation payoffs and preserves feasibility and revenue. Thus in both cases expected value equals the dot product with the vector of allocation probabilities $q_i$. Denote expected payments by $p_i$.
+
+Fix specialist $j$'s other values and the other reports. By dominant-strategy incentive compatibility, truthful utility as a function of $t=X_j$ is the supremum of affine functions with slopes in $[0,1]$, with $q_{jj}(t)$ a supporting slope. It equals its nonnegative bottom value plus $\int_{3/2}^t q_{jj}(s)\,ds$. Integrating out $t$ thus bounds expected payment by the expectation of
+\[
+ \phi(X_j)q_{jj}+\sum_{\ell\ne j}v_{j\ell}q_{j\ell},
+ \qquad
+ \phi(t)=t-\frac{S(t)}{-S'(t)}
+ =\begin{cases}1&t<3,\\ 2t-4&t>3.\end{cases}
+\]
+Set $\phi(3)=2$ without affecting integrals. The mean of $\phi$ is $3/2$ by integrating the survival function. Since every other specialist's value for item $j$ is at most $1/2<\phi(X_j)$, feasibility bounds total revenue by
+\[
+ \frac{3m}{2}+\mathbb E\left[p_F-\sum_j\phi(X_j)q_{Fj}\right].
+\]
+Let $L=\{j:X_j<3\}$. Fix all specialist reports and all flexible values outside $L$. Restrict the flexible buyer's reports to this slice. On coordinates $j\in L$ use types $x_j=v_j-1$, allocations $q_{Fj}$, and the adjusted payment
+\[
+ p'=p_F-\sum_{j\notin L}v_j q_{Fj}-\sum_{j\in L}q_{Fj}.
+\]
+This dominates the bracket since $\phi(X_j)\ge2\ge v_j$ outside $L$. All truthful and deviating utilities within the slice are preserved. If the reduced utility is $u$, adding $u(0)\ge0$ to all adjusted payments keeps participation since allocations are nonnegative and the zero report is available. Incentive compatibility at zero makes every new payment nonnegative. Consequently conditional expected profit is bounded by $R_{|L|}$. This step allows even costly items to be used for screening. Independence gives the displayed binomial weights.
+
+\paragraph{Construction.}
+After simultaneous reports, run the chosen single-buyer menu on $L$ at values $v_j-1$, charging $F$ its menu payment plus one per assigned item. In the unit-demand case use only empty or singleton allocations. Fix the menu's tie rule and random seed independently of the specialists' exact values within each region. Give every remaining item to its own specialist. A specialist pays zero on losing. On winning, charge $3$ if $F$ would take that item when its specialist reports low, using the same seed and other reports, and $3/2$ otherwise. Against any opponents and seed the specialist therefore faces a threshold price. The menu preserves $F$'s incentives because the surcharge cancels the shift. If needed, an expected nonnegative charge for $F$ can be spread across draws in proportion to reported realized value, with zero charge at zero expected value. This preserves expected transfers and makes truthful individual rationality hold in every draw.
+
+Specialists have zero utility at the bottom, no cross allocations occur, and all allocations to $F$ have virtual cost one per item. Hence all upper bounds bind for normalized optimal menus, and menus within $\epsilon$ of their respective suprema yield a gap at most $\epsilon$.
+
+\subsection{Checking the monopoly inputs}\label{g:appA.3}
+The following single-buyer inputs are classical: Manelli and Vincent (2006) and Pavlov (2011) treat the sale of two goods to one buyer, and Haghpanah and Hartline (2015) favorite-item pricing for unit demand. We include direct certificates so that the revenue calculation can be checked independently.
+
+\paragraph{Unit demand in any dimension.}
+For $d\ge1$, write $x=rz$ with $r=\max_j x_j$. Except on a null set $z$ is defined and independent of $r$ by scaling the cube. The distribution function of $r$ is $r^d$. Conditional on direction, the scalar quality is $z\cdot q\in[0,1]$. The same envelope calculation bounds revenue by $\int_0^1[(d+1)r^d-1]_+\,dr$. Offering any one item at the common price $h=(d+1)^{-1/d}$ attains this bound, since the buyer takes a favorite precisely above the threshold, up to ties. Thus $R_d=h(1-h^d)$. This also gives $R_1=1/4$ for either model.
+
+\paragraph{Two additive goods.}
+Set $\alpha=2/3$, $\beta=(4-\sqrt2)/3$ and $s=\beta-\alpha$. Offer either single good at $\alpha$ or both at $\beta$, always including the free empty option. Relative to the candidate utility $u_*=\max(0,x-\alpha,y-\alpha,x+y-\beta)$, let $w=u-u_*$ for any competing truthful individually rational mechanism. Its utility has coordinate slopes in $[0,1]$ with partial derivatives equal to allocation probabilities almost everywhere, by the supporting-slope argument. Integrating by parts on the unit square, the revenue of the competing mechanism minus that of the candidate is
+\[
+ \int_0^1[w(1,t)+w(t,1)]\,dt-3\int_{[0,1]^2}w.
+\]
+On the no-sale region $w\ge0$. On $[\alpha,1]\times[0,s]$, $w(x,y)\ge w(1,y)$ since $u_*$ has slope one in $x$. Its contribution to $3\int w$ thus covers the right-edge integral up to $s$, since $3(1-\alpha)=1$. The transposed rectangle covers the lower range of the top edge.
+
+On the bundle half $x\ge y\ge s,\ x+y\ge \beta$, again $w(x,y)\ge w(1,y)$. Its contribution is at least $\int_s^1 D(y)w(1,y)\,dy$ where $D(y)=3(1-\max(y,\beta-y))$. We have
+\[
+ \int_s^1 D(y)\,dy
+ =3\left(\frac{(1-s)^2}{2}-\frac{(\alpha-s)^2}{4}\right)=1-s.
+\]
+Here $D-1$ is nonnegative up to $\alpha$ and nonpositive thereafter, and $w(1,y)$ is nonincreasing on $[s,1]$. Subtracting the constant $w(1,\alpha)$ in the integral against $D-1$ proves coverage of the remaining right edge. Symmetry of the regions gives the other edge, even for asymmetric competitors. Thus the difference is nonpositive. From menu areas,
+\[
+ R_2=2\alpha(1-\alpha)s+\beta\left((1-s)^2-(\alpha-s)^2/2\right)
+ =\frac49+\frac{2\sqrt2}{27}.
+\]
+Inserting these inputs gives both stated revenues. For comparison, the best separate additive auctions yield $2(3/2+(3/4)R_1)=27/8$ by the one-item version of the reduction (an extra low-valued competitor is dominated by the specialist's virtual value). The bundle option yields a strict gain. This example uses asymmetric supports and a deliberately flat interval of virtual values. It leaves general symmetric priors aside.
+
+\setcounter{section}{11}
+\renewcommand{\thesection}{\arabic{section}}
+\section{How this work was carried out}\label{g:sec12}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with \mbox{Claude Fable~5.2}, went through the proofs, recomputed the printed numbers, in exact arithmetic where possible, and compared the cited results with their sources, and led to corrections (Theorem~\ref{g:thm1.1} is stated for pure reporting strategies, with the remark that this does not lower the optimal surplus; the hypotheses of the closed formula in the introduction and of Lemma~\ref{g:lem5.1} were made explicit; Theorem~\ref{g:thm5.4} was restated in two parts with the exact conditions on the cap; the two results of Section~\ref{g:sec2} became numbered theorems; the text now says that Theorem~\ref{g:thm6.1} gives only an upper bound when $nh>m$; the grid value of Section~\ref{g:sec7.4}, the values of Section~\ref{g:sec8.1} and the remark after Theorem~\ref{g:thm8.2} are stated as what was computed; the description of the computations was replaced by what the programs of the repository check, and counts that no program of ours produces were dropped; a step in the proof of Theorem~\ref{g:thm6.1} and several other arguments were written out in full; and credits to earlier work were added). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+{\setlength{\emergencystretch}{8em}
+
+\textbf{Status of the results:} Every numbered statement is proved in the text, Theorem~\ref{g:thm7.4} with a computed part, and every proof was re-derived in a separate reading, the condensed proof of Theorem~\ref{g:thm9.1} at the level of its argument. The list says how each result was tested, which results use a theorem of others that is cited and not proved here, and which printed numbers rest on a computation. Unless floating point is said, the programs named below work in exact rational arithmetic; a linear program is called certified when its optimum is accepted only with nonnegative rational primal and dual solutions that satisfy every constraint exactly and have equal values (\prog{code/common/certified_lp.py}).
+\begin{itemize}
+\item Theorem~\ref{g:thm1.1}: proved, for pure reporting strategies (by the paragraph on mixed reporting this does not lower the optimal surplus); it applies the cycle and linear-programming tools of Rochet (1987), Mualem (2014) and Conitzer and Sandholm (2002). Its linear program is the one used by the certified tests below (\prog{code/common/implementation_lp.py}); the price test after it was checked exactly on 4,000 random instances (\prog{code/model/eliminating_prices.py}).
+\item Theorem~\ref{g:thm2.1}: proved; the message threshold was checked by brute force over partition profiles for small numbers of buyers and goods, the cap threshold $a\,m(n-1)/n$ as the certified optimum of linear programs for six pairs $(n,m)$ and two values of $a$, the deterministic threshold for one good and two or three buyers, and the construction of the proof for eight pairs $(n,m)$ (\prog{code/binary/efficiency_threshold.py}).
+\item Theorem~\ref{g:thm2.2}: proved; for six priors with both symmetries (two of them with zero masses), four caps (two when $a=0$) and $k=1,\ldots,4$, the certified optimum over all pairs of reporting partitions equals the formula, in $4{,}950$ certified programs, and the three attaining rules were checked exactly (\prog{code/binary/frontier.py}). The table of Section~\ref{g:sec2.3} follows from the theorem and was also computed with $2{,}025$ certified programs (\prog{code/binary/certificate_table.py}).
+\item Theorem~\ref{g:thm3.1}: proved; the certified optimum over all partition profiles equals the formula on five instances, and the claims of Sections~\ref{g:sec3.2} and~\ref{g:sec3.3}, including the exact alternative on six instances, were checked exactly (\prog{code/targets/joint_frontier.py}).
+\item Theorem~\ref{g:thm4.1}: proved; its example and the least penalty (78 cases) were checked by certified programs with the credibility rows, and the charges of the post-draw paragraph on 3,000 random cases (\prog{code/targets/enforcement.py}). The post-draw threshold is proved for single-price menus against fixed opposing messages only.
+\item Section~\ref{g:sec5.1}: proved; checked on one exchangeable mixture prior by certified programs (\prog{code/continuous/correlated_participation.py}).
+\item Lemma~\ref{g:lem5.1} and Theorems~\ref{g:thm5.2} and~\ref{g:thm5.3}: proved; their finite steps were tested (the radial inequality exactly at rational points and its average by a Monte Carlo simulation in floating point, the increments, concavity and balancing of $f_t$, the summation by parts and the bookkeeping; \prog{code/continuous/low_cube_and_ordered.py}). As statements about continuous types they were not tested as wholes.
+\item Theorem~\ref{g:thm5.4} and Proposition~\ref{g:prop5.5}: proved; the increments of $H$, the losses of the interleaved rule for $s=2,\ldots,11$, its prices and the construction of Proposition~\ref{g:prop5.5} on four instances were checked exactly or symbolically (\prog{code/continuous/two_buyer_ranking.py}), and Theorem~\ref{g:thm5.4} at a large cap against the scalar program in floating point (\prog{code/program/comparison_program.py}). On each good the comparison rule and its loss are those of Blumrosen, Nisan and Segal (2007, Corollary~3.6 and Theorem~5.2).
+\item Theorem~\ref{g:thm6.1}, Lemma~\ref{g:lem6.2} and Corollary~\ref{g:cor6.3}: proved; the inequalities of the proofs were tested on random exact cases, Corollary~\ref{g:cor6.3} symbolically and its numerical instance exactly (\prog{code/ranking/first_extra_message.py}); Corollary~\ref{g:cor6.3} was also compared with the scalar program at 14 caps in floating point (\prog{code/program/comparison_program.py}), and Figure~\ref{g:fig2} is drawn from its closed pieces (\prog{code/figures/ranking_gain.py}). Theorem~\ref{g:thm6.1} is an equality only when $nh\le m$; for $nh>m$ it is an upper bound, which is not attained in the five-message example.
+\item Theorem~\ref{g:thm7.1}, Lemma~\ref{g:lem7.2} and Theorem~\ref{g:thm7.3}: proved; the scalar program \eqref{g:eq10} at fixed cuts and the scaling of Theorem~\ref{g:thm7.3} were tested in floating point only (\prog{code/program/comparison_program.py}), and Lemma~\ref{g:lem7.2} in floating point only on 2,250 random maximal tables (\prog{code/program/maximal_tables.py}).
+\item Theorem~\ref{g:thm7.4} (computer-assisted): the symbolic steps are proved in the text; the exclusion of a third interval rests on three rational Bernstein minima, and the decimal bounds at $b=3/4$ on a rational bisection of the quartic with an exact bound on the remaining error; both were computed in exact arithmetic (\prog{code/program/five_messages.py}).
+\item Computed exactly and not derived in the text: the grid value $98297/545792$ of Section~\ref{g:sec7.4}, which is the exact optimum when the cuts are restricted to multiples of $1/8$ and therefore a lower bound for $G(3/4,5)$, and the rounding bound $101495/545792$ ($4{,}096$ certified programs; \prog{code/program/grid_certificates.py}); the values $G(0.9,k)$ of Section~\ref{g:sec8.1} (225 certified programs; \prog{code/outside/scarce_low_type.py}); and, outside Theorem~\ref{g:thm8.2}, that its program is not attained for some laws with $n=3$ and $m=2$ (certified optima of both programs on ten random laws; \prog{code/outside/full_reporting.py}).
+\item Proposition~\ref{g:prop8.1}: proved; every number of the example, the relaxed bound of the proof by brute force on ten parameter sets, and the certified optimum over all 225 pairs of partitions of the example at $b=1$, which equals the proposition, were checked exactly (\prog{code/outside/scarce_low_type.py}).
+\item Theorem~\ref{g:thm8.2}: proved; the certified optimum of the direct program equals that of the program of the theorem on 73 random correlated laws, and the scalar formula for two independent buyers holds on 33 instances (\prog{code/outside/full_reporting.py}).
+\item Theorem~\ref{g:thm9.1}: proved; an existence and decidability result that applies real quantifier elimination (Basu, 2014), a standard result that is used and not proved here. It gives no bound on the running time, and no program implements it. The certified approximation of Section~\ref{g:sec9.1} and the grid bracket of Section~\ref{g:sec10} are bounds derived in the text, without a program; the relaxation for correlated grids in Section~\ref{g:sec10} is argued only in outline and was read, not re-derived.
+\item Proposition~\ref{g:prop9.2}: proved; the density, the conditional mean, the key inequality on 20,000 exact random instances, the value $\log2/24-1/48$ and the radial step were checked (\prog{code/algebra/transcendental_example.py}); transcendence rests on the Hermite--Lindemann theorem.
+\item Derivations not checked by a program: the statements on complexity and size in Sections~\ref{g:sec7.4} and~\ref{g:sec10} (the degrees of the polynomial program, the counts $O(k^2)$ and $O(mk^4)$, the number of grid programs, which was evaluated only at $N=8$ and $k=5$, the market gap $2p^2(k-1)(u+w)/N$, the operation counts $O(n)$, $O(n^2)$, $O(nK)$ and $O(n+m)$, and the bounds $m\eta$ and $2m\eta$; of these, the operation counts of Section~\ref{g:sec10} were read, not re-derived); the quantifier-elimination method of Section~\ref{g:sec7.4} is stated and not implemented. The numbers of partition tuples, variables and rows in Section~\ref{g:sec10} were counted on the programs themselves (\prog{code/computation/finite_inputs.py}).
+\item Appendix~\ref{g:appA}: proved; the revenue identity for general $m$ is checked only at $m=2$, together with its two values, $27/8$ and the revenue of the construction (\prog{code/revenue/revenue_example.py}); the single-buyer inputs are classical and are certified directly in the text.
+\item Quoted from earlier work: the one-good comparison rule and its loss in Theorem~\ref{g:thm5.4} (Blumrosen, Nisan and Segal, 2007), real quantifier elimination in Theorem~\ref{g:thm9.1} (Basu, 2014), and the Hermite--Lindemann theorem in Proposition~\ref{g:prop9.2}.
+\end{itemize}
+Every other number printed in the text was recomputed by the programs, in exact arithmetic wherever the text states it exactly.
+
+\textbf{What remains open:} The question is how much surplus an institution can deliver when a limit on the number of messages and a cap on realized payments act together. Table~\ref{g:tab1} lists the main results within the model of Section~\ref{g:sec1} and the questions they leave open. The general test of Theorem~\ref{g:thm1.1} is an application of known methods, and the closed formulas hold only on the stated domains.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.18\linewidth}p{0.42\linewidth}p{0.30\linewidth}}
+\toprule
+Question & Strongest result and where it is proved & Remaining gap and next test\\
+\midrule
+\raggedright Implementable outcomes & \raggedright Proved: common reporting partitions, an allocation linear program and bounded prices, Theorem~\ref{g:thm1.1}. & \raggedright Messages are sent once and simultaneously. Test whether sequential encodings strictly lower the binary threshold of Theorem~\ref{g:thm2.1}.\tabularnewline
+\raggedright Value of extra and ranking messages & \raggedright Proved under the conditions stated there: exact increments, the reduction for every alphabet and the scaling law, Sections~\ref{g:sec5.3}--\ref{g:sec7}. Theorem~\ref{g:thm6.1} is exact only when $nh\le m$ and an upper bound otherwise. The grid value of Section~\ref{g:sec7.4} and the decimals of Theorem~\ref{g:thm7.4} are computed. & \raggedright No general closed form. Remove the mass condition for binding caps and for $k<m+1$.\tabularnewline
+\raggedright Rationing, free exchange and pooling & \raggedright Proved: Theorem~\ref{g:thm3.1} under \eqref{g:eq2}, Proposition~\ref{g:prop8.1} and Theorem~\ref{g:thm8.2}. The example after Proposition~\ref{g:prop8.1} shows that the marginal value of a message can rise before it falls. & \raggedright In one example, Proposition~\ref{g:prop9.2} shows that adverse tie choices can erase all gain. Characterize robust selection.\tabularnewline
+\raggedright Enforcement & \raggedright Proved under \eqref{g:eq2}: the least penalty and the full frontier for pre-draw rescission, Theorem~\ref{g:thm4.1}. The post-draw threshold is proved for single-price menus. & \raggedright Allow resale or renegotiation.\tabularnewline
+\raggedright Other densities & \raggedright Proved: finite algebraic optimization, Theorem~\ref{g:thm9.1}, with no bound on the running time, and certified approximation, Sections~\ref{g:sec9.1} and~\ref{g:sec10}. & \raggedright A faster method for every alphabet without independent uniform nuisance values.\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Main results and open questions.}\label{g:tab1}
+\end{table}
+
+For two buyers with uniform premia, under \eqref{g:eq7} and $u\ge p\delta$, the value of the first extra message at every cap, the step from $k=m+1$ to $k=m+2$, has the closed form of Corollary~\ref{g:cor6.3}; the other coordinates may depend on the premium. For $m\ge n$, under the assumptions of Theorem~\ref{g:thm5.3}, the first additional report of each buyer is priced exactly by the one-variable maximum $J$ of Theorem~\ref{g:thm6.1}; when $nh>m$ that theorem gives only an upper bound. For two buyers with uniform premia, $u\ge p(u+w)$, \eqref{g:eq7} and independent uniform nuisance coordinates, Theorem~\ref{g:thm7.1} reduces every finite alphabet to scalar comparison tables. Under the same conditions and $k\ge m+1$, Theorem~\ref{g:thm7.3} gives one optimal choice of intervals for all static caps in $[a/2,a]$, and Theorem~\ref{g:thm7.4} solves the five-message example; its decimal bounds are computed by rational bisection. For other densities, Theorem~\ref{g:thm9.1} gives a finite exact method for the classes stated there, with no bound on its running time. We do not claim a general closed formula.
+
+\textbf{Limits:} All results use the conventions of Section~\ref{g:sec1}: messages sent once and simultaneously; the designer's weakly dominant strategies with their tie choices, while other equilibria may be inefficient and Proposition~\ref{g:prop9.2} shows that an adversarial choice among dominant strategies can remove the whole gain; dominance and participation in expectation over the mechanism's lottery against every opposing message profile; and payments in $[0,b]$ in every draw, so that a buyer may pay in a draw in which it receives nothing. Requiring participation in every draw can change the results. Theorem~\ref{g:thm2.1} needs a full-support prior, and its cap threshold $a\,m(n-1)/n$ needs randomized allocations (deterministic ones need $a\lceil m(n-1)/n\rceil$); Theorem~\ref{g:thm2.2} is for two buyers and two goods with both symmetries, with zero masses covered by continuity. Theorem~\ref{g:thm3.1} needs both inequalities of \eqref{g:eq2}, and Section~\ref{g:sec3.3} shows that each is needed (the cutoff $1/2$ only uniformly over market sizes); without \eqref{g:eq2} only the finite exact alternative of Section~\ref{g:sec3.3} is available. Theorem~\ref{g:thm4.1} is for pre-draw rescission of whole contracts at a stated penalty, with a seller who honors contracts when indifferent. Sections~\ref{g:sec5.2} to~\ref{g:sec7} assume independent buyers with independent premia, a low type uniform on the whole cube $[0,a]^m$ and the strong mass condition \eqref{g:eq7}, under which the low type is common and costly to serve; Theorem~\ref{g:thm5.2} needs ordered supports, Theorem~\ref{g:thm5.3} also $k\le m+1$ and the spread bound $\epsilon\le\delta(1-p)^{n-1}$, and Section~\ref{g:sec6} the spread condition $|D-\delta|\le\epsilon\le\delta(1-p)^{n-1}$, so that premia are nearly constant. Sections~\ref{g:sec5.3}, \ref{g:sec6.3} and~\ref{g:sec7} are for two buyers with uniform premia and need $u\ge p(u+w)$ (Corollary~\ref{g:cor6.3} only $u\ge p\delta$); Section~\ref{g:sec7} also needs the other coordinates of a target type to be independent uniforms on $[0,a]$, independent of the premium. Closed forms exist only for the first extra message (Corollary~\ref{g:cor6.3}) and for the five-message example (Theorem~\ref{g:thm7.4}); for other alphabets Theorem~\ref{g:thm7.1} is a finite optimization. Proposition~\ref{g:prop8.1} and Theorem~\ref{g:thm8.2} are for the finite target model; Proposition~\ref{g:prop8.1} needs independence, $r\ge d$ and $b\ge a$, and Theorem~\ref{g:thm8.2} needs $m\ge n$ and $k\ge m+1$ and gives a linear program, with a closed formula only for two independent symmetric buyers. Theorem~\ref{g:thm9.1} is an existence and decidability result based on real quantifier elimination: no running time is claimed and no program implements it. Appendix~\ref{g:appA} is a separate revenue example with one asymmetric prior; it says nothing about caps or message limits, and Okada and Mikami (2026) gave an explicit optimum for a symmetric instance of the same question before it.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are in Python~3; they use the standard library (exact rational arithmetic with \texttt{fractions}), and some also use numpy and scipy (the HiGHS solver, which only proposes the primal and dual solutions of the linear programs, and the floating-point tests) and sympy (exact algebra with square roots and logarithms, and symbolic identities); the figure programs use matplotlib. They and their saved outputs are at \url{https://github.com/tatashbar/limits-of-mechanism-design}. Each runs from the repository root with \mbox{\texttt{python3 -I -B}}~\prog{code/<folder>/<name>.py}, prints what it checks and ends with \texttt{RESULT:~PASS}; the saved outputs are in \prog{code/outputs/}.
+\prog{code/common/certified_lp.py} accepts the optimum of a linear program only with nonnegative rational primal and dual solutions that satisfy every constraint exactly and have equal values, and \prog{code/common/implementation_lp.py} builds the linear program of Theorem~\ref{g:thm1.1} for fixed partitions, with the credibility rows of Theorem~\ref{g:thm4.1} when asked, and takes the certified optimum over all partition tuples; both test themselves when run alone;
+\prog{code/model/eliminating_prices.py} tests the elimination of prices after Theorem~\ref{g:thm1.1};
+\prog{code/binary/efficiency_threshold.py}, \prog{code/binary/frontier.py} and \prog{code/binary/certificate_table.py} check Theorem~\ref{g:thm2.1}, Theorem~\ref{g:thm2.2} with its attaining rules, and the table of Section~\ref{g:sec2.3};
+\prog{code/targets/joint_frontier.py} checks Theorem~\ref{g:thm3.1} and Sections~\ref{g:sec3.2} and~\ref{g:sec3.3}, and \prog{code/targets/enforcement.py} Theorem~\ref{g:thm4.1}, its example and the post-draw charges;
+\prog{code/continuous/correlated_participation.py}, \prog{code/continuous/low_cube_and_ordered.py} and \prog{code/continuous/two_buyer_ranking.py} check Section~\ref{g:sec5.1}, the finite steps of Lemma~\ref{g:lem5.1} and Theorems~\ref{g:thm5.2} and~\ref{g:thm5.3}, and Theorem~\ref{g:thm5.4} with Proposition~\ref{g:prop5.5};
+\prog{code/ranking/first_extra_message.py} checks Lemma~\ref{g:lem6.2}, the inequalities of the proof of Theorem~\ref{g:thm6.1}, Corollary~\ref{g:cor6.3}, the closed formula of the introduction and the numerical instance of Section~\ref{g:sec6.3};
+\prog{code/program/comparison_program.py} solves the scalar program \eqref{g:eq10} at fixed cuts in floating point and compares it with Theorem~\ref{g:thm5.4}, Corollary~\ref{g:cor6.3}, Figure~\ref{g:fig2}, Theorem~\ref{g:thm7.3} and the cuts of Theorem~\ref{g:thm7.4}; \prog{code/program/maximal_tables.py} tests Lemma~\ref{g:lem7.2} in floating point;
+\prog{code/program/grid_certificates.py} (about a minute and a half) certifies the $4{,}096$ grid programs of Section~\ref{g:sec7.4} and computes the grid value and the rounding bound;
+\prog{code/program/five_messages.py} checks Theorem~\ref{g:thm7.4}: every symbolic step, the rational bisection with an exact error bound and the $23{,}116$ Bernstein coefficients;
+\prog{code/outside/scarce_low_type.py} and \prog{code/outside/full_reporting.py} check Proposition~\ref{g:prop8.1} with its example and the values $G(0.9,k)$, and Theorem~\ref{g:thm8.2} with its scalar formula;
+\prog{code/algebra/transcendental_example.py} checks Proposition~\ref{g:prop9.2};
+\prog{code/computation/finite_inputs.py} counts the partition tuples, variables and rows of Section~\ref{g:sec10};
+\prog{code/revenue/revenue_example.py} checks Appendix~\ref{g:appA} at $m=2$;
+\prog{code/figures/frontiers.py} and \prog{code/figures/ranking_gain.py} draw Figures~\ref{g:fig1} and~\ref{g:fig2} from their formulas and write their data tables to \prog{data/}; each checks the plotted values first.
+All of them run in about eleven minutes. No program checks a cited theorem. The proofs establish the results; the programs check the computed statements and test the theorems on examples.\par}
+
+\textbf{Earlier work:} The cycle conditions for implementation with quasi-linear utility are due to Rochet (1987), with multidimensional types treated by Gui, M\"uller and Vohra (2004), and Mualem (2014) gives negative-cycle characterizations of dominant-strategy implementation under conditions that include publicly known budgets; Conitzer and Sandholm (2002) show that randomized dominant-strategy mechanism design on finite type sets, without side payments, is solved by linear programming. For one good and two bidders with $k$ possible bids, Blumrosen, Nisan and Segal (2007) show that priority rules with threshold strategies are welfare optimal and compute the loss for uniform values; on each good, Theorem~\ref{g:thm5.4} uses their interleaved rule. Kos (2012) derives necessary conditions for welfare- and revenue-maximizing auctions when each bidder can send one of finitely many messages, Blumrosen and Feldman (2013) study mechanism design with a restricted action space, Mookherjee and Tsumagari (2014) optimal mechanisms when message sets are restricted by communication costs, and Nisan and Segal (2006) and Fadel and Segal (2009) the communication needed for efficient allocation. Auctions for buyers with financial or liquidity constraints are studied by Laffont and Robert (1996) and Maskin (2000), with later work by Pai and Vohra (2014), Che, Gale and Kim (2013), Chawla, Malec and Malekian (2011) and, for two bidders with uniform values and a public budget, Feng and Hartline (2018); D\"utting, Henzinger and Starnberger (2012) show an impossibility for heterogeneous items with budget limits. Selling a higher service probability at an incremental price is a form of priority pricing (Wilson, 1989), and Iwasaki et al.\ (2015) apply real quantifier elimination to mechanism design with a publicly known budget. For the revenue question of Appendix~\ref{g:appA}, Okada and Mikami (2026) give an explicit optimal auction for a symmetric continuous instance. What this paper adds: exact surplus frontiers when a per-buyer message limit and a cap on realized payments act together in markets with several goods, namely the binary efficiency threshold, the joint frontier for one target good per buyer, the least credible penalty under cancellation, the value of extra ranking messages, a finite program covering every alphabet for two uniform buyers, and an algebraic method for piecewise polynomial densities; we did not find earlier statements of the first five, and the algebraic method applies a standard tool, real quantifier elimination, that Iwasaki et al.\ (2015) already apply to mechanism design. Read at the source: Blumrosen, Nisan and Segal (2007), Mualem (2014, arXiv version), Conitzer and Sandholm (2002, arXiv version), Feng and Hartline (2018, arXiv version), D\"utting, Henzinger and Starnberger (2012), Chawla, Malec and Malekian (2011, arXiv version), Daskalakis, Deckelbaum and Tzamos (2017, arXiv version), Myerson (1981), Myerson and Satterthwaite (1983, pages 271--272), Rosenthal (2026a, 2026b) and Basu (2014). Known to us only through their abstracts or bibliographic records: Akbarpour and Li (2020), Baldoni et al.\ (2011), Bergemann, Yeh and Zhang (2021), Blumrosen and Feldman (2013), Carbajal and Mualem (2026), Che, Gale and Kim (2013), Fadel and Segal (2009), Gui, M\"uller and Vohra (2004), Haghpanah and Hartline (2015), Hart and Nisan (2019), Iwasaki et al.\ (2015), Jiang, Parkes and Wang (2026), Kos (2012), Laffont and Robert (1996), Liu, Liu and Wang (2026), Manelli and Vincent (2006), Maskin (2000), Mookherjee and Tsumagari (2014), Nisan and Segal (2006), Okada and Mikami (2026), Pai and Vohra (2014), Pavlov (2011), Rochet (1987), Rochet and Chon\'e (1998) and Wilson (1989).
+
+\textbf{The series:} This text is Paper~VII of the series ``The Limits of Economic Policy'', which has seven papers, all work in progress: Paper~I, ``The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation'' (Atashbar, 2026a; \url{https://github.com/tatashbar/limits-of-economic-reform}, \href{https://doi.org/10.5281/zenodo.25374272}{doi:10.5281/zenodo.25374272}); Paper~II, ``The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare'' (Atashbar, 2026b; \url{https://github.com/tatashbar/limits-of-rational-expectations}, \href{https://doi.org/10.5281/zenodo.25374124}{doi:10.5281/zenodo.25374124}); Paper~III, ``The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation'' (Atashbar, 2026c; \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}, \href{https://doi.org/10.5281/zenodo.25372833}{doi:10.5281/zenodo.25372833}); Paper~IV, ``The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds'' (\url{https://github.com/tatashbar/limits-of-economic-aggregation}; DOI added after the release); Paper~V, ``The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection'' (\url{https://github.com/tatashbar/predictive-limits-of-nash-equilibrium}; DOI added after the release); Paper~VI, ``The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays'' (\url{https://github.com/tatashbar/limits-of-market-stability}; DOI added after the release); and Paper~VII, the present text (\url{https://github.com/tatashbar/limits-of-mechanism-design}; DOI added after the release). Paper~I studies when a reform can be implemented under a monotone voting rule if losses are private information and compensation is bounded by a credible capacity; Paper~II bounds how far errors in agents' conditional probabilities can move equilibria; Paper~III bounds how far unknown costs, returns and spillovers can move the prediction of an outcome at an untried policy. The present text asks how much surplus an institution can deliver when each buyer can send only a few messages and no realized payment may exceed a cap.\par}
+
+{\sloppy\begin{thebibliography}{99}\small
+\bibitem{AkbarpourLi2020} Akbarpour, M. and Li, S. (2020). Credible auctions: A trilemma. \emph{Econometrica} 88(2), 425--467. \href{https://doi.org/10.3982/ECTA15925}{doi:10.3982/ECTA15925}.
+\bibitem{Atashbar2026a} Atashbar, T. (2026a). The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation. The Limits of Economic Policy, Paper I. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-economic-reform}. \href{https://doi.org/10.5281/zenodo.25374272}{doi:10.5281/zenodo.25374272}.
+\bibitem{Atashbar2026b} Atashbar, T. (2026b). The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare. The Limits of Economic Policy, Paper II. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-rational-expectations}. \href{https://doi.org/10.5281/zenodo.25374124}{doi:10.5281/zenodo.25374124}.
+\bibitem{Atashbar2026c} Atashbar, T. (2026c). The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation. The Limits of Economic Policy, Paper III. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}. \href{https://doi.org/10.5281/zenodo.25372833}{doi:10.5281/zenodo.25372833}.
+\bibitem{BaldoniEtAl2011} Baldoni, V., Berline, N., De Loera, J. A., K\"oppe, M. and Vergne, M. (2011). How to integrate a polynomial over a simplex. \emph{Mathematics of Computation} 80(273), 297--325. \href{https://doi.org/10.1090/S0025-5718-2010-02378-6}{doi:10.1090/S0025-5718-2010-02378-6}.
+\bibitem{Basu2014} Basu, S. (2014). Algorithms in real algebraic geometry: A survey. \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
+\bibitem{BergemannYehZhang2021} Bergemann, D., Yeh, E. and Zhang, J. (2021). Nonlinear pricing with finite information. \emph{Games and Economic Behavior} 130, 62--84. \href{https://doi.org/10.1016/j.geb.2021.08.004}{doi:10.1016/j.geb.2021.08.004}.
+\bibitem{BlumrosenFeldman2013} Blumrosen, L. and Feldman, M. (2013). Mechanism design with a restricted action space. \emph{Games and Economic Behavior} 82, 424--443. \href{https://doi.org/10.1016/j.geb.2013.03.005}{doi:10.1016/j.geb.2013.03.005}.
+\bibitem{BlumrosenNisanSegal2007} Blumrosen, L., Nisan, N. and Segal, I. (2007). Auctions with severely bounded communication. \emph{Journal of Artificial Intelligence Research} 28, 233--266. \href{https://doi.org/10.1613/jair.2081}{doi:10.1613/jair.2081}.
+\bibitem{CarbajalMualem2026} Carbajal, J. C. and Mualem, A. (2026). Evaluating the performance of approximation mechanisms under budget constraints. Version 2, \href{https://arxiv.org/abs/2602.14120}{arXiv:2602.14120}.
+\bibitem{ChawlaMalecMalekian2011} Chawla, S., Malec, D. L. and Malekian, A. (2011). Bayesian mechanism design for budget-constrained agents. In \emph{Proceedings of the 12th ACM Conference on Electronic Commerce}, 253--262. \href{https://doi.org/10.1145/1993574.1993613}{doi:10.1145/1993574.1993613}.
+\bibitem{CheGaleKim2013} Che, Y.-K., Gale, I. and Kim, J. (2013). Assigning resources to budget-constrained agents. \emph{Review of Economic Studies} 80(1), 73--107. \href{https://doi.org/10.1093/restud/rds025}{doi:10.1093/restud/rds025}.
+\bibitem{ConitzerSandholm2002} Conitzer, V. and Sandholm, T. (2002). Complexity of mechanism design. In \emph{Proceedings of the 18th Annual Conference on Uncertainty in Artificial Intelligence (UAI-02)}. \href{https://arxiv.org/abs/cs/0205075}{arXiv:cs/0205075}.
+\bibitem{DaskalakisDeckelbaumTzamos2017} Daskalakis, C., Deckelbaum, A. and Tzamos, C. (2017). Strong duality for a multiple-good monopolist. \emph{Econometrica} 85(3), 735--767. \href{https://doi.org/10.3982/ECTA12618}{doi:10.3982/ECTA12618}.
+\bibitem{DuttingHenzingerStarnberger2012} D\"utting, P., Henzinger, M. and Starnberger, M. (2012). Auctions with heterogeneous items and budget limits. In \emph{Internet and Network Economics (WINE 2012)}, Lecture Notes in Computer Science, Springer, 44--57. \href{https://doi.org/10.1007/978-3-642-35311-6_4}{doi:10.1007/978-3-642-35311-6\_4}.
+\bibitem{FadelSegal2009} Fadel, R. and Segal, I. (2009). The communication cost of selfishness. \emph{Journal of Economic Theory} 144(5), 1895--1920. \href{https://doi.org/10.1016/j.jet.2007.09.015}{doi:10.1016/j.jet.2007.09.015}.
+\bibitem{FengHartline2018} Feng, Y. and Hartline, J. D. (2018). An end-to-end argument in mechanism design (prior-independent auctions for budgeted agents). In \emph{2018 IEEE 59th Annual Symposium on Foundations of Computer Science (FOCS)}, 404--415. \href{https://doi.org/10.1109/FOCS.2018.00046}{doi:10.1109/FOCS.2018.00046}.
+\bibitem{GuiMullerVohra2004} Gui, H., M\"uller, R. and Vohra, R. V. (2004). Dominant strategy mechanisms with multidimensional types. Discussion Paper 1392, Center for Mathematical Studies in Economics and Management Science, Northwestern University.
+\bibitem{HaghpanahHartline2015} Haghpanah, N. and Hartline, J. (2015). Reverse mechanism design. In \emph{Proceedings of the Sixteenth ACM Conference on Economics and Computation}, 757--758. \href{https://doi.org/10.1145/2764468.2764498}{doi:10.1145/2764468.2764498}.
+\bibitem{HartNisan2019} Hart, S. and Nisan, N. (2019). Selling multiple correlated goods: Revenue maximization and menu-size complexity. \emph{Journal of Economic Theory} 183, 991--1029. \href{https://doi.org/10.1016/j.jet.2019.07.006}{doi:10.1016/j.jet.2019.07.006}.
+\bibitem{IwasakiEtAl2015} Iwasaki, A., Fujita, E., Todo, T., Iwane, H., Anai, H., Guo, M. and Yokoo, M. (2015). Parametric mechanism design via quantifier elimination. In \emph{Proceedings of the 2015 International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2015)}, 1885--1886. \href{https://doi.org/10.65109/uymq3909}{doi:10.65109/uymq3909}.
+\bibitem{JiangParkesWang2026} Jiang, Y., Parkes, D. C. and Wang, T. (2026). Duality for optimal multi-item, multi-bidder auction design: Revenue certificates through deep learning. \href{https://arxiv.org/abs/2606.10112}{arXiv:2606.10112}.
+\bibitem{Kos2012} Kos, N. (2012). Communication and efficiency in auctions. \emph{Games and Economic Behavior} 75(1), 233--249. \href{https://doi.org/10.1016/j.geb.2011.10.002}{doi:10.1016/j.geb.2011.10.002}.
+\bibitem{LaffontRobert1996} Laffont, J.-J. and Robert, J. (1996). Optimal auction with financially constrained buyers. \emph{Economics Letters} 52(2), 181--186. \href{https://doi.org/10.1016/S0165-1765(96)00849-X}{doi:10.1016/S0165-1765(96)00849-X}.
+\bibitem{LiuLiuWang2026} Liu, B., Liu, Z. and Wang, Z. (2026). Optimal multi-item auctions with i.i.d.\ values. Version 2, \href{https://arxiv.org/abs/2610.11051}{arXiv:2610.11051}.
+\bibitem{ManelliVincent2006} Manelli, A. M. and Vincent, D. R. (2006). Bundling as an optimal selling mechanism for a multiple-good monopolist. \emph{Journal of Economic Theory} 127(1), 1--35. \href{https://doi.org/10.1016/j.jet.2005.08.007}{doi:10.1016/j.jet.2005.08.007}.
+\bibitem{Maskin2000} Maskin, E. S. (2000). Auctions, development, and privatization: Efficient auctions with liquidity-constrained buyers. \emph{European Economic Review} 44(4--6), 667--681. \href{https://doi.org/10.1016/S0014-2921(00)00057-X}{doi:10.1016/S0014-2921(00)00057-X}.
+\bibitem{MookherjeeTsumagari2014} Mookherjee, D. and Tsumagari, M. (2014). Mechanism design with communication constraints. \emph{Journal of Political Economy} 122(5), 1094--1129. \href{https://doi.org/10.1086/676931}{doi:10.1086/676931}.
+\bibitem{Mualem2014} Mualem, A. (2014). Monotonicity, revenue equivalence and budgets. \href{https://arxiv.org/abs/1404.7784}{arXiv:1404.7784}.
+\bibitem{Myerson1981} Myerson, R. B. (1981). Optimal auction design. \emph{Mathematics of Operations Research} 6(1), 58--73. \href{https://doi.org/10.1287/moor.6.1.58}{doi:10.1287/moor.6.1.58}.
+\bibitem{MyersonSatterthwaite1983} Myerson, R. B. and Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. \emph{Journal of Economic Theory} 29(2), 265--281. \href{https://doi.org/10.1016/0022-0531(83)90048-0}{doi:10.1016/0022-0531(83)90048-0}.
+\bibitem{NisanSegal2006} Nisan, N. and Segal, I. (2006). The communication requirements of efficient allocations and supporting prices. \emph{Journal of Economic Theory} 129(1), 192--224. \href{https://doi.org/10.1016/j.jet.2004.10.007}{doi:10.1016/j.jet.2004.10.007}.
+\bibitem{OkadaMikami2026} Okada, G. and Mikami, S. (2026). Revenue-optimal auctions for two additive bidders with two uniformly valued items. Version 2, \href{https://arxiv.org/abs/2611.38727}{arXiv:2611.38727}.
+\bibitem{PaiVohra2014} Pai, M. M. and Vohra, R. (2014). Optimal auctions with financially constrained buyers. \emph{Journal of Economic Theory} 150, 383--425. \href{https://doi.org/10.1016/j.jet.2013.09.015}{doi:10.1016/j.jet.2013.09.015}.
+\bibitem{Pavlov2011} Pavlov, G. (2011). Optimal mechanism for selling two goods. \emph{B.E. Journal of Theoretical Economics} 11(1), Article 3. \href{https://doi.org/10.2202/1935-1704.1664}{doi:10.2202/1935-1704.1664}.
+\bibitem{Rochet1987} Rochet, J.-C. (1987). A necessary and sufficient condition for rationalizability in a quasi-linear context. \emph{Journal of Mathematical Economics} 16(2), 191--200. \href{https://doi.org/10.1016/0304-4068(87)90007-3}{doi:10.1016/0304-4068(87)90007-3}.
+\bibitem{RochetChone1998} Rochet, J.-C. and Chon\'e, P. (1998). Ironing, sweeping, and multidimensional screening. \emph{Econometrica} 66(4), 783--826. \href{https://doi.org/10.2307/2999574}{doi:10.2307/2999574}.
+\bibitem{Rosenthal2026a} Rosenthal, M. (2026a). A revealed preference approach to multidimensional screening. \href{https://arxiv.org/abs/2612.04080}{arXiv:2612.04080}.
+\bibitem{Rosenthal2026b} Rosenthal, M. (2026b). Data-driven multidimensional screening. \href{https://arxiv.org/abs/2612.20334}{arXiv:2612.20334}.
+\bibitem{Wilson1989} Wilson, R. (1989). Efficient and competitive rationing. \emph{Econometrica} 57(1), 1--40. \href{https://doi.org/10.2307/1912571}{doi:10.2307/1912571}.
+\end{thebibliography}\par}
+
+\end{document}

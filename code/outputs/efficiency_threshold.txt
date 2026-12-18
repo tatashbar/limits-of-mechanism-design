@@ -1,0 +1,42 @@
+Part A. Message threshold 2^ceil(D), D = m(n-1)/n
+PASS n = 1, m = 1: efficient partition profile with 0 messages: no; with 1: yes
+PASS n = 1, m = 2: efficient partition profile with 0 messages: no; with 1: yes
+PASS n = 2, m = 1: efficient partition profile with 1 messages: no; with 2: yes
+PASS n = 2, m = 2: efficient partition profile with 1 messages: no; with 2: yes
+PASS n = 3, m = 1: efficient partition profile with 1 messages: no; with 2: yes
+PASS n = 3, m = 2: efficient partition profile with 3 messages: no; with 4: yes
+PASS n = 4, m = 1: efficient partition profile with 1 messages: no; with 2: yes
+PASS n = 2, m = 3: no efficient partition profile with 3 messages (4 suffice by Part C)
+Part B. Cap threshold a D (lotteries) and a ceil(D) (deterministic, one good)
+PASS a = 1/2, n = 2, m = 1: least cap of an efficient mechanism = 1/4 = a D (exact)
+PASS a = 1/2, n = 3, m = 1: least cap of an efficient mechanism = 1/3 = a D (exact)
+PASS a = 1/2, n = 4, m = 1: least cap of an efficient mechanism = 3/8 = a D (exact)
+PASS a = 1/2, n = 2, m = 2: least cap of an efficient mechanism = 1/2 = a D (exact)
+PASS a = 1/2, n = 3, m = 2: least cap of an efficient mechanism = 2/3 = a D (exact)
+PASS a = 1/2, n = 2, m = 3: least cap of an efficient mechanism = 3/4 = a D (exact)
+PASS a = 1/3, n = 2, m = 1: least cap of an efficient mechanism = 1/6 = a D (exact)
+PASS a = 1/3, n = 3, m = 1: least cap of an efficient mechanism = 2/9 = a D (exact)
+PASS a = 1/3, n = 4, m = 1: least cap of an efficient mechanism = 1/4 = a D (exact)
+PASS a = 1/3, n = 2, m = 2: least cap of an efficient mechanism = 1/3 = a D (exact)
+PASS a = 1/3, n = 3, m = 2: least cap of an efficient mechanism = 4/9 = a D (exact)
+PASS a = 1/3, n = 2, m = 3: least cap of an efficient mechanism = 1/2 = a D (exact)
+PASS deterministic, m = 1, n = 2, a = 1/2: least cap 1/2 = a ceil(D) (exact)
+PASS deterministic, m = 1, n = 3, a = 1/2: least cap 1/2 = a ceil(D) (exact)
+Part C. The random-priority construction (a = 1/2)
+PASS n = 1, m = 2: dominant and individually rational True, efficient True, largest mean charge 0 (a D = 0), bits 0 (ceil D = 0), messages 1
+PASS n = 1, m = 2, fixed orders on every good: largest charge 0 <= a ceil(D) = 0
+PASS n = 2, m = 1: dominant and individually rational True, efficient True, largest mean charge 1/4 (a D = 1/4), bits 1 (ceil D = 1), messages 2
+PASS n = 2, m = 1, fixed orders on every good: largest charge 1/2 <= a ceil(D) = 1/2
+PASS n = 2, m = 2: dominant and individually rational True, efficient True, largest mean charge 1/2 (a D = 1/2), bits 1 (ceil D = 1), messages 2
+PASS n = 2, m = 2, fixed orders on every good: largest charge 1/2 <= a ceil(D) = 1/2
+PASS n = 2, m = 3: dominant and individually rational True, efficient True, largest mean charge 3/4 (a D = 3/4), bits 2 (ceil D = 2), messages 4
+PASS n = 2, m = 3, fixed orders on every good: largest charge 1 <= a ceil(D) = 1
+PASS n = 3, m = 1: dominant and individually rational True, efficient True, largest mean charge 1/3 (a D = 1/3), bits 1 (ceil D = 1), messages 2
+PASS n = 3, m = 1, fixed orders on every good: largest charge 1/2 <= a ceil(D) = 1/2
+PASS n = 3, m = 2: dominant and individually rational True, efficient True, largest mean charge 2/3 (a D = 2/3), bits 2 (ceil D = 2), messages 4
+PASS n = 3, m = 2, fixed orders on every good: largest charge 1 <= a ceil(D) = 1
+PASS n = 3, m = 4: dominant and individually rational True, efficient True, largest mean charge 4/3 (a D = 4/3), bits 3 (ceil D = 3), messages 8
+PASS n = 3, m = 4, fixed orders on every good: largest charge 3/2 <= a ceil(D) = 3/2
+PASS n = 4, m = 2: dominant and individually rational True, efficient True, largest mean charge 3/4 (a D = 3/4), bits 2 (ceil D = 2), messages 4
+PASS n = 4, m = 2, fixed orders on every good: largest charge 1 <= a ceil(D) = 1
+RESULT: PASS

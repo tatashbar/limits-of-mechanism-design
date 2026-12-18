@@ -1,0 +1,11 @@
+Part A. The example after Theorem 4.1
+PASS p = (1 - p0)/m = 1/6
+PASS F = 0: tau = 1/2, formula 1/2, certified optimum 1/2, printed 1/2
+PASS F = 1/4: tau = 5/8, formula 29/48, certified optimum 29/48, printed 29/48
+PASS F = 1: tau = 1, formula 11/12, certified optimum 11/12, printed 11/12
+Part B. Theorem 4.1 and the least penalty F* = (c t - b)_+
+PASS (a, c, v) = (1, 2, 7/2), p0 = 2/3: certified enforceable optimum = d B_n(K, tau) in 42 cases; static optimum recovered exactly when F >= (c t - b)_+
+PASS (a, c, v) = (1, 3/2, 2), p0 = 1/2: certified enforceable optimum = d B_n(K, tau) in 36 cases; static optimum recovered exactly when F >= (c t - b)_+
+Part C. Post-draw rescission: the charge scheme for the simple menu
+PASS 3000 random cases: mean max(a, d0) x, charges in [0, b], fulfilment weakly optimal after a win and after a loss, max(a, d0) <= c
+RESULT: PASS

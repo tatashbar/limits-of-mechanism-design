@@ -1,0 +1,15 @@
+Part A. Lemma 5.1 (radial inequality)
+  (x_sj - z)_+ <= U(a e_j)/a on all menus: True
+  exact chain a E q(SY) >= E g(S) >= U(Y) - U(0) >= U(a e_J), U(0)=0, on 1500 rational Y: True
+  Monte Carlo: sum_j U(a e_j) <= m a Q (within 4 s.e.) on 300 random menus: True
+Part B. f_t increments, concavity, balancing, cyclic blocks
+  f_t(l+1) - f_t(l) = p E min(t, (1 - t X_l)_+), positive for t > 0, weakly decreasing: True
+  max over load vectors (l_j <= n, sum <= nK) equals B_n(K,t) for m<=4, n<=5: True
+  cyclic consecutive blocks: no repeated item, every prefix balanced (m<=6, n<=8): True
+Part C. Theorem 5.2: greedy fill in buyer order and summation by parts
+  identity and prefix bounds on 200 random instances: True
+Part D. Theorem 5.3 and the example
+  added service covers the replacement errors when eps <= delta (1-p)^(n-1): True
+  first-best formula vs direct expectation (n=3, m=2, uniform [1/4,3/4], p=1/8): True
+  example meets r >= Dmax, p0 r >= (m+1) p delta, spread bound, D > 0 for m,n <= 11: True
+RESULT: PASS

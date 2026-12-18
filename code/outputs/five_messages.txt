@@ -1,0 +1,47 @@
+PASS A(t) = int_t^1 r(2tau-r)
+PASS D(t) = int_t^1 (1-r)(2tau-1-r)
+PASS initial atom gives r(1-r)/T(r)
+PASS jump at q gives J(q,r) as printed
+   dJ/dr divided by (9+11q-18r-2r^2) = -16*(q - 1)/((2*q + 9)*(2*r + 9)**2)
+PASS ratio is positive for 0<=q<1 (form (1-q)*const/((T(q))(2r+9)^2))
+PASS r=1-v, q=1-2v+2v^2/11 solves 9+11q-18r-2r^2=0
+PASS J_* formula as printed
+   dJ_*/dv divided by quartic*8/(11(11-2v)^3) = 1
+PASS derivative of J_* = quartic * 8/[11(11-2v)^3]
+PASS q(v)=0 at v=(11-sqrt99)/2 and that value < 3/5
+PASS quartic' <= 96+5808*3/5-5324 < 0 on [0,3/5] (bound) and exact max of quartic' on [0,3/5] < 0
+PASS quartic(29/100) > 0 > quartic(3/10)
+PASS quartic(0) > 0 so J_* increases then decreases (max at the root)
+PASS rational bisection: 94 steps, the root v lies in [lo, hi] with hi - lo < 1e-30, quartic(lo) > 0 > quartic(hi)
+PASS J_* in [J(lo), J(lo) + (hi - lo) max|J'|], an interval of width below 1e-29
+   v in [0.2955445173940528005947, 0.2955445173940528005947]
+   q in [0.42479215825947323124, 0.42479215825947323124], r in [0.70445548260594719940, 0.70445548260594719940]
+PASS q = 0.42479216 and r = 0.70445548 to 8 decimals
+   J_* in [ 0.1066496800904061499067772520420614726463 , 0.1066496800904061499067772520420614726463 ]
+   G(3/4,5) in [ 0.1801041003128531490230733486407893026275 , 0.1801041003128531490230733486407893026275 ]
+PASS 0.180104100312853149 < G(3/4,5) < 0.180104100312853150
+PASS J_* >= 6099/57200 = J(3/10)
+PASS market step: 2 items x J_* x p^2 R/4 with p = 1/8, R = 2b - 1 equals (2b - 1) J_*/128; at b = 3/4 the factor is 1/256
+PASS G(3/4,3) = m delta [2p(1-p)z + p^2] = 23/128 at m = 2, delta = 1/2, p = 1/8, z = 3/4
+PASS G(3/4,5) > grid value 98297/545792 (the real cuts improve on the grid optimum)
+PASS G(3/4,5) < 23/128 + (10 - 3 sqrt 11)/64 (the bound of Theorem 6.1 with h = 2)
+PASS the extra gain of the fifth message over the fourth: J_*/256 - (10 - 3 sqrt 11)/128 = 2.49938e-5 (about 2.5e-5)
+PASS max_q q(1-q)/T(q) attained at s0 equals I
+PASS I < 101/1000
+PASS max{2I, I+11/100} < 2*6099/57200 <= 2J_*
+PASS small-r case: 101/1000 + 1/225 < 11/100 and r(1-r)/T(r) <= 1/225 for r<=1/100
+PASS beta <= (99/100)^3/9 < 11/100
+PASS max over d of (1-d)(d-r) is (1-r)^2/4
+   row t=d=0    degrees [3] N=4: 16 coefficients, minimum 1/80
+PASS row t=d=0: degrees and minimum as printed, and minimum > 0
+   row d=0,t>0  degrees [4, 2] N=2: 60 coefficients, minimum 1089/3200
+PASS row d=0,t>0: degrees and minimum as printed, and minimum > 0
+   row d=th>0   degrees [4, 2, 2] N=8: 23040 coefficients, minimum 71671/1638400
+PASS row d=th>0: degrees and minimum as printed, and minimum > 0
+PASS Bernstein coefficients computed exactly: 23116 in all (16 + 60 + 23,040 = 23,116)
+PASS Bernstein conversion formula e=2 k=2 N=2 j=1
+PASS Bernstein conversion formula e=1 k=1 N=8 j=7
+PASS Bernstein conversion formula e=4 k=1 N=2 j=1
+PASS Bernstein conversion formula e=1 k=1 N=7 j=4
+PASS Bernstein conversion formula e=1 k=1 N=5 j=1
+RESULT: PASS

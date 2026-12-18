@@ -1,0 +1,16 @@
+PASS H(1)-H(0)=p delta, H(2)-H(1)=p(1-p)delta, H(3)-H(2)=p^2 w/8
+PASS increments of H decrease for s>=2: 1/(s-1)^2-1/s^2 decreasing (s=2..200)
+PASS p^2 w/8 <= p(1-p)delta under the hypotheses (2000 random exact cases)
+PASS loss on a square of side h with a fixed winner: w h^3/6
+PASS full-information collision value delta + w/6: E max of two U[0,1] is 2/3
+PASS interleaved rule with s-1 equal pieces loses exactly w/(6(s-1)^2), s=2..11
+PASS random interval reports (300 exact cases) never lose less than w/(6(s-1)^2)
+PASS large-cap prices of Theorem 5.4 are dominant and IR for s=2..9 (exact grid, a=1,c=2,u=1/4,w=1/2)
+PASS balanced counts maximize sum H(s_j) and split into k-1 marks per buyer (m=2..4, k=1..5)
+PASS m+1 -> m+2 messages adds 2(H(3)-H(2)) = p^2 w/4
+PASS (1-p)u - p w = u - p(u+w)
+PASS Prop 5.5 construction n=3 b=1/2: caps, Lipschitz price, threshold at delta, IR, gain h E|D-delta|
+PASS Prop 5.5 construction n=3 b=9/10: caps, Lipschitz price, threshold at delta, IR, gain h E|D-delta|
+PASS Prop 5.5 construction n=4 b=3/10: caps, Lipschitz price, threshold at delta, IR, gain h E|D-delta|
+PASS Prop 5.5 construction n=2 b=3/5: caps, Lipschitz price, threshold at delta, IR, gain h E|D-delta|
+RESULT: PASS

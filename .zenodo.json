@@ -1,0 +1,198 @@
+{
+  "title": "The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>The Limits of Economic Policy — Research Series, Paper VII.</p><p>What surplus can a seller of several goods deliver when each buyer sends one of k messages and no realized payment may exceed a cap b? Dominance and participation are required against every opposing message, in expectation over the mechanism's lottery. For n buyers with additive values in {a, 1}, a < 1, on m goods, no retention value and a full-support prior, full efficiency with lotteries is possible if and only if k ≥ 2^⌈m(n−1)/n⌉ and b ≥ a·m(n−1)/n. When each buyer has at most one target good, two inequalities on the primitives give an exact joint frontier: requests are spread evenly across goods and served by lotteries up to the share the cap allows. We find the least cancellation penalty keeping this optimum credible. With continuous premia, under stated conditions and for m ≥ n, we compute the value of the first extra message per buyer at every cap; for two buyers with uniform premia it is linear over a range of binding caps. For two such buyers with independent uniform values on the other goods, under stated conditions, every finite alphabet reduces to scalar comparison programs, and a five-message example is solved through a quartic equation, with a rational certificate checked by a program. This is Paper VII of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with Claude Fable 5.2, went through the proofs, recomputed the printed numbers, in exact arithmetic where possible, and compared the cited results with their sources, and led to corrections (Theorem 1.1 is stated for pure reporting strategies, with the remark that this does not lower the optimal surplus; the hypotheses of the closed formula in the introduction and of Lemma 5.1 were made explicit; Theorem 5.4 was restated in two parts with the exact conditions on the cap; the two results of Section 2 became numbered theorems; the text now says that Theorem 6.1 gives only an upper bound when nh > m; the grid value of Section 7.4, the values of Section 8.1 and the remark after Theorem 8.2 are stated as what was computed; the description of the computations was replaced by what the programs of the repository check, and counts that no program of ours produces were dropped; a step in the proof of Theorem 6.1 and several other arguments were written out in full; and credits to earlier work were added). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs and their saved outputs are at https://github.com/tatashbar/limits-of-mechanism-design; README.md gives the commands.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, data tables, saved outputs and text CC BY 4.0; programs MIT.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "mechanism design",
+    "limited communication",
+    "budget constraints",
+    "multi-item auctions",
+    "lotteries",
+    "welfare",
+    "credible commitment"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25374272",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25374124",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25372833",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/ECTA15925",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0025-5718-2010-02378-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2021.08.004",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2013.03.005",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1613/jair.2081",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/1993574.1993613",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/restud/rds025",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/ECTA12618",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-35311-6_4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2007.09.015",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/FOCS.2018.00046",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/2764468.2764498",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2019.07.006",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.65109/uymq3909",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.geb.2011.10.002",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0165-1765(96)00849-X",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2005.08.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0014-2921(00)00057-X",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1086/676931",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1287/moor.6.1.58",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0531(83)90048-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2004.10.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2013.09.015",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2202/1935-1704.1664",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-4068(87)90007-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2999574",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1912571",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-economic-aggregation",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/predictive-limits-of-nash-equilibrium",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-market-stability",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/limits-of-mechanism-design",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng"
+}

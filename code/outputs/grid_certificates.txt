@@ -1,0 +1,15 @@
+PASS cut vectors on the grid 1/8 with at most four intervals: 64
+PASS certified linear programs (exact primal and dual points with equal values): 4096
+   C^N_st (s, t = 1..4):
+      ['1/2', '41/80', '41/80', '41/80']
+      ['41/80', '8753/17056', '11213/21840', '11213/21840']
+      ['41/80', '11213/21840', '919609/1790880', '13182839/25669280']
+      ['41/80', '11213/21840', '13182839/25669280', '13182839/25669280']
+PASS 15 count vectors per buyer, 225 count profiles
+   grid gain 98297/545792 = 0.180099744957786, attained at count profiles [((2, 2), (2, 2))]
+PASS grid gain = 98297/545792 exactly
+PASS attained only with two intervals for each buyer on each item
+PASS maximizing 2 x 2 grid cuts: 3/8 and 5/8 up to buyer reversal (C^N_22 = 8753/17056)
+PASS generic rounding upper bound = 101495/545792 = 101495/545792
+PASS 98297/545792 < 23/128 + (10 - 3 sqrt 11)/64 = 0.180470712952091 < 101495/545792
+RESULT: PASS
