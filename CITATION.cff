@@ -6,6 +6,11 @@ authors:
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
 version: "1.0"
+doi: "10.5281/zenodo.25400055"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25400054"
+    description: "All versions"
 date-released: "2026-12-18"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-mechanism-design"
