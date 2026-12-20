@@ -5,16 +5,15 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
-doi: "10.5281/zenodo.25400055"
+version: "1.1"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25400054"
     description: "All versions"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-mechanism-design"
-abstract: "The Limits of Economic Policy — Research Series, Paper VII. What surplus can a seller of several goods deliver when each buyer sends one of k messages and no realized payment may exceed a cap b? Dominance and participation are required against every opposing message, in expectation over the mechanism's lottery. For n buyers with additive values in {a, 1}, a < 1, on m goods, no retention value and a full-support prior, full efficiency with lotteries is possible if and only if k ≥ 2^⌈m(n−1)/n⌉ and b ≥ a·m(n−1)/n. When each buyer has at most one target good, two inequalities on the primitives give an exact joint frontier: requests are spread evenly across goods and served by lotteries up to the share the cap allows. We find the least cancellation penalty keeping this optimum credible. With continuous premia, under stated conditions and for m ≥ n, we compute the value of the first extra message per buyer at every cap; for two buyers with uniform premia it is linear over a range of binding caps. For two such buyers with independent uniform values on the other goods, under stated conditions, every finite alphabet reduces to scalar comparison programs, and a five-message example is solved through a quartic equation, with a rational certificate checked by a program. This is Paper VII of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
+abstract: "The Limits of Economic Policy — Research Series, Paper VII. What surplus can a seller of several goods deliver when each buyer sends one of k messages and no realized payment may exceed a cap b? Dominance and participation are required against every opposing message, in expectation over the mechanism's lottery. For n buyers with additive values in {a, 1}, a < 1, on m goods, no retention value and a full-support prior, full efficiency with lotteries is possible if and only if k ≥ 2^⌈m(n−1)/n⌉ and b ≥ a·m(n−1)/n. When each buyer has at most one target good, two inequalities on the primitives give an exact joint frontier: requests are spread evenly across goods and served by lotteries up to the share the cap allows. We find the least cancellation penalty keeping this optimum credible. With continuous premia, under stated conditions and for m ≥ n, we compute the value of the first extra message per buyer at every cap; for two buyers with uniform premia it is linear over a range of binding caps. For two such buyers with independent uniform values on the other goods, under stated conditions, every finite alphabet reduces to scalar comparison programs, and a five-message example is solved through a quartic equation, with a rational certificate checked by a program. This is Paper VII of the series \"The Limits of Economic Policy\", which has eight papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
 keywords:
   - "mechanism design"
   - "limited communication"

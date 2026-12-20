@@ -1,5 +1,9 @@
 # Changes
 
+## Version 1.1 (19 December 2026)
+
+Paper VIII of the series is named in the first-page footnote and in the paragraph on the series, and the abstract now counts eight papers; the paragraph on the series also gives the DOIs of Papers IV to VIII. No result changed.
+
 ## Version 1.0 (18 December 2026)
 
 First public version of "The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions", Paper VII of the research series "The Limits of Economic Policy". Not yet peer reviewed.
